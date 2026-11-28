@@ -17,7 +17,7 @@ DocMatrix.prototype.ScrollTo = function (position) {
     const grid = this.grid();
     const header = this.gridHeader();
 
-    const maxScroll = grid.offsetHeight - 100;
+    const maxScroll = grid.offsetHeight - docPanel.offsetHeight / 2;
 
     this.scrollPosition = Math.max(0, Math.min(maxScroll, position));
 
@@ -41,7 +41,7 @@ DocMatrix.prototype.ScrollToSelectedRow = function (tagId) {
     row.classList.add("selected");
 
     if (!this.disableRowScrolling) {
-        const rowTop = row.offsetTop - header.offsetHeight;
+        const rowTop = row.offsetTop - header.offsetHeight - 100;
         this.ScrollTo(rowTop);
     }
 }
