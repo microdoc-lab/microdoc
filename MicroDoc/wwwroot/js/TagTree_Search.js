@@ -46,14 +46,15 @@ TagTree.prototype.Search = function (text) {
     while (sheet.cssRules.length > 0)
         sheet.deleteRule(0);
 
+    // Clear previous highlights
+    CSS.highlights.delete('tag-tree-search-results');
+
     var searchText = this.searchInput.value.trim();
 
     this.OnSearchChanged(searchText);
 
     if (!searchText)
         return;
-
-    searchText = CSS.escape(searchText);
 
     // Hide all tags
     sheet.insertRule(`.tag-tree#${this.id} .tag { display: none; }`, sheet.cssRules.length);
@@ -64,5 +65,41 @@ TagTree.prototype.Search = function (text) {
     // Smooth all titles
     sheet.insertRule(`.tag-tree#${this.id} .tag .title { opacity: 0.5; }`, sheet.cssRules.length);
     // Highlight matched titles
-    sheet.insertRule(`.tag-tree#${this.id} .title[data-tag*=${JSON.stringify(searchText)} i] { opacity: 1; }`, sheet.cssRules.length);
+    sheet.insertRule(`.tag-tree#${this.id} .tag[data-tag*=${JSON.stringify(searchText)} i] > details > .title-bar > .title { opacity: 1; }`, sheet.cssRules.length);
+
+    const ranges = [];
+    this.HighlightSearchText(`.tag-tree#${this.id} .tag > details > .title-bar > .title`, searchText, ranges);
+
+    // Register the Highlight object with the CSS identifier
+    if (ranges.length > 0) {
+        const searchHighlight = new Highlight(...ranges);
+        CSS.highlights.set('tag-tree-search-results', searchHighlight);
+    }
+}
+
+TagTree.prototype.HighlightSearchText = function (predicate, searchText, ranges) {
+    const tagTitles = this.element.querySelectorAll(predicate);
+    tagTitles.forEach(title => {
+        this.HighlightSearchTextInTagNode(title, searchText, ranges);
+    });
+}
+
+TagTree.prototype.HighlightSearchTextInTagNode = function (title, searchText, ranges) {
+    const query = searchText.trim().toLowerCase();
+    const treeWalker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    let node;
+
+    while ((node = treeWalker.nextNode())) {
+        const text = node.textContent.toLowerCase();
+        let startIndex = 0;
+
+        // 3. Create a Range for every occurrence in the text node
+        while ((startIndex = text.indexOf(query, startIndex)) !== -1) {
+            const range = new Range();
+            range.setStart(node, startIndex);
+            range.setEnd(node, startIndex + query.length);
+            ranges.push(range);
+            startIndex += query.length;
+        }
+    }
 }
