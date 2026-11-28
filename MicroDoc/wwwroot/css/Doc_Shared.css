@@ -213,9 +213,11 @@ error {
 /* Statuses */
 .doc status, doc status {
     font-weight: bold;
-    border: 1px solid #d1d5db;
     border-radius: 3px;
     padding: 0px 2px;
 }
 
-.doc status.TODO, doc status.TODO { background: lightgreen; }
+.doc status.TODO, doc status.TODO { background-color: lightgreen; }
+.doc status.HAVE, doc status.HAVE { background-color: darkkhaki; }
+.doc status.ME, doc status.ME { background-color: lightblue; }
+.doc status.HE, doc status.HE { background-color: orange; }
