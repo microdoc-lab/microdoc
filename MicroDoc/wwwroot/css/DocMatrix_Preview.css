@@ -26,6 +26,10 @@
     border: 1px solid transparent;
 }
 
+.docmatrix .grid td doc h1::before { position: absolute; left: -10px; content: '--'; opacity: 0; }
+.docmatrix .grid td doc h2::before { position: absolute; left: -14px; content: '---'; opacity: 0; }
+.docmatrix .grid td doc h3::before { position: absolute; left: -18px; content: '----'; opacity: 0; }
+
 .docmatrix .grid td.misc doc :is(h1, h2, h3) {
     visibility: hidden;
     margin: 0px;
@@ -35,6 +39,7 @@
     color: red;
     background-color: var(--doc-background);
     border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
 /* Show image indicator */
@@ -64,6 +69,7 @@
     width: 50cqw;
     border-collapse: collapse;
     border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
 /* Image */
