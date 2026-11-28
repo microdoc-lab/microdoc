@@ -35,3 +35,8 @@
     cursor: text;
     opacity: 1;
 }
+
+::highlight(doc-matrix-search-results) {
+    background-color: #fde047; /* Yellow */
+    color: #000000;
+}

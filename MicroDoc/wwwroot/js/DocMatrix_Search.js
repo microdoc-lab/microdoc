@@ -69,8 +69,14 @@ DocMatrix.prototype.Search = function (value) {
     while (sheet.cssRules.length > 0)
         sheet.deleteRule(0);
 
+    // Clear previous highlights
+    CSS.highlights.delete('doc-matrix-search-results');
+
+    this.grid().querySelectorAll("doc section").forEach(section => section.classList.remove("has-match"));
+
     // query predicates from all columns
     const predicates = [];
+    const ranges = [];
     grid.querySelectorAll(".search").forEach(searchInput => {
         var searchText = searchInput.value.trim();
         if (!searchText)
@@ -79,12 +85,16 @@ DocMatrix.prototype.Search = function (value) {
         const cell = searchInput.closest("th");
         const document = cell.dataset.document;
 
+        var predicate;
         if (cell.cellIndex == 0)                        // first column, search all documents
-            predicates.push(`td doc[data-content*=${JSON.stringify(searchText)} i]`);
+            predicate = `td doc[data-content*=${JSON.stringify(searchText)} i]`;
         else if (cell.classList.contains("misc"))       // last column MISC
-            predicates.push(`td.misc doc[data-content*=${JSON.stringify(searchText)} i]`);
+            predicate = `td.misc doc[data-content*=${JSON.stringify(searchText)} i]`;
         else                                            // document column
-            predicates.push(`td[data-document="${document}"] doc[data-content*=${JSON.stringify(searchText)} i]`);
+            predicate = `td[data-document="${document}"] doc[data-content*=${JSON.stringify(searchText)} i]`;
+
+        predicates.push(predicate);
+        this.HighlightSearchText(`.docmatrix#${this.id} tr[data-tag] ${predicate}`, searchText, ranges)
     });
 
     // raise OnSearchChanged event
@@ -108,6 +118,45 @@ DocMatrix.prototype.Search = function (value) {
     // Highlight matched docs
     for (const p of predicates)
         sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] ${p} { opacity: 1; }`, sheet.cssRules.length);
+
+    // Smooth all headings
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] doc :is(h1,h2,h3) { opacity: 0.5; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] doc section.has-match :is(h1,h2,h3) { opacity: 1; }`, sheet.cssRules.length);
+
+    // Register the Highlight object with the CSS identifier
+    if (ranges.length > 0) {
+        const searchHighlight = new Highlight(...ranges);
+        CSS.highlights.set('doc-matrix-search-results', searchHighlight);
+    }
+}
+
+DocMatrix.prototype.HighlightSearchText = function (predicate, searchText, ranges) {
+    const docs = this.grid().querySelectorAll(predicate);
+    docs.forEach(doc => {
+        this.HighlightSearchTextInDocument(doc, searchText, ranges);
+    });
+}
+
+DocMatrix.prototype.HighlightSearchTextInDocument = function (doc, searchText, ranges) {
+    const query = searchText.trim().toLowerCase();
+    const treeWalker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    let node;
+
+    while ((node = treeWalker.nextNode())) {
+        const text = node.textContent.toLowerCase();
+        let startIndex = 0;
+
+        // 3. Create a Range for every occurrence in the text node
+        while ((startIndex = text.indexOf(query, startIndex)) !== -1) {
+            const range = new Range();
+            range.setStart(node, startIndex);
+            range.setEnd(node, startIndex + query.length);
+            ranges.push(range);
+            startIndex += query.length;
+
+            node.parentElement?.closest('section')?.classList.add('has-match');
+        }
+    }
 }
 
 DocMatrix.prototype.GetSearchStrings = function () {
