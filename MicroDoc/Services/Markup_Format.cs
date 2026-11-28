@@ -4,6 +4,19 @@ namespace MicroDoc.Services
 {
     public partial class Markup
     {
+        private static string ReplaceText(string text)
+        {
+            text = Regex.Replace(text, @"(\s+)->(\s+)", "$1→$2");
+            text = Regex.Replace(text, @"(\s+)<-(\s+)", "$1←$2");
+            return text;
+        }
+
+        private static string ReplaceText2(string text)
+        {
+            text = Regex.Replace(text, @"\\n", "<br>");
+            return text;
+        }
+
         private string FormatText(string text)
         {
             if (isCode)

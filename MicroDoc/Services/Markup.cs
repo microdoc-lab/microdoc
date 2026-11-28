@@ -32,7 +32,9 @@ namespace MicroDoc.Services
             lineIndex = -1;
 
             var lines = text.Replace("\r\n", "\n").Split('\n')
+                .Select(ReplaceText)
                 .Select(WebUtility.HtmlEncode)
+                .Select(ReplaceText2)
                 .ToArray();
 
             foreach (var line in lines)
