@@ -18,8 +18,10 @@ DocMatrix.prototype.HandleTagChanges = async function (change) {
             break;
 
         case "MoveTag":
-            if (this.loadDeepLevels)
+            if (this.loadDeepLevels) {
                 this.MoveRow(change.selectedTag, change.newTag);
+                this.ScrollToSelectedRow();
+            }
             else
                 await this.Load(selectedTag);
             break;
