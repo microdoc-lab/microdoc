@@ -62,5 +62,5 @@
 }
 
 .tag-tree details[open] > summary > .title {
-    background-color: var(--hover-background);
+    text-decoration: underline;
 }
