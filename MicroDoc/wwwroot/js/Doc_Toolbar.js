@@ -3,13 +3,18 @@
 
     var overlay = this.overlay();
     var toolbar = this.toolbar();
+    var explorer = this.explorer();
     var docMatrix = this.docMatrix();
 
     // copy document path to clipboard
     this.element.querySelector(".label").addEventListener("click", async event => {
-        var documentId = this.element.dataset.id;
-        var docPath = DocParser.DocPath(documentId);
+        const documentId = this.element.dataset.id;
+        const docPath = DocParser.DocPath(documentId);
         await navigator.clipboard.writeText(docPath);
+
+        // activate document
+        if (!this.IsDocumentSelected())
+            await explorer.ActivateDocumentOrLoadAndOpen(documentId);
     });
 
     if (toolbar.toolbarInited)
