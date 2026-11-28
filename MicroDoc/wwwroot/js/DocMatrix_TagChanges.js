@@ -119,14 +119,13 @@ DocMatrix.prototype.MoveRow = function (tag, newTag) {
 
     // move rows in Grid
     const rows = this.GetTagRowWithChildren(tagRow);
-    rows.forEach(row => {
-        if (lastTargetRow.nextElementSibling) {    // Insert after target                    
-            const lastTargetSibling = lastTargetRow.nextElementSibling;
-            rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
-        } else {                                // Insert last                    
-            rows.forEach(n => parentList.appendChild(n));
-        }
-    });
+    rows.forEach(row => row.remove());
+    if (lastTargetRow.nextElementSibling) {    // Insert after target                    
+        const lastTargetSibling = lastTargetRow.nextElementSibling;
+        rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
+    } else {                                // Insert last                    
+        rows.forEach(n => parentList.appendChild(n));
+    }
 
     // update rows dataset
     rows.forEach(row => {
