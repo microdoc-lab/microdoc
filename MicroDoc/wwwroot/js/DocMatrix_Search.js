@@ -91,8 +91,12 @@ DocMatrix.prototype.Search = function (value) {
     const strings = this.GetSearchStrings();
     this.OnSearchChanged(strings);
 
-    if (predicates.length == 0)
+    if (predicates.length == 0) {
+        this.ScrollToSelectedRow();
         return;
+    }
+
+    this.ScrollToTop();
     
     // Hide all rows
     sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] { display: none; }`, sheet.cssRules.length);

@@ -27,7 +27,13 @@
         this.log(`NavigateTag selectedTag: ${tag.dataset.id}`);
 
         // select tag in tree
-        this.explorer().tagTree().SelectTag(tag.dataset.id);
+        try {
+            this.disableRowScrolling = true;
+            this.explorer().tagTree().SelectTag(tag.dataset.id);
+            this.explorer().tagTree().ExpandTag(DocParser.TagParent(tag.dataset.id));
+        } finally {
+            this.disableRowScrolling = false;
+        }
     });
 }
 

@@ -2,11 +2,16 @@
     this.debug('InitScrolling');
 
     this.scrollPosition = 0;
+    this.disableRowScrolling = false;
 }
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitScrolling);
 
 // Api
+DocMatrix.prototype.ScrollToTop = function () {
+    this.ScrollTo(0);
+}
+
 DocMatrix.prototype.ScrollTo = function (position) {
     const docPanel = this.explorer().docPanel();
     const grid = this.grid();
@@ -33,8 +38,10 @@ DocMatrix.prototype.ScrollToSelectedRow = function (tagId) {
 
     if (!row) return;
 
-    const rowTop = row.offsetTop - header.offsetHeight;
-    this.ScrollTo(rowTop);
-
     row.classList.add("selected");
+
+    if (!this.disableRowScrolling) {
+        const rowTop = row.offsetTop - header.offsetHeight;
+        this.ScrollTo(rowTop);
+    }
 }
