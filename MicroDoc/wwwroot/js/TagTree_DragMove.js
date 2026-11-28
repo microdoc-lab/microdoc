@@ -1,6 +1,36 @@
 ﻿TagTree.prototype.InitDragNDropMove = function (options) {
     this.debug('InitDragNDropMove');
 
+    var expandTimer = null;
+    var expandSummary = null;
+    // expand tag on dragenter after 800ms
+    this.element.querySelectorAll("summary").forEach(summary => {
+        summary.addEventListener('dragenter', e => {
+            if (!this.draggedNode) return;
+
+            const details = summary.closest('details');
+
+            if (!details || details.classList.contains("empty") || details.open)
+                return;
+
+            clearTimeout(expandTimer);
+
+            expandTimer = setTimeout(() => {
+                details.open = true;
+                expandTimer = null;
+                expandSummary = null;
+            }, 800);
+            expandSummary = summary;
+        });
+
+        summary.addEventListener('dragleave', e => {
+            if (summary !== expandSummary) return;
+            clearTimeout(expandTimer);
+            expandTimer = null;
+            expandSummary = null;
+        });
+    });
+
     this.element.querySelectorAll(".tag-list").forEach(list => {
         // handle dragover event on tag-list to allow dropping tags into it
         list.addEventListener("dragover", e => {
@@ -36,6 +66,11 @@
         list.addEventListener("drop", async e => {
             e.preventDefault();
             e.stopPropagation();
+
+            // cancel timer to expand summary
+            clearTimeout(expandTimer);
+            expandTimer = null;
+            expandSummary = null;
 
             list.classList.remove('drop-target');
 

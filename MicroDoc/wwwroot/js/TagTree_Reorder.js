@@ -1,36 +1,6 @@
 ﻿TagTree.prototype.InitDragNDropReorder = function (options) {
     this.debug('InitDragNDropReorder');
 
-    var expandTimer = null;
-    var expandSummary = null;
-    // expand tag on dragenter after 800ms
-    this.element.querySelectorAll("summary").forEach(summary => {
-        summary.addEventListener('dragenter', e => {
-            if (!this.draggedNode) return;
-
-            const details = summary.closest('details');
-
-            if (!details || details.classList.contains("empty") || details.open)
-                return;
-
-            clearTimeout(expandTimer);
-
-            expandTimer = setTimeout(() => {
-                details.open = true;
-                expandTimer = null;
-                expandSummary = null;
-            }, 800);
-            expandSummary = summary;
-        });
-
-        summary.addEventListener('dragleave', e => {
-            if (summary !== expandSummary) return;
-            clearTimeout(expandTimer);
-            expandTimer = null;
-            expandSummary = null;
-        });
-    });
-
     this.draggedNode = null;
     this.element.querySelectorAll(".title").forEach(node => {
         node.draggable = true;
