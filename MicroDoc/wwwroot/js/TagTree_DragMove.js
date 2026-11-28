@@ -32,6 +32,11 @@
     });
 
     this.element.querySelectorAll(".tag-list").forEach(list => {
+        // handle dragenter event on tag-list to allow dropping
+        list.addEventListener("dragenter", e => {
+            e.preventDefault();
+        });
+
         // handle dragover event on tag-list to allow dropping tags into it
         list.addEventListener("dragover", e => {
             e.stopPropagation();

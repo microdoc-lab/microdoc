@@ -16,6 +16,11 @@
             e.dataTransfer.effectAllowed = "move";
         });
 
+        // handle dragenter event on title to allow dropping
+        node.addEventListener("dragenter", e => {
+            e.preventDefault();
+        });
+
         // handle dragover event on title to allow dropping tags into it
         node.addEventListener("dragover", e => {
             if (!this.draggedNode) return;
