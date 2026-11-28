@@ -1,0 +1,27 @@
+# External Tag Move use-cases
+
+## External Move non-Selected Tag
+! /HE/ select `[Server]`			!
+! /HE/ expand `[Client]`			!
+! /ME/ move `[test] [a]` to `[root]`	! -> /HE/ `[Server]` selected; `[Client]` expanded !
+
+## External Move Selected Tag
+! /HE/ select `[test] [a]`			!
+! /ME/ move `[test] [a]` to `[root]`	! -> /HE/ `[a]` selected; `[test]` collapsed!
+
+## External Move Selected Collapsed Tag with Nested Tags
+! /HAVE/ `[test] [a] [b]`			!
+! /HE/ select `[test] [a]`			!
+! /ME/ move `[test] [a]` to `[root]`	! -> /HE/ `[a]` selected; `[a]` collapsed; `[test]` collapsed !
+
+## External Move Selected Expanded Tag with Nested Tags
+! /HAVE/ `[test] [a] [b]`			!
+! /HE/ select `[test] [a]`			!
+! /HE/ expand `[test] [a]`			!
+! /ME/ move `[test] [a]` to `[root]`	! -> /HE/ `[a]` selected; `[a]` expanded; `[test]` collapsed !
+
+## External Move Expanded Tag with Selected Nested Tag
+! /HAVE/ `[test] [a] [b]`			!
+! /HE/ expand `[test] [a]`			!
+! /HE/ select `[test] [a] [b]`		!
+! /ME/ move `[test] [a]` to `[root]`	! -> /HE/ `[a] [b]` selected; `[a]` expanded; `[test]` collapsed !

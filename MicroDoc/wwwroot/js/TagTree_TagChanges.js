@@ -20,20 +20,27 @@ TagTree.prototype.HandleTagChanges = async function (change) {
 
             const isSelectedTagMoved = selectedTag == change.selectedTag || selectedTag.startsWith(change.selectedTag + "/");
             const newSelectedTag = isSelectedTagMoved ? selectedTag.replace(change.selectedTag, change.newTag) : selectedTag;
-            const newParentTag = DocParser.TagParent(newSelectedTag);
-            // select tag if it was previously selected
+            const isExpandedTagMoved = expandedTag == change.selectedTag || expandedTag != null && expandedTag.startsWith(change.selectedTag + "/");
+            const newExpandedTag = isExpandedTagMoved ? expandedTag.replace(change.selectedTag, change.newTag) : expandedTag;
+
+            // select moved tag if it was previously selected; otherwise leave selection
             if (isSelectedTagMoved)
                 this.SelectTag(newSelectedTag);
 
             // collapse moving tag
             this.CollapseTag(change.newTag);
 
+            // expand target node for local moves; do nothing for external moves
+            if (!change.external)
+                this.ExpandTag(DocParser.TagParent(change.newTag));
+
+            // expand new tag if it was previously selected
+            if (isSelectedTagMoved)
+                this.ExpandTag(DocParser.TagParent(newSelectedTag));
+
             // expand new tag if it was previously expanded
-            if (expandedTag == change.selectedTag)
-                this.ExpandTag(change.newTag);
-            // expand new parent tag if local update or selected tag was moved
-            else if (!change.external || isSelectedTagMoved)
-                this.ExpandTag(newParentTag);
+            if (isExpandedTagMoved)
+                this.ExpandTag(newExpandedTag);
             break;
 
         case "DeleteTag":
