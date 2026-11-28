@@ -10,7 +10,7 @@
 
             const details = summary.closest('details');
 
-            if (!details || details.classList.contains("empty") || details.open)
+            if (!details || details.open)
                 return;
 
             clearTimeout(expandTimer);

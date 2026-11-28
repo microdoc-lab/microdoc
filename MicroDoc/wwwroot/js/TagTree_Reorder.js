@@ -81,6 +81,7 @@
 
         node.addEventListener("dragend", () => {
             this.draggedNode = null;
+            this.CollapseEmptyTags();
         });
     });
 }

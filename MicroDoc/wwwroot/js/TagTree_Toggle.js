@@ -80,3 +80,12 @@ TagTree.prototype.CollapseAllTags = function () {
         details.open = false;
     });
 }
+
+TagTree.prototype.CollapseEmptyTags = function () {
+    // find all expanded tags
+    var elements = this.element.querySelectorAll(`details.empty[open]`);
+    // collapse all tags
+    elements.forEach(details => {
+        details.open = false;
+    });
+}
