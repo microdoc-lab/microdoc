@@ -77,6 +77,16 @@ TagTree.prototype.NewItem = function (newTag) {
     title.textContent = `[${tagName}]`;
 
     this.AddItem(parentTag, tagItem);
+
+    // init DragNDrop behaviors
+    tagItem.querySelectorAll(".title").forEach(node =>
+        this.InitNodeDragNDrop(node));
+
+    tagItem.querySelectorAll("summary").forEach(summary =>
+        this.InitSummaryDragNDrop(summary));
+
+    tagItem.querySelectorAll(".tag-list").forEach(list =>
+        this.InitListDragNDrop(list));
 }
 
 TagTree.prototype.AddItem = function (parentTag, tagItem) {

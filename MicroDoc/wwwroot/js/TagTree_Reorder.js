@@ -2,92 +2,8 @@
     this.debug('InitDragNDropReorder');
 
     this.draggedNode = null;
-    this.element.querySelectorAll(".title").forEach(node => {
-        node.draggable = true;
-
-        // initialize drag and drop for title
-        node.addEventListener("dragstart", e => {
-            if (window.dragging) {
-                e.preventDefault();
-                return;
-            }
-
-            this.draggedNode = node;
-            e.dataTransfer.effectAllowed = "move";
-        });
-
-        // handle dragenter event on title to allow dropping
-        node.addEventListener("dragenter", e => {
-            e.preventDefault();
-        });
-
-        // handle dragover event on title to allow dropping tags into it
-        node.addEventListener("dragover", e => {
-            if (!this.draggedNode) return;
-
-            // Only allow drop within the same parent
-            if (this.draggedNode.closest(".tag-list") !== node.closest(".tag-list")) return;
-
-            e.stopPropagation();
-
-            // Prevent moving tag into itself
-            if (this.draggedNode === node) return;
-
-            e.preventDefault();
-            e.dataTransfer.dropEffect = "move";
-            node.classList.add("drop-target");
-        });
-
-        // stop dragover event on title to remove drop-target class
-        node.addEventListener("dragleave", e => {
-            node.classList.remove('drop-target');
-        });
-
-        // handle drop event on title to swap the dragged tag with it
-        node.addEventListener("drop", async e => {
-            if (!this.draggedNode) return;
-
-            // Only allow drop within the same parent
-            if (this.draggedNode.closest(".tag-list") !== node.closest(".tag-list")) return;
-
-            e.stopPropagation();
-            e.preventDefault();
-
-            node.classList.remove('drop-target');
-
-            this.cancelExpandTimer();
-
-            // Prevent moving tag into itself
-            if (this.draggedNode === node) return;
-
-            const sender = this.draggedNode.closest(".tag");
-            const target = node.closest(".tag");
-
-            // Extract tag context
-            const domain = sender.dataset.domain;
-            const parentTag = sender.dataset.tagid;
-            const tagName = sender.dataset.tag;
-            const targetTagName = target.dataset.tag;
-
-            this.log(`SwapTags parentTag: ${parentTag}, tagName: ${tagName}, targetTagName: ${targetTagName}`);
-
-            // Reorder Tags
-            const response = await this.service.SwapTags(domain, parentTag, tagName, targetTagName);
-            if (!response.ok) {
-                console.error(Loc.TagTree_SwapTagsFailed, await response.text());
-                return;
-            }
-
-            // PublishChanges
-            var data = await response.json();
-            await window.domain.PublishChanges(data.changes);
-        });
-
-        node.addEventListener("dragend", () => {
-            this.draggedNode = null;
-            this.CollapseEmptyTags();
-        });
-    });
+    this.element.querySelectorAll(".title").forEach(node =>
+        this.InitNodeDragNDrop(node));
 }
 
 TagTree.prototype.behaviors.push(TagTree.prototype.InitDragNDropReorder);
@@ -101,6 +17,93 @@ TagTree.prototype.HandleSwapTags = async function(change) {
 TagTree.prototype.changeHandlers.push(TagTree.prototype.HandleSwapTags);
 
 // Api
+TagTree.prototype.InitNodeDragNDrop = function (node) {
+    node.draggable = true;
+
+    // initialize drag and drop for title
+    node.addEventListener("dragstart", e => {
+        if (window.dragging) {
+            e.preventDefault();
+            return;
+        }
+
+        this.draggedNode = node;
+        e.dataTransfer.effectAllowed = "move";
+    });
+
+    // handle dragenter event on title to allow dropping
+    node.addEventListener("dragenter", e => {
+        e.preventDefault();
+    });
+
+    // handle dragover event on title to allow dropping tags into it
+    node.addEventListener("dragover", e => {
+        if (!this.draggedNode) return;
+
+        // Only allow drop within the same parent
+        if (this.draggedNode.closest(".tag-list") !== node.closest(".tag-list")) return;
+
+        e.stopPropagation();
+
+        // Prevent moving tag into itself
+        if (this.draggedNode === node) return;
+
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        node.classList.add("drop-target");
+    });
+
+    // stop dragover event on title to remove drop-target class
+    node.addEventListener("dragleave", e => {
+        node.classList.remove('drop-target');
+    });
+
+    // handle drop event on title to swap the dragged tag with it
+    node.addEventListener("drop", async e => {
+        if (!this.draggedNode) return;
+
+        // Only allow drop within the same parent
+        if (this.draggedNode.closest(".tag-list") !== node.closest(".tag-list")) return;
+
+        e.stopPropagation();
+        e.preventDefault();
+
+        node.classList.remove('drop-target');
+
+        this.cancelExpandTimer();
+
+        // Prevent moving tag into itself
+        if (this.draggedNode === node) return;
+
+        const sender = this.draggedNode.closest(".tag");
+        const target = node.closest(".tag");
+
+        // Extract tag context
+        const domain = sender.dataset.domain;
+        const parentTag = sender.dataset.tagid;
+        const tagName = sender.dataset.tag;
+        const targetTagName = target.dataset.tag;
+
+        this.log(`SwapTags parentTag: ${parentTag}, tagName: ${tagName}, targetTagName: ${targetTagName}`);
+
+        // Reorder Tags
+        const response = await this.service.SwapTags(domain, parentTag, tagName, targetTagName);
+        if (!response.ok) {
+            console.error(Loc.TagTree_SwapTagsFailed, await response.text());
+            return;
+        }
+
+        // PublishChanges
+        var data = await response.json();
+        await window.domain.PublishChanges(data.changes);
+    });
+
+    node.addEventListener("dragend", () => {
+        this.draggedNode = null;
+        this.CollapseEmptyTags();
+    });
+}
+
 TagTree.prototype.SwapTags = function (parentTag, tagName, targetTagName) {
     var sender = this.element.querySelector(`.tag[data-tagid='${parentTag}'][data-tag='${tagName}']`);
     var target = this.element.querySelector(`.tag[data-tagid='${parentTag}'][data-tag='${targetTagName}']`);
