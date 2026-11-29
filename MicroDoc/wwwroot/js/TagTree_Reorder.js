@@ -55,8 +55,7 @@
 
             node.classList.remove('drop-target');
 
-            clearTimeout(expandTimer);
-            expandTimer = null;
+            this.cancelExpandTimer();
 
             // Prevent moving tag into itself
             if (this.draggedNode === node) return;

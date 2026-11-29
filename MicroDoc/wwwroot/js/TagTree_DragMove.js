@@ -3,6 +3,13 @@
 
     var expandTimer = null;
     var expandSummary = null;
+
+    this.cancelExpandTimer = function () {
+        clearTimeout(expandTimer);
+        expandTimer = null;
+        expandSummary = null;
+    }
+
     // expand tag on dragenter after 800ms
     this.element.querySelectorAll("summary").forEach(summary => {
         summary.addEventListener('dragenter', e => {
@@ -13,7 +20,7 @@
             if (!details || details.open)
                 return;
 
-            clearTimeout(expandTimer);
+            this.cancelExpandTimer();
 
             expandTimer = setTimeout(() => {
                 details.open = true;
@@ -25,9 +32,7 @@
 
         summary.addEventListener('dragleave', e => {
             if (summary !== expandSummary) return;
-            clearTimeout(expandTimer);
-            expandTimer = null;
-            expandSummary = null;
+            this.cancelExpandTimer();
         });
     });
 
@@ -73,9 +78,7 @@
             e.stopPropagation();
 
             // cancel timer to expand summary
-            clearTimeout(expandTimer);
-            expandTimer = null;
-            expandSummary = null;
+            this.cancelExpandTimer();
 
             list.classList.remove('drop-target');
 
