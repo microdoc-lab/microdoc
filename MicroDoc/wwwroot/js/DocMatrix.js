@@ -57,6 +57,7 @@ DocMatrix.prototype.gridHeader = function () { return this.element.querySelector
 
 DocMatrix.prototype.tagRow = function (tag) { return this.element.querySelector(`.grid > tbody > tr[data-id="${tag}"]`); }
 DocMatrix.prototype.docElement = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.overlay > .doc[data-domain="${domain}"][data-id="${documentId}"]`); }
+DocMatrix.prototype.docElementByIndex = function (index) { return this.element.closest(".explorer").querySelector(`.overlay > .doc[data-docindex="${index}"]`); }
 DocMatrix.prototype.docInCell = function (domain, documentId) { return this.element.querySelector(`.grid > tbody > tr > td doc[data-domain="${domain}"][data-id="${documentId}"]`); }
 DocMatrix.prototype.docInReport = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.modal doc[data-domain="${domain}"][data-id="${documentId}"]`); }
 DocMatrix.prototype.docSelected = function () { return this.element.closest(".explorer").querySelector(".overlay .doc.selected"); }

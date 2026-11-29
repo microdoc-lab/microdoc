@@ -21,24 +21,7 @@
 
         e.preventDefault();
 
-        const sender = overlay.draggedDoc;
-        const target = docElement;
-
-        // Reorder DOM
-        const parentList = overlay;
-        const nodes = Array.from(parentList.children);
-        const draggedIndex = nodes.indexOf(sender);
-        const targetIndex = nodes.indexOf(target);
-
-        if (draggedIndex === -1 || targetIndex === -1) return;
-
-        if (draggedIndex >= targetIndex) {      // Insert before target                    
-            parentList.insertBefore(sender, target);
-        } else if (target.nextElementSibling) { // Insert after target                    
-            parentList.insertBefore(sender, target.nextElementSibling);
-        } else {                                // Insert last                    
-            parentList.appendChild(sender);
-        }
+        overlay.draggedDoc.doc.SwapDocs(docElement);
     });
 
     var grip = this.element.querySelector(".label");
@@ -73,3 +56,28 @@
 }
 
 Doc.prototype.behaviors.push(Doc.prototype.InitReorder);
+
+Doc.prototype.SwapDocs = function (target) {
+    const sender = this.element;
+
+    var overlay = this.overlay();
+    var explorer = this.explorer();
+
+    // Reorder DOM
+    const parentList = overlay;
+    const nodes = Array.from(parentList.children);
+    const draggedIndex = nodes.indexOf(sender);
+    const targetIndex = nodes.indexOf(target);
+
+    if (draggedIndex === -1 || targetIndex === -1) return;
+
+    if (draggedIndex >= targetIndex) {      // Insert before target                    
+        parentList.insertBefore(sender, target);
+    } else if (target.nextElementSibling) { // Insert after target                    
+        parentList.insertBefore(sender, target.nextElementSibling);
+    } else {                                // Insert last                    
+        parentList.appendChild(sender);
+    }
+
+    explorer.RenumberDocuments();
+}

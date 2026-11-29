@@ -153,14 +153,20 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
     // activate explorer
     this.ActivateExplorer(document.getElementById(explorerId));
 
-    // restore opened documents
-    const state = explorer.cookieState;
-    for (const doc of state.documents) {
-        await explorer.ActivateDocumentOrLoadAndOpen(doc.id);
-    }
+    try {
+        explorer.restoreOpenedDocuments = true;
 
-    // activate required document
-    await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId, true);
+        // restore opened documents
+        const state = explorer.cookieState;
+        for (const doc of state.documents) {
+            await explorer.ActivateDocumentOrLoadAndOpen(doc.id);
+        }
+
+        // activate required document
+        await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId, true);
+    } finally {
+        explorer.restoreOpenedDocuments = false;
+    }
 }
 
 Domain.prototype.GetActiveExplorer = function () {

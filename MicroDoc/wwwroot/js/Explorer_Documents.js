@@ -86,6 +86,16 @@ Explorer.prototype.RemoveCookieDocument = function(documentId) {
     return this.GetCookieRecentDocument();
 }
 
+Explorer.prototype.RenumberCookieDocuments = function() {
+    const docMatrix = this.docMatrix();
+    this.cookieState.documents.sort((a, b) => {
+        const aDoc = docMatrix.docElement(this.domain, a.id);
+        const bDoc = docMatrix.docElement(this.domain, b.id);
+        return aDoc.dataset.docindex - bDoc.dataset.docindex;
+    });
+    this.WriteCookie();
+}
+
 Explorer.prototype.GetCookieRecentDocument = function () { return this.cookieState.activationHistory[0] ?? null; }
 
 Explorer.prototype.GetCookieDocumentHeadingIndex = function (documentId) { return this.cookieState.documents.find(doc => doc.id === documentId)?.ind ?? null; }

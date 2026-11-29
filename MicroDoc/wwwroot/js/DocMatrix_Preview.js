@@ -143,6 +143,7 @@ DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent
     // clone doc element from template
     var template = document.getElementById(explorer.templateDocId);
     docElement = template.cloneNode(true);
+    docElement.id = "";
 
     // bind doc properties
     docElement.setAttribute("mode", mode);
@@ -169,6 +170,7 @@ DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent
     doc.documentId = documentId;
 
     // add component to DOM
+    explorer.NumberNewDocument(docElement);
     overlay.appendChild(docElement);
 
     // init component behaviors

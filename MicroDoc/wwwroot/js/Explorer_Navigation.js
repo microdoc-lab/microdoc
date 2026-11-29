@@ -5,6 +5,7 @@
     var docMatrix = this.docMatrix();
 
     this.disableTagTreeDocMatrixSync = false;
+    this.restoreOpenedDocuments = false;
 
     // synchronize DocMatrix with selected tag in TagTree
     // store selectedTag in cookie
@@ -136,6 +137,8 @@ Explorer.prototype.OnDocumentActivated = function (doc, restore) {
     const documentId = doc.element.dataset.id;
     const tagpath = DocParser.DocPath(documentId);
 
+    this.log(`OnDocumentActivated documentId: ${documentId}`);
+
     var selectedHeadingIndex = 0;
     if (!restore) {
         const mode = doc.element.getAttribute("mode");
@@ -157,6 +160,18 @@ Explorer.prototype.OnDocumentActivated = function (doc, restore) {
 
     // store active document
     this.AddCookieDocument(documentId, selectedHeadingIndex);
+
+    // swap documents
+    if (!this.restoreOpenedDocuments) {
+        const docElement = doc.element;
+        const docIndex = Number(docElement.dataset.docindex);
+        if (docIndex > 1) {
+            const secondDocElement = this.docMatrix().docElementByIndex(1);
+            doc.SwapDocs(secondDocElement);
+        }
+
+        this.RenumberDocuments();
+    }
 }
 
 Explorer.prototype.OnColumnPrintDialogOpened = function (column) {
@@ -197,12 +212,39 @@ Explorer.prototype.OnDocumentEditorSelectionChanged = function (doc) {
 
     // store active document
     this.AddCookieDocument(documentId, selectedHeadingIndex);
+    this.RenumberDocuments();
 }
 
 Explorer.prototype.OnDocumentClosed = async function (doc) {
     // remove active document
     this.RemoveCookieDocument(doc.documentId);
+    this.RenumberDocuments();
 
     // activate recent document
     this.ActivateRecentDocument();
+}
+
+Explorer.prototype.NumberNewDocument = function (docElement) {
+    const docs = [...this.element.querySelectorAll(".overlay > .doc")];
+
+    const maxIndex = docs.length
+        ? Math.max(...docs.map(el => Number(el.dataset.docindex)))
+        : -1;
+
+    docElement.dataset.docindex = maxIndex + 1;
+    docElement.style.setProperty('--index', maxIndex + 1);
+}
+
+Explorer.prototype.RenumberDocuments = function () {
+    // renumber documents in overlay
+    var index = 0;
+    this.element.querySelectorAll(".overlay > .doc").forEach(docElement => {
+        docElement.dataset.docindex = index;
+        docElement.style.setProperty('--index', index);
+        index++;
+    });
+
+    // renumber documents in cookie
+    if (!this.restoreOpenedDocuments)
+        this.RenumberCookieDocuments();
 }
