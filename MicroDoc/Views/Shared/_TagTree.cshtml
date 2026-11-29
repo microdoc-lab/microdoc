@@ -54,6 +54,10 @@
         @await Html.PartialAsync("_TagTreePart", module)
     }
     </ul>
+
+    <div style="display:none;">
+        @await Html.PartialAsync("_TagTreePart", Model.TemplateNode)
+    </div>
 </div>
 
 <script>

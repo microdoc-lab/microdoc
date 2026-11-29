@@ -5,10 +5,11 @@ TagTree.prototype.HandleTagChanges = async function (change) {
 
     switch (change.op) {
         case "NewTag":
-            if (change.external)
-                await this.Load(selectedTag);
-            else
-                await this.Load(selectedTag, expandedTag);              // reload tree, expand selected tag (to see newly created tag in it)
+            this.NewItem(change.newTag);
+            // if (change.external)
+            //     await this.Load(selectedTag);
+            // else
+            //     await this.Load(selectedTag, expandedTag);              // reload tree, expand selected tag (to see newly created tag in it)
             break;
 
         case "RenameTag":
@@ -58,6 +59,27 @@ TagTree.prototype.HandleTagChanges = async function (change) {
 }
 
 TagTree.prototype.changeHandlers.push(TagTree.prototype.HandleTagChanges);
+
+TagTree.prototype.NewItem = function (newTag) {
+    const parentTag = DocParser.TagParent(newTag);
+    const tagName = DocParser.TagName(newTag);
+
+    // clone tag element from template
+    var template = this.tagItem("*template*");
+    const tagItem = template.cloneNode(true);
+
+    // update item dataset
+    tagItem.dataset.domain = this.domain;
+    tagItem.dataset.id = newTag;
+    tagItem.dataset.tagid = parentTag;
+    tagItem.dataset.tag = tagName;
+
+    // update item title
+    const title = tagItem.querySelector(".title");
+    title.textContent = `[${tagName}]`;
+
+    this.AddItem(parentTag, tagItem);
+}
 
 TagTree.prototype.AddItem = function (parentTag, tagItem) {
     const parentItem = this.tagItem(parentTag);
