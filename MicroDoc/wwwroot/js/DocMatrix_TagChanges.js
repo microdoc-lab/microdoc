@@ -115,17 +115,21 @@ DocMatrix.prototype.MoveRow = function (tag, newTag) {
     if (!parentRow)
         return;
 
-    const parentList = tagRow.parentElement;
+    // get rows to moving rows after
+    const rows = this.GetTagRowWithChildren(tagRow);
+    // remove moving rows from grid
+    rows.forEach(row => row.remove());
+
+    // get rows to moving rows after
+    const parentList = parentRow.parentElement;
     const targetRows = this.GetTagRowWithChildren(parentRow);
     const lastTargetRow = targetRows.at(-1);
 
     // move rows in Grid
-    const rows = this.GetTagRowWithChildren(tagRow);
-    rows.forEach(row => row.remove());
-    if (lastTargetRow.nextElementSibling) {    // Insert after target                    
+    if (lastTargetRow.nextElementSibling) {     // Insert after target                    
         const lastTargetSibling = lastTargetRow.nextElementSibling;
         rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
-    } else {                                // Insert last                    
+    } else {                                    // Insert last                    
         rows.forEach(n => parentList.appendChild(n));
     }
 
