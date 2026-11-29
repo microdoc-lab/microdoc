@@ -39,8 +39,8 @@ DocMatrix.prototype.GetTagRowWithChildren = function (tagRow) {
     nodes.push(tagRow);
 
     let current = tagRow.nextElementSibling;
-    while (current && (tagRow.dataset.tag == "" || current.dataset.tag.startsWith(tagRow.dataset.tag + "/"))) {
-        if (current.dataset.tag != "*template*")
+    while (current && (tagRow.dataset.id == "" || current.dataset.id.startsWith(tagRow.dataset.id + "/"))) {
+        if (current.dataset.id != "*template*")
             nodes.push(current);
 
         current = current.nextElementSibling;
@@ -96,7 +96,7 @@ DocMatrix.prototype.NewRow = function (newTag) {
     tagRow.style.removeProperty('display');
 
     // update row dataset
-    tagRow.dataset.tag = newTag;
+    tagRow.dataset.id = newTag;
 
     // update row title
     const title = tagRow.querySelector("th tag");
@@ -105,7 +105,7 @@ DocMatrix.prototype.NewRow = function (newTag) {
 
     // update header tag-level
     const th = tagRow.querySelector("th");
-    th.dataset.tagLevel = DocParser.TagLevel(tagRow.dataset.tag) + 1;
+    th.dataset.tagLevel = DocParser.TagLevel(tagRow.dataset.id) + 1;
     th.style.setProperty('--tag-level', th.dataset.tagLevel);
 
     // update row documents
@@ -136,7 +136,7 @@ DocMatrix.prototype.RenameRow = function (tag, newTag) {
     const rows = this.GetTagRowWithChildren(tagRow);
     rows.forEach(row => {
         // update row dataset
-        row.dataset.tag = row.dataset.tag.replace(tag, newTag);
+        row.dataset.id = row.dataset.id.replace(tag, newTag);
 
         // update row title
         const title = row.querySelector("th tag");
@@ -183,7 +183,7 @@ DocMatrix.prototype.MoveRow = function (tag, newTag) {
     // update rows dataset
     rows.forEach(row => {
         // update row dataset
-        row.dataset.tag = row.dataset.tag.replace(tag, newTag);
+        row.dataset.id = row.dataset.id.replace(tag, newTag);
 
         // update row title
         const title = row.querySelector("th tag");
@@ -193,7 +193,7 @@ DocMatrix.prototype.MoveRow = function (tag, newTag) {
 
         // update header tag-level
         const th = row.querySelector("th");
-        th.dataset.tagLevel = DocParser.TagLevel(row.dataset.tag) + 1;
+        th.dataset.tagLevel = DocParser.TagLevel(row.dataset.id) + 1;
         th.style.setProperty('--tag-level', th.dataset.tagLevel);
 
         // update row documents

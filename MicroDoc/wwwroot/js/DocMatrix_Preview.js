@@ -63,7 +63,7 @@
                 docInCell = docCell.querySelector(`doc[data-document="${docName}"]`);
                 if (!docInCell) {
                     var domain = this.domain;
-                    var documentId = DocParser.DocId(docCell.closest("tr").dataset.tag, docName + ".txt");
+                    var documentId = DocParser.DocId(docCell.closest("tr").dataset.id, docName + ".txt");
 
                     var docPath = DocParser.DocPath(documentId);
 

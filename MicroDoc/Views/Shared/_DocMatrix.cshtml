@@ -50,7 +50,7 @@
 
 		@foreach (var row in Model.RowsPlusTemplate())
 		{
-			<tr data-tag="@row.Id" @(row.Id == "*template*" ? "style=display:none;" : "")>
+			<tr data-id="@row.Id" @(row.Id == "*template*" ? "style=display:none;" : "")>
 				@if (row.IsDomain)
 				{
 					<th data-tag-level="@row.Level" style="--tag-level:@row.Level;"><clip><tag data-id="@row.Id">@Model.Domain.Name</tag></clip></th>

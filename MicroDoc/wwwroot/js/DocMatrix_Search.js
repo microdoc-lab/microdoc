@@ -94,7 +94,7 @@ DocMatrix.prototype.Search = function (value) {
             predicate = `td[data-document="${document}"] doc[data-content*=${JSON.stringify(searchText)} i]`;
 
         predicates.push(predicate);
-        this.HighlightSearchText(`.docmatrix#${this.id} tr[data-tag] ${predicate}`, searchText, ranges)
+        this.HighlightSearchText(`.docmatrix#${this.id} tr[data-id] ${predicate}`, searchText, ranges)
     });
 
     // raise OnSearchChanged event
@@ -109,19 +109,19 @@ DocMatrix.prototype.Search = function (value) {
     this.ScrollToTop();
     
     // Hide all rows
-    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] { display: none; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-id] { display: none; }`, sheet.cssRules.length);
     // Show matched rows
-    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag]${predicates.map(p => `:has(${p})`).join("")} { display: table-row; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-id]${predicates.map(p => `:has(${p})`).join("")} { display: table-row; }`, sheet.cssRules.length);
 
     // Smooth all documents
-    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] doc { opacity: 0.5; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-id] doc { opacity: 0.5; }`, sheet.cssRules.length);
     // Highlight matched docs
     for (const p of predicates)
-        sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] ${p} { opacity: 1; }`, sheet.cssRules.length);
+        sheet.insertRule(`.docmatrix#${this.id} tr[data-id] ${p} { opacity: 1; }`, sheet.cssRules.length);
 
     // Smooth all headings
-    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] doc :is(h1,h2,h3) { opacity: 0.5; }`, sheet.cssRules.length);
-    sheet.insertRule(`.docmatrix#${this.id} tr[data-tag] doc section.has-match :is(h1,h2,h3) { opacity: 1; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-id] doc :is(h1,h2,h3) { opacity: 0.5; }`, sheet.cssRules.length);
+    sheet.insertRule(`.docmatrix#${this.id} tr[data-id] doc section.has-match :is(h1,h2,h3) { opacity: 1; }`, sheet.cssRules.length);
 
     // Register the Highlight object with the CSS identifier
     if (ranges.length > 0) {
