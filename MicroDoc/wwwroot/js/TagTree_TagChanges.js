@@ -6,10 +6,8 @@ TagTree.prototype.HandleTagChanges = async function (change) {
     switch (change.op) {
         case "NewTag":
             this.NewItem(change.newTag);
-            // if (change.external)
-            //     await this.Load(selectedTag);
-            // else
-            //     await this.Load(selectedTag, expandedTag);              // reload tree, expand selected tag (to see newly created tag in it)
+            if (!change.external)
+                this.ExpandTag(change.selectedTag);
             break;
 
         case "RenameTag":
