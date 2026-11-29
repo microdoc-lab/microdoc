@@ -99,8 +99,6 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, i
     // activate document or load document and open
     var docElement = docMatrix.docElement(this.domain, documentId);
     if (docElement) {
-        this.OnDocumentActivated(docElement.doc, true);
-
         const mode = docElement.getAttribute("mode");
 
         // restore active document
@@ -131,7 +129,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, i
     }
 }
 
-Explorer.prototype.OnDocumentActivated = function (doc, restore) {
+Explorer.prototype.OnDocumentActivated = function (doc) {
     // capture document context
     const domain = doc.element.dataset.domain;
     const documentId = doc.element.dataset.id;
@@ -139,18 +137,13 @@ Explorer.prototype.OnDocumentActivated = function (doc, restore) {
 
     this.log(`OnDocumentActivated documentId: ${documentId}`);
 
+    const mode = doc.element.getAttribute("mode");
+
     var selectedHeadingIndex = 0;
-    if (!restore) {
-        const mode = doc.element.getAttribute("mode");
-
-        // capture active document context
-        this.activeDocumentId = documentId;
-
-        if (mode == "view")
-            selectedHeadingIndex = GetSelectedHeadingIndex(doc.docViewer());
-        if (mode == "edit")
-            selectedHeadingIndex = GetHeadingIndexAtCursor(doc.txtEditor());
-    }
+    if (mode == "view")
+        selectedHeadingIndex = GetSelectedHeadingIndex(doc.docViewer());
+    if (mode == "edit")
+        selectedHeadingIndex = GetHeadingIndexAtCursor(doc.txtEditor());
 
     // update document title
     document.title = `${domain} ${tagpath}`;
