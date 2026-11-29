@@ -9,8 +9,7 @@ DocMatrix.prototype.HandleTagChanges = async function (change) {
             break;
 
         case "NewTag":
-            if (selectedTag == change.selectedTag || this.loadDeepLevels)
-                await this.Load(selectedTag);
+            this.NewRow(change.newTag);
             break;
 
         case "RenameTag":
@@ -41,7 +40,9 @@ DocMatrix.prototype.GetTagRowWithChildren = function (tagRow) {
 
     let current = tagRow.nextElementSibling;
     while (current && (tagRow.dataset.tag == "" || current.dataset.tag.startsWith(tagRow.dataset.tag + "/"))) {
-        nodes.push(current);
+        if (current.dataset.tag != "*template*")
+            nodes.push(current);
+
         current = current.nextElementSibling;
     }
 
@@ -78,6 +79,52 @@ DocMatrix.prototype.SwapRows = function (parentTag, tagName, targetTagName) {
         } else {                                // Insert last                    
             senderNodes.forEach(n => parentList.appendChild(n));
         }
+    }
+}
+
+DocMatrix.prototype.NewRow = function (newTag) {
+    const parentTag = DocParser.TagParent(newTag);
+    const tagName = DocParser.TagName(newTag);
+
+    const parentRow = this.tagRow(parentTag);
+    if (!parentRow)
+        return;
+
+    // clone tag element from template
+    var template = this.tagRow("*template*");
+    const tagRow = template.cloneNode(true);
+    tagRow.style.removeProperty('display');
+
+    // update row dataset
+    tagRow.dataset.tag = newTag;
+
+    // update row title
+    const title = tagRow.querySelector("th tag");
+    title.textContent = `[${tagName}]`;
+    title.dataset.id = newTag;
+
+    // update header tag-level
+    const th = tagRow.querySelector("th");
+    th.dataset.tagLevel = DocParser.TagLevel(tagRow.dataset.tag) + 1;
+    th.style.setProperty('--tag-level', th.dataset.tagLevel);
+
+    // update row documents
+    tagRow.querySelectorAll("td doc").forEach(doc => {
+        doc.dataset.id = doc.dataset.id.replace("*template*", newTag);
+        doc.dataset.tagpath = DocParser.DocTagPath(doc.dataset.id);
+    });
+
+    // get rows to insert new row after
+    const parentList = parentRow.parentElement;
+    const targetRows = this.GetTagRowWithChildren(parentRow);
+    const lastTargetRow = targetRows.at(-1);
+
+    // insert new row
+    if (lastTargetRow.nextElementSibling) {     // Insert after target                    
+        const lastTargetSibling = lastTargetRow.nextElementSibling;
+        parentList.insertBefore(tagRow, lastTargetSibling);
+    } else {                                    // Insert last                    
+        parentList.appendChild(tagRow);
     }
 }
 

@@ -9,5 +9,12 @@ namespace MicroDoc.Models
         public string SelectedTag { get; set; }
         public bool LoadDeepLevels { get; set; }
         public List<TagNode> Rows { get; set; } = new();
+        public TagNode TemplateRow { get; set; } = new TagNode { Tag = "*template*" };
+
+        public IEnumerable<TagNode> RowsPlusTemplate() 
+        {
+            foreach (var row in Rows) yield return row;
+            yield return TemplateRow;
+        }
     }
 }
