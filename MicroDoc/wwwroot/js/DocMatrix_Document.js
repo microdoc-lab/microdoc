@@ -88,40 +88,47 @@ DocMatrix.prototype.HandleDocumentClick = async function (event, select, contain
             return;
 
         // find & check the section
-        const section = event.target.closest("section");
-        if (!section)
-            return false;
+        var section = event.target.closest("section");
 
-        // obtain section heading
-        var heading = section.querySelector("h1, h2, h3");
-        if (heading) {
-            var docElement = heading.closest(".doc, doc");
-            const domain = docElement.dataset.domain;
-            const documentId = docElement.dataset.id;
-            const headingText = heading.textContent;
-
-            this.log(`SelectHeading domain: ${domain}, documentId: ${documentId}, headingText: ${headingText}`);
-            // select heading
-            SelectElement(heading);
-
-            // select docElement
-            this.SelectDocument(docElement);
-
-            if (container) {
-                // scroll to clicked heading (print preview TOC)
-                if (scrollOnSelect && !IsFullyVisibleAndAboveMiddle(heading, container))
-                    heading.scrollIntoView({ behavior: "auto", block: "start" });
-
-                this.modal().scrollTo({ behavior: 'auto', top: 0 });
-
-                window.scrollTo({ behavior: 'auto', top: 0 });
-
-                // add selected class to heading
-                container.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
-                heading.classList.add('selected');
+        if (!section) {
+            var docElement = event.target.closest(".doc, doc");
+            if (docElement) {
+                section = docElement.querySelector("section");
             }
+        }
 
-            return true;
+        if (section) {
+            // obtain section heading
+            var heading = section.querySelector("h1, h2, h3");
+            if (heading) {
+                var docElement = heading.closest(".doc, doc");
+                const domain = docElement.dataset.domain;
+                const documentId = docElement.dataset.id;
+                const headingText = heading.textContent;
+
+                this.log(`SelectHeading domain: ${domain}, documentId: ${documentId}, headingText: ${headingText}`);
+                // select heading
+                SelectElement(heading);
+
+                // select docElement
+                this.SelectDocument(docElement);
+
+                if (container) {
+                    // scroll to clicked heading (print preview TOC)
+                    if (scrollOnSelect && !IsFullyVisibleAndAboveMiddle(heading, container))
+                        heading.scrollIntoView({ behavior: "auto", block: "start" });
+
+                    this.modal().scrollTo({ behavior: 'auto', top: 0 });
+
+                    window.scrollTo({ behavior: 'auto', top: 0 });
+
+                    // add selected class to heading
+                    container.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
+                    heading.classList.add('selected');
+                }
+
+                return true;
+            }
         }
     }
 
