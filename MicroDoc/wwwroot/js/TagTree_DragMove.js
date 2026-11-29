@@ -27,7 +27,7 @@ TagTree.prototype.InitSummaryDragNDrop = function (summary) {
 
         const details = summary.closest('details');
 
-        if (!details || details.open)
+        if (!details || details.open || this.draggedNode.closest(".tag").contains(details))
             return;
 
         this.cancelExpandTimer();
