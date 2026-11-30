@@ -172,6 +172,7 @@ DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent
     // add component to DOM
     explorer.NumberNewDocument(docElement);
     overlay.appendChild(docElement);
+    explorer.SetOverlayChildCount();
 
     // init component behaviors
     doc.InitBehaviors();

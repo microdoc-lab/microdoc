@@ -228,6 +228,11 @@ Explorer.prototype.NumberNewDocument = function (docElement) {
     docElement.style.setProperty('--index', maxIndex + 1);
 }
 
+Explorer.prototype.SetOverlayChildCount = function () {
+    const docCount = this.element.querySelectorAll(".overlay > .doc").length;
+    this.overlay().style.setProperty('--child-count', docCount);
+}
+
 Explorer.prototype.RenumberDocuments = function () {
     // renumber documents in overlay
     var index = 0;
@@ -236,6 +241,8 @@ Explorer.prototype.RenumberDocuments = function () {
         docElement.style.setProperty('--index', index);
         index++;
     });
+
+    this.overlay().style.setProperty('--child-count', index);
 
     // renumber documents in cookie
     if (!this.restoreOpenedDocuments)

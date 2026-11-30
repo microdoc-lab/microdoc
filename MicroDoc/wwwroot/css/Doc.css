@@ -47,6 +47,16 @@
 .explorer .overlay .doc:nth-child(n+4) .editor { max-height: 20px; overflow: hidden; }
 .explorer .overlay .doc:nth-child(n+4) .viewer section { display: none; }
 
+/* Overlay Right */
+.container.overlay-right { margin-left: 7px; }
+
+.container.overlay-right .explorer { position: static; }
+.container.overlay-right .explorer .overlay { top: 57px; bottom: 25px; left: auto; width: calc(100% - 1320px); }    /* subtract header and footer heights */
+.container.overlay-right .explorer .overlay .doc { left: auto; width: 100%; height: 50%; }
+.container.overlay-right .explorer .overlay .doc:nth-child(2) { top: 0%; }
+.container.overlay-right .explorer .overlay .doc:nth-child(3) { top: 50%; height: calc(50% - (var(--child-count) - 2) * 30px); }
+.container.overlay-right .explorer .overlay .doc:nth-child(n+4) { bottom: calc((var(--index) - 2) * 30px + 10px); top: auto; }
+
 /* Toolbar */
 .explorer .overlay .toolbar {
     position: absolute;
