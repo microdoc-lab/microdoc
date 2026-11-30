@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="~/css/Domain_Options.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/Domain_Features.css" asp-append-version="true" />
 </head>
-<body>
+<body overlay="right">
     <header>
         @await Html.PartialAsync("_Security")
 
@@ -60,6 +60,10 @@
                         }
                     </ul>
 
+                    <div class="overlay-links me-3">
+                        <a class="to-right" href="#" onclick="ChangeOverlay('right'); return false;">[→]</a>
+                        <a class="to-bottom"  href="#" onclick="ChangeOverlay('bottom'); return false;">[↓]</a>
+                    </div>
                     <div class="lang-links me-3">
                         @await Html.PartialAsync("_Lang")
                     </div>
@@ -137,7 +141,7 @@
 
     @Html.AntiForgeryToken()
 
-    <div class="container overlay-right">
+    <div class="container">
         <main role="main">
             @RenderBody()
         </main>
@@ -150,6 +154,7 @@
 
     <script type="text/javascript">
         InitLanguage();
+        InitOverlay();
 
         LocalizeElement(document.querySelector("header"));
 

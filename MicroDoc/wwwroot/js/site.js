@@ -77,3 +77,17 @@ async function SimpleLogin() {
 
     location.reload();
 }
+
+function InitOverlay() {
+    var value = document.cookie
+        .split('; ')
+        .find(cookie => cookie.startsWith('Overlay='))
+        ?.substring('Overlay='.length) ?? 'bottom';
+
+    document.querySelector('body').setAttribute('overlay', value);
+}
+
+function ChangeOverlay(value) {
+    document.cookie = `Overlay=${value}; path=/; max-age=31536000; SameSite=Lax`;
+    document.querySelector('body').setAttribute('overlay', value);
+}
