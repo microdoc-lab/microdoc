@@ -3,6 +3,7 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+    margin-top: 4px;
     padding: 0px 3px;
     font-size: smaller;
     font-weight: bold;
