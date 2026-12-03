@@ -1,6 +1,8 @@
 ﻿@using MicroDoc.Services
+@using Microsoft.AspNetCore.Mvc.Razor
 @inject DomainOptions _domainOptions
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
+@inject IRazorViewEngine RazorViewEngine
 
 @{
     Model.Id = "domainExplorers";
@@ -12,7 +14,12 @@
         var language = Context.Request.Cookies["Language"] ?? "US";
         var viewPath = $"~/Views/Landing/{language}.cshtml";
 
-        if (!System.IO.File.Exists(viewPath.Replace("~", Environment.ContentRootPath)))
+        var result = RazorViewEngine.GetView(
+            executingFilePath: null,
+            viewPath: viewPath,
+            isMainPage: false);
+
+        if (!result.Success)
         {
             viewPath = "~/Views/Landing/US.cshtml";
         }
