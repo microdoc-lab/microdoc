@@ -2,7 +2,7 @@
     this.debug('InitSoftHover');
 
     enableSoftHover("tree",
-        `#${this.id} .tree-panel .tag-tree .domain.title`, `#${this.id} .tree-panel .tag-tree`, 700, 500);
+        `#${this.id} .tree-panel .tag-tree .domain .title`, `#${this.id} .tree-panel .tag-tree`, 700, 500);
 
     enableSoftHover("grid",
         `#${this.id} .docmatrix .grid tr:nth-child(1)`, `#${this.id} .docmatrix .grid`, 700, 500);
