@@ -11,6 +11,7 @@
 }
 
 /* Heading prefix */
+/*
 .doc[data-tagpath], doc:not(.preview)[data-tagpath] {
     --heading-prefix: attr(data-tagpath);
 }
@@ -20,6 +21,7 @@
 }
 
 .print-page doc:not(.preview) :is(h1,h2,h3)::before { content: ''; }
+*/
 
 /* Headings */
 .doc :is(h1,h2,h3), doc :is(h1,h2,h3) {
