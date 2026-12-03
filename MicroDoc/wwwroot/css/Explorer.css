@@ -30,10 +30,13 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
 /* Modal */
 .explorer > .modal {
     position: absolute;
+    top: 20px;
     left: 0px;
     right: 0px;
-    bottom: 0px;
-    z-index: 30;
+    bottom: -10px;
+    width: auto;
+    height: auto;
+    z-index: 31;
     overflow: hidden;
     
     display: none;
