@@ -33,7 +33,7 @@
             callout = ToCssClass(callout);
             isCodeSection = callout == "code";
 
-            var @class = callout != null ? $" class=\"callout {callout}\" callout=\"({callout})\" title=\"{callout}\"" : null;
+            var @class = callout != null ? $" class=\"callout {callout}\" callout=\"({callout})\"" : null;
 
             html.Append("<section").Append(@class).Append(">")
                 .Append("<h").Append(level).Append(">")
