@@ -10,29 +10,32 @@
     let sectionPreview = null;
     enableSoftHover("grid",
         `#${this.id} .docmatrix .grid tr:nth-child(1)`, `#${this.id} .docmatrix .grid`, 700, 500,
-        null,
-        null,
-        element => sectionPreview != null && sectionPreview.matches(':hover')   // don't unhover if section preview shown
+        /* overCallback */ null,
+        /* outCallback */ null,
+        /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("grid cell",
         `#${this.id} .docmatrix .grid td`, null, 300, 600,
-        null,
-        null,
-        element => sectionPreview != null && sectionPreview.matches(':hover')   // don't unhover if section preview shown
+        /* overCallback */ element => clearAllGridCellHover(),                                          // on hover - remove .hover from all other grid cells
+        /* outCallback */ null,
+        /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("doc section",
         `#${this.id} .docmatrix .grid td:not(.misc) doc section`, null, 600, 600,
-        element => showSectionPreview(element),                                 // on hover - clone section into overlayPreview layer
-        element => clearSectionPreview(),                                       // on unhover - remove section preview
-        element => sectionPreview != null && sectionPreview.matches(':hover')   // don't unhover if section preview shown
+        /* overCallback */ element => {
+            clearAllGridDocSectionHover();                                                              // on hover - remove .hover from all other doc sections
+            showSectionPreview(element);                                                                // on hover - clone section into overlayPreview layer
+        },
+        /* outCallback */ element => clearSectionPreview(),                                             // on unhover - remove section preview
+        /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("preview doc",
         `#${this.id} .overlay-preview.doc section`, null, 0, 600,
-        null,
-        element => {
+        /* overCallback */ null,
+        /* outCallback */ element => {
             const section = element.original;
             const cell = section.closest("td");
             const grid = cell.closest(".grid");
@@ -99,8 +102,12 @@
         sectionPreview = null;
     }
 
-    function clearGridCellHover() {
+    function clearAllGridCellHover() {
         element.querySelectorAll(".docmatrix .grid td").forEach(td => td.classList.remove("hover"));
+    }
+
+    function clearAllGridDocSectionHover() {
+        element.querySelectorAll(".docmatrix .grid td:not(.misc) doc section").forEach(section => section.classList.remove("hover"));
     }
 }
 
