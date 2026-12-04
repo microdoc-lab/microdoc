@@ -47,6 +47,7 @@ DocMatrix.prototype.ApplyChanges = async function (change) {
 // Api
 DocMatrix.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
 DocMatrix.prototype.overlay = function () { return this.element.closest(".explorer").querySelector(".overlay"); }
+DocMatrix.prototype.overlayPreview = function () { return this.element.closest(".explorer").querySelector(".overlay-preview"); }
 DocMatrix.prototype.modal = function () { return this.element.closest(".explorer").querySelector(".modal"); }
 DocMatrix.prototype.isModalOpened = function () { return this.element.closest(".explorer").querySelector(".modal").style.display == "block"; }
 DocMatrix.prototype.isModalBackground = function () { return this.element.closest(".explorer").querySelector(".modal").classList.contains("background"); }

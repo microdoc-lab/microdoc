@@ -27,6 +27,17 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
     font-size: 0px;
 }
 
+/* Preview */
+.explorer > .overlay-preview {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    z-index: 10;
+    pointer-events: none;  
+}
+
 /* Modal */
 .explorer > .modal {
     position: absolute;

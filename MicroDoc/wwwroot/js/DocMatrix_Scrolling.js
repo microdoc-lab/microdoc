@@ -16,12 +16,16 @@ DocMatrix.prototype.ScrollTo = function (position) {
     const docPanel = this.explorer().docPanel();
     const grid = this.grid();
     const header = this.gridHeader();
+    const overlayPreview = this.overlayPreview();
 
     const maxScroll = grid.offsetHeight - docPanel.offsetHeight / 2;
 
     this.scrollPosition = Math.max(0, Math.min(maxScroll, position));
 
     grid.style.transform = `translateY(${-this.scrollPosition}px)`;
+
+    // remove section preview on scrolling
+    overlayPreview.replaceChildren();
 
     header.querySelectorAll("th").forEach(th => th.style.transform = `translateY(${this.scrollPosition}px)`);
 }

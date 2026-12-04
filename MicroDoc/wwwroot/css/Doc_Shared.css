@@ -162,7 +162,7 @@ error {
 }
 
 /* Callouts */
-.doc section.callout:not(.code), doc:not(.preview) section.callout:not(.code),
+.doc:not(.preview) section.callout:not(.code), doc:not(.preview) section.callout:not(.code),
 .doc p.callout:not(.code), doc p.callout:not(.code) {
     border: 1px solid #888;
     border-radius: 6px;
@@ -171,7 +171,7 @@ error {
     break-inside: avoid;
 }
 
-.doc section.callout:not(.code)::before, doc:not(.preview) section.callout:not(.code)::before,
+.doc:not(.preview) section.callout:not(.code)::before, doc:not(.preview) section.callout:not(.code)::before,
 .doc p.callout:not(.code)::before, doc p.callout:not(.code)::before {
     content: attr(callout) ' ';
     color: darkblue;

@@ -1,5 +1,5 @@
 ﻿// soft hover
-function enableSoftHover(code, overselector, outselector, overDelay = 500, outDelay = 300) {
+function enableSoftHover(code, overselector, outselector, overDelay = 500, outDelay = 300, overCallback = null, outCallback = null, testOutCallback = null) {
     let enterTimer = null;
     let pendingEnter = null;
     let activeElement = null;
@@ -31,8 +31,18 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         //    activeElement.classList.remove("hover");
         //}
 
+        if (overCallback)
+            overCallback(element);
+
         element.classList.add("hover");
         activeElement = element;
+    }
+
+    function deactivate(element) {
+        if (outCallback && outCallback(element))
+            return;
+
+        element.classList.remove("hover");
     }
 
     // hover element when mouse pointer over overselector
@@ -84,6 +94,9 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
             element.contains(event.relatedTarget))
             return;
 
+        if (testOutCallback && testOutCallback(element))
+            return;
+
         // console.log(code + " pointerout " + element + " " + outDelay);
 
         if (pendingEnter === element)
@@ -96,7 +109,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         cancelLeave(element);
 
         const timer = setTimeout(() => {
-            element.classList.remove("hover");
+            deactivate(element);
 
             if (activeElement === element)
                 activeElement = null;
@@ -130,7 +143,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
             overelement.contains(event.relatedTarget))
             return;
 
-        // console.log(code + " pointerout " + element + " " + outDelay);
+        // console.log(code + " pointerout2 " + element + " " + outDelay);
 
         if (pendingEnter === element)
             cancelEnter();
@@ -142,7 +155,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         cancelLeave(element);
 
         const timer = setTimeout(() => {
-            element.classList.remove("hover");
+            deactivate(element);
 
             if (activeElement === element)
                 activeElement = null;

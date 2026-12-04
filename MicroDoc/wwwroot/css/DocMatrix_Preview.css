@@ -35,7 +35,8 @@
     margin: 0px;
 }
 
-.docmatrix .grid td doc section:hover :is(h1, h2, h3) {
+.docmatrix .grid td doc section:hover :is(h1, h2, h3),
+.docmatrix .grid td doc section.hover :is(h1, h2, h3) {
     color: red;
     background-color: var(--doc-background);
     border: 1px solid #ccc;
@@ -62,6 +63,7 @@
     padding: 0px 3px 0px 3px;
 }
 
+/*
 .docmatrix .grid td:not(.misc) doc section.hover > content:not(:has(> p:empty:only-child)) {
     display: block;
     background-color: var(--doc-background);
@@ -71,22 +73,43 @@
     border: 1px solid #ccc;
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
+*/
+
+/* Preview content */
+.explorer .overlay-preview.doc section :is(h1, h2, h3) {
+    display: none;
+}
+
+.explorer .overlay-preview.doc section > content:not(:has(> p:empty:only-child)) {
+    display: block;
+    background-color: var(--doc-background);
+    margin-top: 17px;
+    width: 50cqw;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    pointer-events: auto;
+}
 
 /* Image */
 /* discard shared styles */
-.docmatrix .grid td doc gallery {
+.docmatrix .grid td doc gallery,
+.explorer .overlay-preview.doc gallery {
     position: initial;
 }
 
-.docmatrix .grid td doc gallery + * {
+.docmatrix .grid td doc gallery + *,
+.explorer .overlay-preview.doc gallery + * {
     padding-top: 0px;
 }
 
 /* Custom orientation/scale in preview */
-.docmatrix .grid td doc gallery img {
+.docmatrix .grid td doc gallery img,
+.explorer .overlay-preview.doc gallery img {
     transform-origin: bottom left !important;
 }
 
-.docmatrix .grid td doc gallery imgw.hover img {
+.docmatrix .grid td doc gallery imgw.hover img,
+.explorer .overlay-preview.doc gallery imgw.hover img {
     transform: scale(5);
 }
