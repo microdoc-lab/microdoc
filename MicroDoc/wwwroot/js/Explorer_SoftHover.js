@@ -12,23 +12,34 @@
         `#${this.id} .docmatrix .grid tr:nth-child(1)`, `#${this.id} .docmatrix .grid`, 700, 500,
         /* overCallback */ null,
         /* outCallback */ null,
+        /* testOverCallback */ null,
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("grid cell",
         `#${this.id} .docmatrix .grid td`, null, 300, 600,
-        /* overCallback */ element => clearAllGridCellHover(),                                          // on hover - remove .hover from all other grid cells
+        /* overCallback */ element => {
+            if (sectionPreview != null && sectionPreview.matches(':hover'))
+                return true;                                                                            // don't hover grid cell if section preview shown and hovered
+
+            clearAllGridCellHover();                                                                    // on hover - remove .hover from all other grid cells
+        },
         /* outCallback */ null,
+        /* testOverCallback */ null,
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("doc section",
         `#${this.id} .docmatrix .grid td:not(.misc) doc section`, null, 600, 600,
         /* overCallback */ element => {
+            if (sectionPreview != null && sectionPreview.matches(':hover'))
+                return true;                                                                            // don't hover doc section if section preview shown and hovered
+
             clearAllGridDocSectionHover();                                                              // on hover - remove .hover from all other doc sections
             showSectionPreview(element);                                                                // on hover - clone section into overlayPreview layer
         },
         /* outCallback */ element => clearSectionPreview(),                                             // on unhover - remove section preview
+        /* testOverCallback */ null,
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 

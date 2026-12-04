@@ -1,5 +1,5 @@
 ﻿// soft hover
-function enableSoftHover(code, overselector, outselector, overDelay = 500, outDelay = 300, overCallback = null, outCallback = null, testOutCallback = null) {
+function enableSoftHover(code, overselector, outselector, overDelay = 500, outDelay = 300, overCallback = null, outCallback = null, testOverCallback = null, testOutCallback = null) {
     let enterTimer = null;
     let pendingEnter = null;
     let activeElement = null;
@@ -31,8 +31,8 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         //    activeElement.classList.remove("hover");
         //}
 
-        if (overCallback)
-            overCallback(element);
+        if (overCallback && overCallback(element))
+            return;
 
         element.classList.add("hover");
         activeElement = element;
@@ -61,6 +61,9 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         // Ignore movement within the same matching element.
         if (event.relatedTarget instanceof Node &&
             overelement.contains(event.relatedTarget))
+            return;
+
+        if (testOverCallback && testOverCallback(element))
             return;
 
         // console.log(code + " pointerover " + element + " " + overDelay);
