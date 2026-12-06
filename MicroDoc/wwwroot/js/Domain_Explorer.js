@@ -67,6 +67,8 @@
 
             // close document
             docElement.doc.CloseDocument();
+
+            e.stopPropagation();
         }
     });
 

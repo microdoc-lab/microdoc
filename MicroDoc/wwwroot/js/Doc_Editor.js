@@ -13,6 +13,8 @@
                 docElement.doc.SaveDocument();
 
             docElement.doc.CloseDocument();
+
+            e.stopPropagation();
         }
     });
 
