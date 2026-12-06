@@ -2,6 +2,7 @@
     this.debug('InitSoftHover');
 
     const overlayPreview = this.overlayPreview();
+    const docMatrix = this.docMatrix();
     const element = this.element;
 
     enableSoftHover("tree",
@@ -105,6 +106,8 @@
 
         overlayPreview.appendChild(clone);
 
+        docMatrix.CloneHighlightingRanges(element, clone);
+
         sectionPreview = clone;
     }
 
@@ -112,6 +115,8 @@
         overlayPreview.replaceChildren();
         sectionPreview = null;
     }
+
+    this.clearSectionPreview = clearSectionPreview;
 
     function clearAllGridCellHover() {
         element.querySelectorAll(".docmatrix .grid td").forEach(td => td.classList.remove("hover"));

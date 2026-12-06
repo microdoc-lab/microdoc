@@ -65,6 +65,8 @@ DocMatrix.prototype.Search = function (value) {
 
     const sheet = this.searchStyle.sheet;
 
+    this.explorer().clearSectionPreview();
+
     // Delete all existing rules
     while (sheet.cssRules.length > 0)
         sheet.deleteRule(0);
@@ -158,6 +160,86 @@ DocMatrix.prototype.HighlightSearchTextInDocument = function (doc, searchText, r
         }
     }
 }
+
+DocMatrix.prototype.CloneHighlightingRanges = function (source, target) {
+    const sourceWalker = document.createTreeWalker(
+        source,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const targetWalker = document.createTreeWalker(
+        target,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const sourceNodes = [];
+    const targetNodes = [];
+
+    let node;
+
+    while ((node = sourceWalker.nextNode()))
+        sourceNodes.push(node);
+
+    while ((node = targetWalker.nextNode()))
+        targetNodes.push(node);
+
+    if (sourceNodes.length !== targetNodes.length)
+        return;
+
+    const nodeIndexes = new Map();
+
+    sourceNodes.forEach((node, index) => {
+        nodeIndexes.set(node, index);
+    });
+
+    const clonedRanges = [];
+
+    for (const [name, highlight] of CSS.highlights) {
+        // Avoid copying already-created preview highlights.
+        if (name != "doc-matrix-search-results")
+            continue;
+
+        for (const range of highlight) {
+            if (!source.contains(range.startContainer) ||
+                !source.contains(range.endContainer))
+                continue;
+
+            const startIndex = nodeIndexes.get(range.startContainer);
+            const endIndex = nodeIndexes.get(range.endContainer);
+
+            if (startIndex === undefined || endIndex === undefined)
+                continue;
+
+            const clonedRange = new Range();
+
+            clonedRange.setStart(
+                targetNodes[startIndex],
+                range.startOffset
+            );
+
+            clonedRange.setEnd(
+                targetNodes[endIndex],
+                range.endOffset
+            );
+
+            clonedRanges.push(clonedRange);
+        }
+    }
+
+    if (clonedRanges.length) {
+
+        let highlight = CSS.highlights.get("doc-matrix-search-results");
+
+        if (!highlight) {
+            highlight = new Highlight();
+            CSS.highlights.set("doc-matrix-search-results", highlight);
+        }
+
+        for (const range of clonedRanges) {
+            highlight.add(range);
+        }
+    }
+};
 
 DocMatrix.prototype.GetSearchStrings = function () {
     var grid = this.grid();
