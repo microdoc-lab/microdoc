@@ -120,7 +120,7 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
     background: color-mix(in srgb, var(--color) var(--opacity), transparent);
 }
 
-.explorer .tree-panel:has(.tag-tree.hover) {
+body[overlay="bottom"] .explorer .tree-panel:has(.tag-tree.hover) {
     --opacity: 100%;
 }
 
@@ -128,7 +128,7 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
     position: relative;
 }
 
-.explorer .tree-panel .tag-tree.hover {
+body[overlay="bottom"] .explorer .tree-panel .tag-tree.hover {
     z-index: 20;
     background: var(--tree-background);
 }

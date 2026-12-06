@@ -18,7 +18,7 @@
     border-spacing: 0;
 }
 
-.docmatrix .grid.hover {
+body[overlay="bottom"] .docmatrix .grid.hover {
     z-index: 20;
     --opacity: 100%;
 }
