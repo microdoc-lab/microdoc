@@ -66,6 +66,11 @@
     padding: 1px 3px;
 }
 
+/* use-cases table */
+.doc[data-document="usecases"] .table td:first-child, doc[data-document="usecases"] .table td:first-child {
+    width: 40%;
+}
+
 /* Image */
 .doc gallery, doc gallery {
     position: absolute;
