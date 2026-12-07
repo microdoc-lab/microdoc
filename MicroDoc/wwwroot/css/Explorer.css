@@ -10,7 +10,6 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
 
 .explorer {
     position: relative;
-    border: 1px solid #ccc;
     container-type: inline-size;
 }
 
