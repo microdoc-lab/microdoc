@@ -33,9 +33,9 @@
         const documentId = this.element.dataset.id;
 
         this.log(`SelectAndScrollEditor domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, focus: ${focus}`);
-        SelectAndScrollEditor(txtEditor, headingIndex, focus);
         explorer.OnDocumentActivated(this);
         docMatrix.SelectDocument(this.element);
+        SelectAndScrollEditor(txtEditor, headingIndex, focus);
     }
 
     // activate document when editor got focus
