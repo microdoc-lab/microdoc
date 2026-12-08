@@ -34,6 +34,10 @@ body {
 }
 
 /* Nav bar */
+.navbar {
+    z-index: 1;
+}
+
 .navbar-brand {
     padding-right: .5rem;
     padding-left: .5rem;
@@ -66,7 +70,7 @@ main {
 footer {
     position: sticky;
     bottom: 0;
-    z-index: 50;
+    z-index: 1;
 }
 
 /* Buttons */
