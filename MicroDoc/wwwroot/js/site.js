@@ -90,4 +90,5 @@ function InitOverlay() {
 function ChangeOverlay(value) {
     document.cookie = `Overlay=${value}; path=/; max-age=31536000; SameSite=Lax`;
     document.querySelector('body').setAttribute('overlay', value);
+    DocumentAdjustImageGalleryPositionAndVisibility();
 }
