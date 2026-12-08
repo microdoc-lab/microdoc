@@ -78,6 +78,10 @@ TagTree.prototype.NewItem = function (newTag) {
 
     this.AddItem(parentTag, tagItem);
 
+    // init behaviors for new tag
+    this.InitNodeSelection(tagItem);
+    this.InitNodeToggle(tagItem);
+
     // init DragNDrop behaviors
     tagItem.querySelectorAll(".title").forEach(node =>
         this.InitNodeDragNDrop(node));

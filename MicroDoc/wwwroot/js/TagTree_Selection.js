@@ -2,16 +2,8 @@
     this.debug('InitSelection');
 
     // Node click for selection
-    const treeNodes = this.element.querySelectorAll(".title");
-    treeNodes.forEach(titleNode => {
-        titleNode.addEventListener("click", (event) => {
-            event.stopPropagation(); // prevent parent triggers
-            const tagNode = titleNode.closest(".tag");
-
-            this.log(`OnTagSelected tagId: ${tagNode.dataset.id}`);
-            this.InternalSelectTag(tagNode);
-        });
-    });
+    this.element.querySelectorAll(".tag").forEach(tagNode =>
+        this.InitNodeSelection(tagNode));
 
     // Default event handler
     options.OnTagSelected ??= function (tagId) {
@@ -24,6 +16,15 @@
 TagTree.prototype.behaviors.push(TagTree.prototype.InitSelection);
 
 // Api
+TagTree.prototype.InitNodeSelection = function (tagNode) {
+    tagNode.querySelector(".title").addEventListener("click", (event) => {
+        event.stopPropagation(); // prevent parent triggers
+
+        this.log(`OnTagSelected tagId: ${tagNode.dataset.id}`);
+        this.InternalSelectTag(tagNode);
+    });
+}
+
 TagTree.prototype.SelectTag = function (tagId) {
     this.log(`SelectTag tagId: ${tagId}`);
 

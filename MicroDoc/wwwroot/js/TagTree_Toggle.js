@@ -1,43 +1,45 @@
 ﻿TagTree.prototype.InitToggle = function (options) {
     this.debug('InitToggle');
 
-    // Prevent toggle by clicking on Title
-    const titleElements = this.element.querySelectorAll(".title");
-    titleElements.forEach(details => {
-        details.addEventListener("click", (event) => {
-            event.preventDefault(); // prevent default toggle for other clicks
-        });
-    });
-
-    // Collapse all nested nodes when a node is collapsed
-    this.element.querySelectorAll('details').forEach(details => {
-        details.addEventListener('toggle', () => {
-            if (!details.open) {
-                details.querySelectorAll('details[open]').forEach(child => {
-                    child.open = false;
-                });
-            }
-        });
-    });
-
-    // When expanding a node, collapse its siblings
-    this.element.querySelectorAll('details').forEach(details => {
-        details.addEventListener('toggle', () => {
-            if (details.open) {
-                var level = details.closest(".tag-list");
-                level
-                    .querySelectorAll('details')
-                    .forEach(sibling => {
-                        if (sibling !== details && sibling.closest('.tag-list') == level) {
-                            sibling.open = false;
-                        }
-                    });
-            }
-        });
-    });
+    this.element.querySelectorAll(".tag").forEach(tagNode =>
+        this.InitNodeToggle(tagNode));
 }
 
 TagTree.prototype.behaviors.push(TagTree.prototype.InitToggle);
+
+// Api
+TagTree.prototype.InitNodeToggle = function (tagNode) {
+    // Prevent toggle by clicking on Title
+    tagNode.querySelector(".title").addEventListener("click", (event) => {
+        event.preventDefault(); // prevent default toggle for other clicks
+    });
+
+    const details = tagNode.querySelector('details');
+    if (!details) return;
+
+    // Collapse all nested nodes when a node is collapsed    
+    details.addEventListener('toggle', () => {
+        if (!details.open) {
+            details.querySelectorAll('details[open]').forEach(child => {
+                child.open = false;
+            });
+        }
+    });
+
+    // When expanding a node, collapse its siblings
+    details.addEventListener('toggle', () => {
+        if (details.open) {
+            var level = details.closest(".tag-list");
+            level
+                .querySelectorAll('details')
+                .forEach(sibling => {
+                    if (sibling !== details && sibling.closest('.tag-list') == level) {
+                        sibling.open = false;
+                    }
+                });
+        }
+    });
+}
 
 TagTree.prototype.ExpandedTag = function () {
     // find all expanded tags
