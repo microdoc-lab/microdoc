@@ -80,6 +80,11 @@ body[overlay="right"] .explorer .overlay .doc:nth-child(n+4) { bottom: calc((var
     pointer-events: none;
     font-size: 0;
     white-space: nowrap;
+    opacity: 0.5;
+}
+
+.explorer .overlay .toolbar:hover {
+    opacity: 1;
 }
 
 .explorer .overlay .toolbar button.right {
