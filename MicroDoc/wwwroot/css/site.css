@@ -34,10 +34,6 @@ body {
 }
 
 /* Nav bar */
-.navbar {
-    z-index: 50;
-}
-
 .navbar-brand {
     padding-right: .5rem;
     padding-left: .5rem;
