@@ -4,7 +4,11 @@ DocMatrix.prototype.SelectDocument = function (docElement) {
     // selection should exist
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) {
-        const selectionDocElement = selection.anchorNode.closest(".doc");
+        const anchorElement = selection.anchorNode.nodeType === Node.ELEMENT_NODE
+            ? selection.anchorNode
+            : selection.anchorNode.parentElement;
+
+        const selectionDocElement = anchorElement?.closest(".doc");
         if (selectionDocElement && selectionDocElement !== docElement) {
             selection.removeAllRanges();
         }
