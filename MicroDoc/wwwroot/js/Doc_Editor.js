@@ -44,6 +44,13 @@
         docMatrix.SelectDocument(this.element);
     });
 
+    // handle PageUp/PageDown key to prevent window scrolling
+    txtEditor.addEventListener("keydown", e => {
+        if (e.key === "PageUp" || e.key === "PageDown") {
+            setTimeout(() => window.scrollTo({ behavior: 'auto', top: 0 }), 0);
+        }
+    });
+
     // update selectedHeadingIndex in cookie
     txtEditor.addEventListener('select', e => explorer.OnDocumentEditorSelectionChanged(this));
     txtEditor.addEventListener('keyup', e => explorer.OnDocumentEditorSelectionChanged(this));
