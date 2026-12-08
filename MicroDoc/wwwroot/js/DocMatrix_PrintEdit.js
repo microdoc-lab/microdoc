@@ -112,6 +112,7 @@ DocMatrix.prototype.EditPrintDocument = async function () {
 DocMatrix.prototype.HandleDocChangesPrint = async function (change) {
 
     var modal = this.modal();
+    var docContainer = this.docContainer();
     var container = this.printContainer();
 
     switch (change.op) {
@@ -143,6 +144,8 @@ DocMatrix.prototype.HandleDocChangesPrint = async function (change) {
                     heading.setAttribute("content", heading.textContent);
                     heading.title = heading.textContent;
                 });
+
+                docContainer.style.setProperty('--container-headingCount', index);
 
                 // locate heading to select
                 const headingIndex = modal.restoreInfo.headingIndex;
@@ -179,6 +182,8 @@ DocMatrix.prototype.HandleDocChangesPrint = async function (change) {
                     heading.setAttribute("content", heading.textContent);
                     heading.title = heading.textContent;
                 });
+
+                docContainer.style.setProperty('--container-headingCount', index);
             }
 
             break;

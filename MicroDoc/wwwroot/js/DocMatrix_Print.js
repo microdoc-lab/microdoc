@@ -2,6 +2,7 @@
     this.debug('InitPrint');
 
     var docMatrix = this;
+    var docContainer = this.docContainer();
     var container = this.printContainer();
 
     // close print preview on ESC
@@ -66,6 +67,22 @@
     // synchronize absolute positioned <gallery> marginTop with document viewer scrollTop
     // manually clip absolute positioned <gallery> outside document viewer bounds
     container.addEventListener("scroll", () => AdjustImageGalleryPositionAndVisibility(container));
+
+    // TOC scrolling
+    this.scrollPositionPrint = 0;
+    const itemHeight = parseFloat(getComputedStyle(docContainer).getPropertyValue('--item-height'));
+    docContainer.addEventListener('wheel', e => {
+        e.preventDefault();
+
+        const tocHeight = itemHeight * (parseFloat(getComputedStyle(docContainer).getPropertyValue('--container-headingCount')) + 1);
+        const maxScroll = tocHeight - docContainer.offsetHeight;
+
+        this.scrollPositionPrint += e.deltaY / 2;
+        this.scrollPositionPrint = Math.max(0, Math.min(maxScroll, this.scrollPositionPrint));
+
+        docContainer.style.setProperty('--container-offsetY', `${this.scrollPositionPrint}px`);
+    }, { passive: false });
+
 }
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrint);
@@ -82,6 +99,7 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
     this.log(`OpenPrintColumn domain: ${domain}, document: ${document}`);
 
     var modal = this.modal();
+    var docContainer = this.docContainer();
     var container = this.printContainer();
     var printTitle = this.printTitle();
 
@@ -122,8 +140,13 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
         heading.title = heading.textContent;
     });
 
+    docContainer.style.setProperty('--container-headingCount', headingIndex);
+    docContainer.style.setProperty('--container-offsetY', "0px");
+
     // show container
     modal.style.display = "block";
+
+    docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`);
 
     SelectAndScrollViewer(container, 0, container);
 
@@ -148,6 +171,7 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
     this.log(`OpenPrintDocument domain: ${domain}, documentId: ${documentId}`);
 
     var modal = this.modal();
+    var docContainer = this.docContainer();
     var container = this.printContainer();
     var printTitle = this.printTitle();
 
@@ -184,8 +208,13 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
         heading.title = heading.textContent;
     });
 
+    docContainer.style.setProperty('--container-headingCount', headingIndex);
+    docContainer.style.setProperty('--container-offsetY', "0px");
+
     // show container
     modal.style.display = "block";
+
+    docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`);
 
     SelectAndScrollViewer(container, 0, container);
 
@@ -250,4 +279,9 @@ DocMatrix.prototype.DialogPrintImages = async function (event) {
     var clone = TransformGalleriesToImagePages(container);
 
     PrintElement(clone, printTitle.textContent + " images", event.altKey);
+}
+
+function DocumentSetDocContainerHeight() {
+    document.querySelectorAll(".explorer .modal .doc-container").forEach(docContainer =>
+        docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`));
 }

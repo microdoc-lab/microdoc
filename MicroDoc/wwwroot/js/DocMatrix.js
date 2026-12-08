@@ -51,6 +51,7 @@ DocMatrix.prototype.overlayPreview = function () { return this.element.closest("
 DocMatrix.prototype.modal = function () { return this.element.closest(".explorer").querySelector(".modal"); }
 DocMatrix.prototype.isModalOpened = function () { return this.element.closest(".explorer").querySelector(".modal").style.display == "block"; }
 DocMatrix.prototype.isModalBackground = function () { return this.element.closest(".explorer").querySelector(".modal").classList.contains("background"); }
+DocMatrix.prototype.docContainer = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container"); }
 DocMatrix.prototype.printContainer = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container .scroll-area"); }
 DocMatrix.prototype.printTitle = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container .toolbar .title"); }
 DocMatrix.prototype.grid = function () { return this.element.querySelector(".grid"); }

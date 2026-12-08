@@ -29,17 +29,24 @@
 }
 
 /* TOC */
+.explorer .modal .doc-container {
+    --item-height: 13px;
+}
+
 .explorer .modal doc :is(h1,h2,h3)::after {
     position: absolute;
-    top: calc(var(--index) * 13px);
+    top: calc(var(--index) * var(--item-height) - var(--container-offsetY));
+    clip-path: inset(
+        max(0px, calc(var(--container-offsetY) - var(--index) * var(--item-height)))
+        0
+        max(0px, calc(var(--index) * var(--item-height) - var(--container-offsetY) + var(--item-height) + 5px - var(--container-height)))
+        0
+    );    
     content: attr(content);
     cursor: pointer;
-
     padding-left: 4px;
-
-    font-size: 14px; 
-    font-weight: normal; 
-
+    font-size: 14px;
+    font-weight: normal;
     white-space: nowrap;
     max-width: 300px;
     overflow: hidden;
