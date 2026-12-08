@@ -6,8 +6,8 @@ namespace MicroDoc.Services
     {
         private static string ReplaceText(string text)
         {
-            text = Regex.Replace(text, @"(\s+)->(\s+)", "$1→$2");
-            text = Regex.Replace(text, @"(\s+)<-(\s+)", "$1←$2");
+            text = Regex.Replace(text, @"(\s+)->(?=\s|$)", "$1→");
+            text = Regex.Replace(text, @"(\s+)<-(?=\s|$)", "$1←");
             return text;
         }
 
