@@ -129,7 +129,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, i
     }
 }
 
-Explorer.prototype.OnDocumentActivated = function (doc) {
+Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex) {
     // capture document context
     const domain = doc.element.dataset.domain;
     const documentId = doc.element.dataset.id;
@@ -139,11 +139,12 @@ Explorer.prototype.OnDocumentActivated = function (doc) {
 
     const mode = doc.element.getAttribute("mode");
 
-    var selectedHeadingIndex = 0;
-    if (mode == "view")
-        selectedHeadingIndex = GetSelectedHeadingIndex(doc.docViewer());
-    if (mode == "edit")
-        selectedHeadingIndex = GetHeadingIndexAtCursor(doc.txtEditor());
+    if (selectedHeadingIndex == null) {
+        if (mode == "view")
+            selectedHeadingIndex = GetSelectedHeadingIndex(doc.docViewer());
+        if (mode == "edit")
+            selectedHeadingIndex = GetHeadingIndexAtCursor(doc.txtEditor());
+    }
 
     // update document title
     document.title = `${domain} ${tagpath}`;

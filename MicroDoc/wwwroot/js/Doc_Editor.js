@@ -33,7 +33,7 @@
         const documentId = this.element.dataset.id;
 
         this.log(`SelectAndScrollEditor domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, focus: ${focus}`);
-        explorer.OnDocumentActivated(this);
+        explorer.OnDocumentActivated(this, headingIndex);
         docMatrix.SelectDocument(this.element);
         SelectAndScrollEditor(txtEditor, headingIndex, focus);
     }
