@@ -8,3 +8,7 @@
 
 # Code line
 - wrap text in backquotes (`): `code line`
+
+# Arrows
+- type `->` to get ->
+- type `<-` to get <-

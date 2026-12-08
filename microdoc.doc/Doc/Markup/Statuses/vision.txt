@@ -1,2 +1,5 @@
 # Statuses
 - wrap text in slashes (/): /TODO/
+- /HAVE/
+- /HE/
+- /ME/

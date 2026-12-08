@@ -1,9 +1,6 @@
 # Document Viewer
 Click on Document Matrix cell opens cell document in a *view mode*.
 Document is opened in Document Viewer.
-*Multiple* documents can be opened.
-Document Viewers are stacked horizontally in the bottom part of Domain Explorer.
-Document Viewer occupies 50% of width of Domain Explorer - two Document Viewers can be placed in a row.
 
 ## Toolbar
 Top-Left part of viewer contains print toolbar buttons:

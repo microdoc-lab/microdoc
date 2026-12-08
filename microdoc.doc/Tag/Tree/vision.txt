@@ -8,7 +8,7 @@ Domain Explorer has a *Tree View* in *left part*, and a Document Matrix in centr
 - nested Tags can be seen by expanding tree nodes
 
 ## Toolbar
-Top-Right corner of Tag Tree contains toolbar buttons:
+Tag Tree node toolbar is shown when tag hovered, toolbar buttons located in tag row at right side:
 - New Tag
 - Rename Tag
 - Move Tag

@@ -1,0 +1,18 @@
+# DocMatrix layouts
+Multiple documents can be opened.
+/image:bottom.png
+/image:right.png
+Use arrow links in site nav bar (near language selector) to change layout.
+
+## Documents at the Right
+Document Viewers are stacked horizontally at the bottom part of Domain Explorer.
+Document Viewer occupies 50% of width of Domain Explorer.
+Two Document Viewers can be placed in a row.
+Another opened documents are collapsed and stacked above of second document.
+
+## Documents at the Right
+Document Viewers are stacked vertically at the right part of Domain Explorer.
+Document Viewer occupies 50% of height of Domain Explorer.
+Two Document Viewers can be placed in a column.
+Another opened documents are collapsed and stacked below of second document.
+

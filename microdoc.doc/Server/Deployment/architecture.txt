@@ -6,7 +6,8 @@
   - book.doc - book sample document library
   - renovation.doc - renovation sample document library
   - training.doc - training sample document library
-- run `Deploy\ServerStart.cmd`
+- run `Deploy\ServerStart.cmd` - start server
+- run `Deploy\AutoUpdate.cmd` - download updates and restart server
 
 This will start local web server and open MicroDoc page in web browser.
 

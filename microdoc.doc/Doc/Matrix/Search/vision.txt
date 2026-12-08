@@ -5,7 +5,9 @@
   - search in Misc (last) column filters documents in Misc column
 - type search phrase in search textbox
 - DocMatrix is filtered to display rows that has documents that contain search phrase
+  - search matches highlighted in doc matrix
   - documents in a row that doesn't contain search phrase displayed Gray
+  - sections of document that doesn't contain search phrase displayed Gray
 - press Esc to clear search textbox
 - press Esc again to close search textbox
   - or press Tab to leave focus from search textbox and disappear it

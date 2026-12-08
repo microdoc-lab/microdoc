@@ -26,3 +26,6 @@ To create multirow table without borders between rows start end end line with ! 
 ! WHEN I do this	! → THEN I see this	!
 ! WHEN I do this	! → THEN I see this	!
 This syntax is useful in tabular multi-step use-case notation.
+
+## New-line in cell
+Type \n to put new-line into cell text
