@@ -69,7 +69,7 @@ body[overlay="bottom"] .docmatrix .grid.hover {
 
     position: sticky;
     top: 0;
-    z-index: 11;
+    z-index: 2;
 }
 
 .docmatrix .grid tr:nth-child(1) th:first-child, .docmatrix .grid tr:nth-child(1) th:last-child {
@@ -95,7 +95,7 @@ body[overlay="bottom"] .docmatrix .grid.hover {
     position: relative;
 }
 
-.docmatrix .grid th:hover { z-index: 10; }
+.docmatrix .grid th:hover { z-index: 1; }
 .docmatrix .grid th:hover clip { overflow: visible; }
 
 /* Tag in first column */
