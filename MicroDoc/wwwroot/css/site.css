@@ -38,6 +38,10 @@ body {
     z-index: 1;
 }
 
+body[overlay="bottom"] .navbar {
+    z-index: 21;
+}
+
 .navbar-brand {
     padding-right: .5rem;
     padding-left: .5rem;
