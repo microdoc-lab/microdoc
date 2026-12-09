@@ -5,22 +5,6 @@
     var docContainer = this.docContainer();
     var container = this.printContainer();
 
-    // close print preview on ESC
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-            if (!docMatrix.isModalOpened())
-                return;
-
-            if (docMatrix.isModalBackground())
-                return;
-
-            e.preventDefault();
-            e.stopImmediatePropagation();
-
-            docMatrix.ClosePrint();
-        }
-    });
-
     // intercept Ctrl+C event and perform custom copy logic
     container.addEventListener("copy", event => {
         // selection should exist
@@ -86,6 +70,21 @@
 }
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrint);
+
+DocMatrix.prototype.TryClosePrintPreview = function (e) {
+    if (!this.isModalOpened())
+        return false;
+
+    if (this.isModalBackground())
+        return false;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    this.ClosePrint();
+
+    return true;
+}
 
 DocMatrix.prototype.OpenPrintColumn = function (document) {
     if (this.isModalOpened())

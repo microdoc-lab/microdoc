@@ -56,6 +56,10 @@
             if (!explorer)
                 return;
 
+            // try close print preview
+            if (explorer.docMatrix().TryClosePrintPreview(e))
+                return;
+
             // try close soft-hover elements
             if (explorer.TryCloseSoftHover(e))
                 return;
