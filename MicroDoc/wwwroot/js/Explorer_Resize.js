@@ -7,14 +7,15 @@
 
     let dragging = false;
 
-    splitter.addEventListener("mousedown", () => {
+    splitter.addEventListener("pointerdown", e => {
         window.dragging = true;
         dragging = true;
         document.body.style.cursor = "col-resize";
         document.body.style.userSelect = "none";
+        splitter.setPointerCapture(e.pointerId);
     });
 
-    document.addEventListener("mousemove", e => {
+    splitter.addEventListener("pointermove", e => {
         if (!dragging)
             return;
 
@@ -24,7 +25,17 @@
         left.style.width = `${width}px`;
     });
 
-    document.addEventListener("mouseup", () => {
+    splitter.addEventListener("pointerup", () => {
+        if (!dragging)
+            return;
+
+        window.dragging = false;
+        dragging = false;
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+    });
+
+    splitter.addEventListener("pointercancel", e => {
         if (!dragging)
             return;
 
