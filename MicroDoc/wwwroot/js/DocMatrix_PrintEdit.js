@@ -1,62 +1,15 @@
 ﻿DocMatrix.prototype.InitPrintEdit = function (options) {
     this.debug('InitPrintEdit');
 
-    var docMatrix = this;
     var modal = this.modal();
-    var container = this.printContainer();
+
+    if (modal.RestorePrintModalFromBackgroundInited)
+        return;
 
     // restore modal from background on click
-    modal.addEventListener("click", async event => {
-        if (!docMatrix.isModalOpened())
-            return;
+    modal.addEventListener("click", async event => await this.RestorePrintModalFromBackground());
 
-        if (!this.isModalBackground())
-            return;
-
-        // obtain restore contect
-        const domain = modal.restoreInfo.domain;
-        const documentId = modal.restoreInfo.documentId;
-        const headingIndex = modal.restoreInfo.headingIndex;
-
-        // save editing document
-        const docElement = docMatrix.docElement(domain, documentId);
-        if (docElement) {
-            const mode = docElement.getAttribute("mode");
-            if (mode == "edit")
-                await docElement.doc.ToggleMode();
-        }
-
-        // restore modal from background
-        modal.classList.remove("background");
-
-        // locate doc in modal
-        const docInReport = this.docInReport(domain, documentId);
-        if (!docInReport)
-            return;
-
-        // locate heading to select
-        const headings = docInReport.querySelectorAll("h1, h2, h3");
-        const heading = headingIndex < headings.length ? headings[headingIndex] : headings[0];
-
-        if (!heading)
-            return;
-
-        // select heading
-        SelectElement(heading);
-
-        // scroll to clicked heading (print preview TOC)
-        if (!IsFullyVisibleAndAboveMiddle(heading, container))
-            heading.scrollIntoView({ behavior: "auto", block: "start" });
-
-        modal.scrollTo({ behavior: 'auto', top: 0 });
-
-        // add selected class to heading
-        container.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
-        heading.classList.add('selected');
-
-        // update browser URL
-        modal.restoreCallback();
-    });
+    modal.RestorePrintModalFromBackgroundInited = true;
 }
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrintEdit);
@@ -106,6 +59,61 @@ DocMatrix.prototype.EditPrintDocument = async function () {
     const mode = docElement.getAttribute("mode");
     if (mode == "view")
         docElement.doc.ToggleMode();
+}
+
+DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
+    if (!this.isModalOpened())
+        return;
+
+    if (!this.isModalBackground())
+        return;
+
+    var modal = this.modal();
+    var container = this.printContainer();
+
+    // obtain restore context
+    const domain = modal.restoreInfo.domain;
+    const documentId = modal.restoreInfo.documentId;
+    const headingIndex = modal.restoreInfo.headingIndex;
+
+    // save editing document
+    const docElement = this.docElement(domain, documentId);
+    if (docElement) {
+        const mode = docElement.getAttribute("mode");
+        if (mode == "edit")
+            await docElement.doc.ToggleMode();
+    }
+
+    // restore modal from background
+    modal.classList.remove("background");
+
+    // locate doc in modal
+    const docInReport = this.docInReport(domain, documentId);
+    if (!docInReport)
+        return;
+
+    // locate heading to select
+    const headings = docInReport.querySelectorAll("h1, h2, h3");
+    const heading = headingIndex < headings.length ? headings[headingIndex] : headings[0];
+
+    if (!heading)
+        return;
+
+    // select heading
+    SelectElement(heading);
+
+    // scroll to clicked heading (print preview TOC)
+    if (!IsFullyVisibleAndAboveMiddle(heading, container))
+        heading.scrollIntoView({ behavior: "auto", block: "start" });
+
+    modal.scrollTo({ behavior: 'auto', top: 0 });
+
+    // add selected class to heading
+    container.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
+    heading.classList.add('selected');
+
+    // update browser URL
+    modal.restoreCallback();
 }
 
 // HandleDocChangesPrint
