@@ -1,5 +1,5 @@
 ﻿// soft hover
-function enableSoftHover(code, overselector, outselector, overDelay = 500, outDelay = 300, overCallback = null, outCallback = null, testOverCallback = null, testOutCallback = null) {
+function enableSoftHover(code, container, overselector, outselector, overDelay = 500, outDelay = 300, overCallback = null, outCallback = null, testOverCallback = null, testOutCallback = null) {
     let enterTimer = null;
     let pendingEnter = null;
     let activeElement = null;
@@ -46,7 +46,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
     }
 
     // hover element when mouse pointer over overselector
-    document.addEventListener("pointerover", event => {
+    container.addEventListener("pointerover", event => {
         if (!(event.target instanceof Element))
             return;
 
@@ -84,7 +84,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
     });
 
     // unhover element when mouse pointer leave outselector
-    document.addEventListener("pointerout", event => {
+    container.addEventListener("pointerout", event => {
         if (!(event.target instanceof Element))
             return;
 
@@ -127,7 +127,7 @@ function enableSoftHover(code, overselector, outselector, overDelay = 500, outDe
         return;
 
     // don't hover element if mouse pointer leave overselector
-    document.addEventListener("pointerout", event => {
+    container.addEventListener("pointerout", event => {
         if (!(event.target instanceof Element))
             return;
 

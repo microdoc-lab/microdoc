@@ -5,20 +5,20 @@
     const docMatrix = this.docMatrix();
     const element = this.element;
 
-    enableSoftHover("tree",
-        `#${this.id} .tree-panel .tag-tree .domain .title`, `#${this.id} .tree-panel .tag-tree`, 700, 500);
+    enableSoftHover("tree", this.element,
+        ".tree-panel .tag-tree .domain .title", ".tree-panel .tag-tree", 700, 500);
 
     let sectionPreview = null;
-    enableSoftHover("grid",
-        `#${this.id} .docmatrix .grid tr:nth-child(1)`, `#${this.id} .docmatrix .grid`, 700, 500,
+    enableSoftHover("grid", this.element,
+        ".docmatrix .grid tr:nth-child(1)", ".docmatrix .grid", 700, 500,
         /* overCallback */ null,
         /* outCallback */ null,
         /* testOverCallback */ null,
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
-    enableSoftHover("grid cell",
-        `#${this.id} .docmatrix .grid td`, null, 300, 600,
+    enableSoftHover("grid cell", this.element,
+        ".docmatrix .grid td", null, 300, 600,
         /* overCallback */ element => {
             if (sectionPreview != null && sectionPreview.matches(':hover'))
                 return true;                                                                            // don't hover grid cell if section preview shown and hovered
@@ -30,8 +30,8 @@
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
-    enableSoftHover("doc section",
-        `#${this.id} .docmatrix .grid td:not(.misc) doc section`, null, 600, 600,
+    enableSoftHover("doc section", this.element,
+        ".docmatrix .grid td:not(.misc) doc section", null, 600, 600,
         /* overCallback */ element => {
             if (sectionPreview != null && sectionPreview.matches(':hover'))
                 return true;                                                                            // don't hover doc section if section preview shown and hovered
@@ -44,8 +44,8 @@
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
-    enableSoftHover("preview doc",
-        `#${this.id} .overlay-preview.doc section`, null, 0, 600,
+    enableSoftHover("preview doc", this.element,
+        ".overlay-preview.doc section", null, 0, 600,
         /* overCallback */ null,
         /* outCallback */ element => {
             const section = element.original;
@@ -75,11 +75,11 @@
         }
     );
 
-    enableSoftHover("imgw",
-        `#${this.id} .overlay-preview.doc gallery imgw, ` +
-        // `#${this.id} .docmatrix .grid td:not(.misc) doc gallery imgw, ` +
-        `#${this.id} .overlay .doc gallery imgw.selected, ` +
-        `#${this.id} .modal doc gallery imgw.selected`, null, 700, 500
+    enableSoftHover("imgw", this.element,
+        ".overlay-preview.doc gallery imgw, " +
+        // `.docmatrix .grid td:not(.misc) doc gallery imgw, ` +
+        ".overlay .doc gallery imgw.selected, " +
+        ".modal doc gallery imgw.selected", null, 700, 500
     );
 
     function showSectionPreview(element) {
