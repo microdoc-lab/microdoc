@@ -71,21 +71,6 @@
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrint);
 
-DocMatrix.prototype.TryClosePrintPreview = function (e) {
-    if (!this.isModalOpened())
-        return false;
-
-    if (this.isModalBackground())
-        return false;
-
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    this.ClosePrint();
-
-    return true;
-}
-
 DocMatrix.prototype.OpenPrintColumn = function (document) {
     if (this.isModalOpened())
         return;
@@ -132,15 +117,7 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
     });
 
     // number Headings
-    var headingIndex = 0;
-    container.querySelectorAll("h1, h2, h3").forEach(heading => {
-        heading.style.setProperty('--index', headingIndex++);
-        heading.setAttribute("content", heading.textContent);
-        heading.title = heading.textContent;
-    });
-
-    docContainer.style.setProperty('--container-headingCount', headingIndex);
-    docContainer.style.setProperty('--container-offsetY', "0px");
+    this.NumberPrintHeadings();
 
     // show container
     modal.style.display = "block";
@@ -200,15 +177,7 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
     container.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
 
     // number Headings
-    var headingIndex = 0;
-    container.querySelectorAll("h1, h2, h3").forEach(heading => {
-        heading.style.setProperty('--index', headingIndex++);
-        heading.setAttribute("content", heading.textContent);
-        heading.title = heading.textContent;
-    });
-
-    docContainer.style.setProperty('--container-headingCount', headingIndex);
-    docContainer.style.setProperty('--container-offsetY', "0px");
+    this.NumberPrintHeadings();
 
     // show container
     modal.style.display = "block";
@@ -221,6 +190,37 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
 
     this.explorer().OnDocumentPrintDialogOpened(docElement.doc);
     modal.restoreCallback = () => this.explorer().OnDocumentPrintDialogOpened(docElement.doc);
+}
+
+DocMatrix.prototype.NumberPrintHeadings = function (e) {
+    var docContainer = this.docContainer();
+    var container = this.printContainer();
+
+    // number Headings
+    var headingIndex = 0;
+    container.querySelectorAll("h1, h2, h3").forEach(heading => {
+        heading.style.setProperty('--index', headingIndex++);
+        heading.setAttribute("content", heading.textContent);
+        heading.title = heading.textContent;
+    });
+
+    docContainer.style.setProperty('--container-headingCount', headingIndex);
+    docContainer.style.setProperty('--container-offsetY', "0px");
+}
+
+DocMatrix.prototype.TryClosePrintPreview = function (e) {
+    if (!this.isModalOpened())
+        return false;
+
+    if (this.isModalBackground())
+        return false;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    this.ClosePrint();
+
+    return true;
 }
 
 DocMatrix.prototype.ClosePrint = function () {
