@@ -41,8 +41,7 @@
     };
 
     // scroll docMatrix to selected tag
-    if (this.loadDeepLevels)
-        setTimeout(() => docMatrix.ScrollToSelectedRow(), 0);
+    setTimeout(() => docMatrix.ScrollToSelectedRow(), 0);
 }
 
 Explorer.prototype.behaviors.push(Explorer.prototype.InitNavigation);

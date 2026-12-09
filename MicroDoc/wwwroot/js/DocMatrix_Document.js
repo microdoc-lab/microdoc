@@ -1,4 +1,8 @@
 ﻿// Api
+DocMatrix.prototype.GetSelectedDocument = function () {
+    return this.overlay().querySelector(".doc.selected");
+}
+
 DocMatrix.prototype.SelectDocument = function (docElement) {
     // remove selection from all documents
     // selection should exist
