@@ -27,12 +27,14 @@ builder.Services.AddSingleton<TagService>();
 builder.Services.AddSingleton<DocService>();
 builder.Services.AddSingleton<TagMoveService>();
 var mvcBuilder = builder.Services.AddControllersWithViews();
+#if DEBUG
 if (builder.Environment.IsDevelopment())
 {
 #pragma warning disable ASPDEPR003
     mvcBuilder.AddRazorRuntimeCompilation();
 #pragma warning restore ASPDEPR003
 }
+#endif
 
 builder.Services.AddSignalR();
 

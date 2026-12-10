@@ -1,6 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
-
-namespace MicroDoc.Services
+﻿namespace MicroDoc.Services
 {
     public class DomainOptions
     {
