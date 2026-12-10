@@ -67,17 +67,17 @@ DocMatrix.prototype.SwapRows = function (parentTag, tagName, targetTagName) {
 
     if (draggedIndex === -1 || targetIndex === -1) return;
 
-    var senderNodes = this.GetTagRowWithChildren(sender);
+    var rows = this.GetTagRowWithChildren(sender);
     if (draggedIndex >= targetIndex) {          // Insert before target                    
-        senderNodes.forEach(n => parentList.insertBefore(n, target));
+        rows.forEach(n => parentList.insertBefore(n, target));
     } else {
         var targetRows = this.GetTagRowWithChildren(target);
         var lastTargetRow = targetRows.at(-1);
         if (lastTargetRow.nextElementSibling) {    // Insert after target                    
             const lastTargetSibling = lastTargetRow.nextElementSibling;
-            senderNodes.forEach(n => parentList.insertBefore(n, lastTargetSibling));
+            rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
         } else {                                // Insert last                    
-            senderNodes.forEach(n => parentList.appendChild(n));
+            rows.forEach(n => parentList.appendChild(n));
         }
     }
 }
@@ -157,27 +157,28 @@ DocMatrix.prototype.MoveRow = function (tag, newTag) {
     if (!tagRow)
         return;
 
+    // get moving rows
+    const rows = this.GetTagRowWithChildren(tagRow);
+
     const newParentTag = DocParser.TagParent(newTag);
     const parentRow = this.tagRow(newParentTag);
-    if (!parentRow)
-        return;
+    if (parentRow) {
 
-    // get rows to moving rows after
-    const rows = this.GetTagRowWithChildren(tagRow);
-    // remove moving rows from grid
-    rows.forEach(row => row.remove());
+        // remove moving rows from grid
+        rows.forEach(row => row.remove());
 
-    // get rows to moving rows after
-    const parentList = parentRow.parentElement;
-    const targetRows = this.GetTagRowWithChildren(parentRow);
-    const lastTargetRow = targetRows.at(-1);
+        // get rows to moving rows after
+        const parentList = parentRow.parentElement;
+        const targetRows = this.GetTagRowWithChildren(parentRow);
+        const lastTargetRow = targetRows.at(-1);
 
-    // move rows in Grid
-    if (lastTargetRow.nextElementSibling) {     // Insert after target                    
-        const lastTargetSibling = lastTargetRow.nextElementSibling;
-        rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
-    } else {                                    // Insert last                    
-        rows.forEach(n => parentList.appendChild(n));
+        // move rows in Grid
+        if (lastTargetRow.nextElementSibling) {     // Insert after target                    
+            const lastTargetSibling = lastTargetRow.nextElementSibling;
+            rows.forEach(n => parentList.insertBefore(n, lastTargetSibling));
+        } else {                                    // Insert last                    
+            rows.forEach(n => parentList.appendChild(n));
+        }
     }
 
     // update rows dataset
