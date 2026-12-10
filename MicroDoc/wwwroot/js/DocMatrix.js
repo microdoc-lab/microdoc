@@ -74,7 +74,7 @@ DocMatrix.prototype.Load = async function (selectedTag, loadDeepLevels) {
 
     // capture state
     const searchStrings = this.GetSearchStrings();
-    const selectedDocument = this.GetSelectedDocument();
+    const selectedDocument = this.docSelected();
 
     // Update model property
     this.selectedTag = selectedTag;
