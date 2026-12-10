@@ -1,7 +1,5 @@
 ﻿// HandleTagChanges
 Explorer.prototype.HandleTagChanges = async function (change) {
-    var selectedTag = this.selectedTag;
-
     switch (change.op) {
         case "RenameTag":
         case "MoveTag":
