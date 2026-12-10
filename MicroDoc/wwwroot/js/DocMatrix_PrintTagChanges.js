@@ -1,5 +1,5 @@
-﻿// HandleTagChangesPrint
-DocMatrix.prototype.HandleTagChangesPrint = async function (change) {
+﻿// HandlePrintTagChanges
+DocMatrix.prototype.HandlePrintTagChanges = async function (change) {
     var modal = this.modal();
     var docContainer = this.docContainer();
     var container = this.printContainer();
@@ -17,8 +17,11 @@ DocMatrix.prototype.HandleTagChangesPrint = async function (change) {
                     docElement.dataset.tagpath = DocParser.DocTagPath(docElement.dataset.id);
                 });
 
+            // number Headings
+            this.NumberPrintHeadings();
+
             break;
     }
 }
 
-DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandleTagChangesPrint);
+DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandlePrintTagChanges);

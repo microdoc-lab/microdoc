@@ -1,5 +1,5 @@
-﻿// HandleDocChangesPrint
-DocMatrix.prototype.HandleDocChangesPrint = async function (change) {
+﻿// HandlePrintDocChanges
+DocMatrix.prototype.HandlePrintDocChanges = async function (change) {
 
     var modal = this.modal();
     var docContainer = this.docContainer();
@@ -66,4 +66,4 @@ DocMatrix.prototype.HandleDocChangesPrint = async function (change) {
     }
 }
 
-DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandleDocChangesPrint);
+DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandlePrintDocChanges);
