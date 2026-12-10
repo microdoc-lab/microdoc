@@ -3,12 +3,12 @@ Explorer.prototype.HandleTagChanges = async function (change) {
     switch (change.op) {
         case "RenameTag":
         case "MoveTag":
+            const domain = change.domain;
             const tag = change.selectedTag;
             const newTag = change.newTag;
 
             // update overlay documents
-            this.element.querySelectorAll(".overlay .doc")
-                .filter(docElement => docElement.doc.documentId.startsWith(tag + "/"))
+            this.element.querySelectorAll(`.overlay .doc[data-domain="${domain}"][data-id^="${tag}/"]`)
                 .forEach(docElement => {
                     docElement.doc.documentId = docElement.doc.documentId.replace(tag, newTag);
                     docElement.dataset.id = docElement.dataset.id.replace(tag, newTag);
