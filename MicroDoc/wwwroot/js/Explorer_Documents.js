@@ -214,7 +214,7 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
                     if (scrollOnSelect && !IsFullyVisibleAndAboveMiddle(heading, container))
                         heading.scrollIntoView({ behavior: "auto", block: "start" });
 
-                    this.printModal().scrollTo({ behavior: 'auto', top: 0 });
+                    this.docPrint().printModal().scrollTo({ behavior: 'auto', top: 0 });
 
                     window.scrollTo({ behavior: 'auto', top: 0 });
 

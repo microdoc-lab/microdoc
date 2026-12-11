@@ -45,7 +45,6 @@ DocPrint.prototype.ApplyChanges = async function (change) {
 
 // Api
 DocPrint.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
-DocPrint.prototype.docMatrix = function () { return this.element.closest(".explorer").querySelector(".docmatrix").docMatrix; }
 DocPrint.prototype.printModal = function () { return this.element.closest(".explorer").querySelector(".print-modal"); }
 DocPrint.prototype.isPrintModalOpened = function () { return this.element.closest(".explorer").querySelector(".print-modal").style.display == "block"; }
 DocPrint.prototype.isPrintModalBackground = function () { return this.element.closest(".explorer").querySelector(".print-modal").classList.contains("background"); }

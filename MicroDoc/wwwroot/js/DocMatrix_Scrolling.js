@@ -13,10 +13,11 @@ DocMatrix.prototype.ScrollToTop = function () {
 }
 
 DocMatrix.prototype.ScrollTo = function (position) {
-    const docPanel = this.explorer().docPanel();
+    const explorer = this.explorer();
+    const docPanel = explorer.docPanel();
     const grid = this.grid();
     const header = this.gridHeader();
-    const overlayPreview = this.overlayPreview();
+    const overlayPreview = explorer.overlayPreview();
 
     const maxScroll = grid.offsetHeight - docPanel.offsetHeight / 2;
 

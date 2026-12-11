@@ -2,9 +2,7 @@
     this.debug('InitToolbar');
 
     var explorer = this.explorer();
-    var docMatrix = this.docMatrix();
-    var docViewer = this.docViewer();
-
+    
     // copy document path to clipboard
     this.element.querySelector(".label").addEventListener("click", async event => {
         const documentId = this.element.dataset.id;

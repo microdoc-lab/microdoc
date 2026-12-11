@@ -64,7 +64,6 @@ Explorer.prototype.docPanel = function () { return this.element.querySelector('.
 Explorer.prototype.tagTree = function () { return document.getElementById(this.tagTreeId).tagTree; }
 Explorer.prototype.docMatrix = function () { return document.getElementById(this.docMatrixId).docMatrix; }
 Explorer.prototype.docPrint = function () { return document.getElementById(this.docPrintId).docPrint; }
-Explorer.prototype.printModal = function () { return this.element.querySelector(".print-modal"); }
 
 Explorer.prototype.Reload = async function () {
     return await this.Load(this.selectedTag);

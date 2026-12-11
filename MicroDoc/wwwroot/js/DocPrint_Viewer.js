@@ -97,7 +97,7 @@ DocPrint.prototype.OpenPrintColumn = function (document) {
 
     // combine HTML for all doc rows in a specified column
     var html = "";
-    this.docMatrix().grid().querySelectorAll(`tr td[data-document="${document}"] doc`).forEach(doc => {
+    this.explorer().docMatrix().grid().querySelectorAll(`tr td[data-document="${document}"] doc`).forEach(doc => {
         const style = getComputedStyle(doc.closest("tr"));
         const isVisible = style.display !== "none";
 

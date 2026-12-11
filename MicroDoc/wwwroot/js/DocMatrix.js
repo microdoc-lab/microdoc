@@ -46,8 +46,6 @@ DocMatrix.prototype.ApplyChanges = async function (change) {
 
 // Api
 DocMatrix.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
-DocMatrix.prototype.docPrint = function () { return this.element.closest(".explorer").querySelector(".docPrint").docPrint; }
-DocMatrix.prototype.overlayPreview = function () { return this.element.closest(".explorer").querySelector(".overlay-preview"); }
 DocMatrix.prototype.grid = function () { return this.element.querySelector(".grid"); }
 DocMatrix.prototype.gridHeader = function () { return this.element.querySelector(".grid tr"); }
 DocMatrix.prototype.tagRow = function (tag) { return this.element.querySelector(`.grid > tbody > tr[data-id="${tag}"]`); }

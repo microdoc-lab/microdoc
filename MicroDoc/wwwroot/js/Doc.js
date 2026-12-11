@@ -46,7 +46,6 @@ Doc.prototype.ApplyChanges = async function (change) {
 
 // Api
 Doc.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
-Doc.prototype.docMatrix = function () { return this.element.closest(".explorer").querySelector(".docmatrix").docMatrix; }
 Doc.prototype.docViewer = function () { return this.element.querySelector(".viewer"); }
 Doc.prototype.txtEditor = function () { return this.element.querySelector(".editor"); }
 
