@@ -38,7 +38,7 @@ DocMatrix.prototype.EditPrintDocument = async function () {
     const headingIndex = [...headings].indexOf(selectedHeading);
 
     // open document
-    var result = await this.LoadAndOpenDocument(domain, documentId, headingIndex);
+    var result = await this.explorer().LoadAndOpenDocument(domain, documentId, headingIndex);
     if (!result)
         return;
 

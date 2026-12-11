@@ -92,7 +92,7 @@ DocMatrix.prototype.Load = async function (selectedTag, loadDeepLevels) {
     this.ScrollToSelectedRow();
 
     if (selectedDocument)
-        this.SelectDocument(selectedDocument);
+        this.explorer().SelectDocument(selectedDocument);
 
     return true;
 }
@@ -102,19 +102,4 @@ function DocMatrixService() { }
 
 DocMatrixService.prototype.DocMatrix = function (clientId, domain, selectedTag, loadDeepLevels) {
     return apiFetch(`/Home/DocMatrix?clientId=${clientId}&domain=${domain}&selectedTag=${selectedTag}&loadDeepLevels=${loadDeepLevels}`);
-}
-
-DocMatrixService.prototype.LoadDocument = function (domain, documentId) {
-    return apiFetch(`/Home/LoadDocument?domain=${domain}&documentId=${documentId}`);
-}
-
-DocMatrixService.prototype.SaveDocument = function (domain, documentId, content) {
-    return apiFetch("/Home/SaveDocument", {
-        method: "POST",
-        body: new URLSearchParams({
-            domain: domain,
-            documentId: documentId,
-            content: content
-        })
-    });
 }

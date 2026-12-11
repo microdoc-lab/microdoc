@@ -16,7 +16,7 @@
         if (!docElement)
             return;
 
-        this.HandleDocumentCopy(event, docElement.doc);
+        docElement.doc.HandleDocumentCopy(event);
     });
 
     // capture mousedown coordinates to distinguish mouse selection from click
@@ -37,7 +37,7 @@
         if (distance > 5)
             return;
 
-        await this.HandleDocumentClick(event, true, container, true);
+        await this.explorer().HandleDocumentClick(event, true, container, true);
     });
 
     // remove heading selection when user starts selection

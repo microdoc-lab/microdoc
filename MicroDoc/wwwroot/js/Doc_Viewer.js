@@ -2,23 +2,11 @@
     this.debug('InitViewer');
 
     var explorer = this.explorer();
-    var docMatrix = this.docMatrix();
     var docViewer = this.docViewer();
-
-    // copy document path to clipboard
-    this.element.querySelector(".label").addEventListener("click", async event => {
-        const documentId = this.element.dataset.id;
-        const docPath = DocParser.DocPath(documentId);
-        await navigator.clipboard.writeText(docPath);
-
-        // activate document
-        if (!this.IsDocumentSelected())
-            await explorer.ActivateDocumentOrLoadAndOpen(documentId);
-    });
 
     // intercept Ctrl+C event and perform custom copy logic
     docViewer.addEventListener("copy", event => {
-        docMatrix.HandleDocumentCopy(event, this);
+        this.HandleDocumentCopy(event);
     });
 
     // capture mousedown coordinates to distinguish mouse selection from click
@@ -39,7 +27,7 @@
         if (distance > 5)
             return;
 
-        await docMatrix.HandleDocumentClick(event, true, docViewer);
+        await explorer.HandleDocumentClick(event, true, docViewer);
 
         explorer.OnDocumentActivated(this);
     });
@@ -59,7 +47,7 @@
 
         this.log(`SelectAndScrollViewer domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}`);
         explorer.OnDocumentActivated(this, headingIndex);
-        docMatrix.SelectDocument(this.element);
+        explorer.SelectDocument(this.element);
         SelectAndScrollViewer(docViewer, headingIndex);
     };
 }

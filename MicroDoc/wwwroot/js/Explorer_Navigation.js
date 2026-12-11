@@ -107,7 +107,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
             docElement.doc.txtEditor().focus();
     }
     else {
-        const result = await docMatrix.LoadAndOpenDocument(this.domain, documentId, selectedHeadingIndex, true);
+        const result = await this.LoadAndOpenDocument(this.domain, documentId, selectedHeadingIndex, true);
         if (!result) { 
             this.state.RemoveCookieDocument(documentId);
 

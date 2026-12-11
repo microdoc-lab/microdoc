@@ -21,7 +21,7 @@
         if (distance > 5)
             return;
 
-        if (await this.HandleDocumentClick(event))
+        if (await this.explorer().HandleDocumentClick(event))
             return;
 
         // don't open document if user select some text in the cell
@@ -68,7 +68,7 @@
                     var docPath = DocParser.DocPath(documentId);
 
                     // Save NEW empty document
-                    const response = await this.service.SaveDocument(domain, documentId, "");
+                    const response = await this.explorer().service.SaveDocument(domain, documentId, "");
                     if (!response.ok) {
                         this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
                         return;
@@ -108,7 +108,7 @@
         }
 
         // open document in overlay
-        this.OpenDocument(domain, documentId, documentContent, documentHtml, headingIndex, (event.ctrlKey || !documentContent) && isInRole("w", domain, documentId) ? "edit" : "view");
+        this.explorer().OpenDocument(domain, documentId, documentContent, documentHtml, headingIndex, (event.ctrlKey || !documentContent) && isInRole("w", domain, documentId) ? "edit" : "view");
 
         // notify SoftHover to collapse grid preview
         pointeroutRaise(grid);
@@ -117,102 +117,30 @@
 
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPreview);
 
-// Api
-DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent, documentHtml, headingIndex, mode) {
-    this.log(`OpenDocument domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, mode: ${mode}`);
-    var explorer = this.explorer();
-    var overlay = explorer.overlay();
+DocMatrix.prototype.SelectDocument = function (docElement) {
+    // obtain document context
+    const domain = docElement.dataset.domain;
+    const documentId = docElement.dataset.id;
 
-    // if document already opened - just focus it
-    var docElement = explorer.docElement(domain, documentId);
-    if (docElement) {
-        // select and scroll viewer/editor depending on current mode
-        var currentMode = docElement.getAttribute("mode");
-        if (currentMode == "view")
-            docElement.doc.docViewer().SelectAndScroll(headingIndex);
-
-        if (currentMode == "edit")
-            docElement.doc.txtEditor().SelectAndScroll(headingIndex);
-
-        // switch view to edit
-        if (currentMode == "view" && mode == "edit")
-            explorer.ToggleMode(docElement);
-        return false;
-    }
-
-    // clone doc element from template
-    var template = document.getElementById(explorer.templateDocId);
-    docElement = template.cloneNode(true);
-    docElement.id = "";
-
-    // bind doc properties
-    docElement.setAttribute("mode", mode);
-    docElement.dataset.domain = domain;
-    docElement.dataset.id = documentId;
-    docElement.dataset.tagpath = DocParser.DocTagPath(documentId);
-    docElement.dataset.document = DocParser.DocName(documentId);
-    docElement.dataset.content = documentContent;
-
-    docElement.querySelector(".label").textContent = DocParser.DocPath(documentId);
-    docElement.querySelector(".viewer").innerHTML = documentHtml;
-    docElement.querySelector(".editor").value = documentContent;
-
-    // remove hover style
-    docElement.querySelector(".viewer").querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
-
-    // remove selected style
-    docElement.querySelector(".viewer").querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
-
-    // setup client component
-    var options = {};
-    const doc = new Doc(docElement, options);
-    doc.domain = domain;
-    doc.documentId = documentId;
-
-    // add component to DOM
-    explorer.NumberNewDocument(docElement);
-    overlay.appendChild(docElement);
-    explorer.SetOverlayChildCount();
-
-    // init component behaviors
-    doc.InitBehaviors();
-
-    // select and scroll viewer/editor depending on specified mode
-    if (mode == "view") {
-        var docViewer = docElement.doc.docViewer();
-        docViewer.SelectAndScroll(headingIndex);
-        AdjustImageGalleryPositionAndVisibility(docViewer);
-        docElement.doc.TurnCodeBlocksContentEditable();
-    }
-
-    if (mode == "edit") {
-        var  txtEditor = docElement.doc.txtEditor();
-        txtEditor.SelectAndScroll(headingIndex);
+    // Highlight selected document in grid
+    var docInCell = this.docInCell(domain, documentId);
+    if (docInCell) {
+        const cell = docInCell.closest("td");
+        this.grid().querySelectorAll("td").forEach(td => td.classList.remove('selected'));
+        cell.classList.add('selected');
     }
 }
 
-DocMatrix.prototype.LoadAndOpenDocument = async function (domain, documentId, headingIndex, silentError) {
-    this.log(`LoadAndOpenDocument domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, silentError: ${silentError}`);
+DocMatrix.prototype.UnselectDocument = function (docElement) {
+    // obtain document context
+    const domain = docElement.dataset.domain;
+    const documentId = docElement.dataset.id;
 
-    var docPath = DocParser.DocPath(documentId);
-
-    // load document content
-    const response = await this.service.LoadDocument(domain, documentId);
-    if (!response.ok) {
-        if (silentError)
-            return false;
-
-        this.error(format(Loc.Document_LoadFailed, docPath), await response.text());
-        return false;
+    // Remove selected document in grid
+    var docInCell = this.docInCell(domain, documentId);
+    if (docInCell) {
+        const cell = docInCell.closest("td");
+        cell.classList.remove('selected');
     }
-
-    const doc = await response.json();
-
-    documentId = doc.id;
-    const documentContent = doc.content;
-    const documentHtml = doc.html;
-
-    // open document in overlay
-    this.OpenDocument(domain, documentId, documentContent, documentHtml, headingIndex, !documentContent && isInRole("w", domain, documentId) ? "edit" : "view");
-    return true;
 }
+

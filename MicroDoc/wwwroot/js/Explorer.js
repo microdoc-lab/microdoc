@@ -62,6 +62,7 @@ Explorer.prototype.overlayPreview = function () { return this.element.querySelec
 Explorer.prototype.docPanel = function () { return this.element.querySelector('.doc-panel'); }
 Explorer.prototype.tagTree = function () { return document.getElementById(this.tagTreeId).tagTree; }
 Explorer.prototype.docMatrix = function () { return document.getElementById(this.docMatrixId).docMatrix; }
+Explorer.prototype.modal = function () { return this.element.querySelector(".modal"); }
 
 Explorer.prototype.Reload = async function () {
     return await this.Load(this.selectedTag);
@@ -91,4 +92,19 @@ function ExplorerService() { }
 
 ExplorerService.prototype.Explorer = function (clientId, domain, selectedTag, loadDeepLevels) {
     return apiFetch(`/Home/Explorer?clientId=${clientId}&domain=${domain}&selectedTag=${selectedTag}&loadDeepLevels=${loadDeepLevels}`);
+}
+
+ExplorerService.prototype.LoadDocument = function (domain, documentId) {
+    return apiFetch(`/Home/LoadDocument?domain=${domain}&documentId=${documentId}`);
+}
+
+ExplorerService.prototype.SaveDocument = function (domain, documentId, content) {
+    return apiFetch("/Home/SaveDocument", {
+        method: "POST",
+        body: new URLSearchParams({
+            domain: domain,
+            documentId: documentId,
+            content: content
+        })
+    });
 }

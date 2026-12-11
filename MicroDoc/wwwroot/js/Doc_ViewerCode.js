@@ -2,7 +2,6 @@
     this.debug('InitEditorCode');
 
     const explorer = this.explorer();
-    const docMatrix = this.docMatrix();
     const docViewer = this.docViewer();
 
     // accept Tab in contentEditable
@@ -45,7 +44,7 @@
     docViewer.addEventListener("focusin", e => {
         if (e.target.isContentEditable) {
             explorer.OnDocumentActivated(this);
-            docMatrix.SelectDocument(this.element);
+            explorer.SelectDocument(this.element);
         }
     });
 

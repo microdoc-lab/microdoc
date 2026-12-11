@@ -3,7 +3,6 @@
 
     var docElement = this.element;
     var explorer = this.explorer();
-    var docMatrix = this.docMatrix();
     var txtEditor = this.txtEditor();
 
     // save and close document editor on ESC
@@ -34,14 +33,14 @@
 
         this.log(`SelectAndScrollEditor domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, focus: ${focus}`);
         explorer.OnDocumentActivated(this, headingIndex);
-        docMatrix.SelectDocument(this.element);
+        explorer.SelectDocument(this.element);
         SelectAndScrollEditor(txtEditor, headingIndex, focus);
     }
 
     // activate document when editor got focus
     txtEditor.addEventListener("focus", e => {
         explorer.OnDocumentActivated(this);
-        docMatrix.SelectDocument(this.element);
+        explorer.SelectDocument(this.element);
     });
 
     // handle PageUp/PageDown key to prevent window scrolling
