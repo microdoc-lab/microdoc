@@ -55,9 +55,10 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     this.log(`ActivateDocumentOrLoadAndOpen documentId: ${documentId}`);
 
     var docMatrix = this.docMatrix();
+    var docPrint = this.docPrint();
 
-    if (docMatrix.isPrintModalOpened() && !docMatrix.isPrintModalBackground())
-        docMatrix.ClosePrint();
+    if (docPrint.isPrintModalOpened() && !docPrint.isPrintModalBackground())
+        docPrint.ClosePrint();
 
     if (!documentId) {
         if (!this.docSelected()) {
@@ -89,7 +90,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
             docMatrix.Search(filter);
         }
 
-        await docMatrix.OpenPrintColumn(document);
+        await docPrint.OpenPrintColumn(document);
         return;
     }
 
@@ -124,7 +125,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     if (isPrint) {
         docElement = this.docElement(this.domain, documentId);
         if (docElement)
-            await docMatrix.OpenPrintDocument(docElement);
+            await docPrint.OpenPrintDocument(docElement);
     }
 }
 

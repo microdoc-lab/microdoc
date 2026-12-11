@@ -46,3 +46,9 @@ DocPrint.prototype.ApplyChanges = async function (change) {
 // Api
 DocPrint.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
 DocPrint.prototype.docMatrix = function () { return this.element.closest(".explorer").querySelector(".docmatrix").docMatrix; }
+DocPrint.prototype.printModal = function () { return this.element.closest(".explorer").querySelector(".print-modal"); }
+DocPrint.prototype.isPrintModalOpened = function () { return this.element.closest(".explorer").querySelector(".print-modal").style.display == "block"; }
+DocPrint.prototype.isPrintModalBackground = function () { return this.element.closest(".explorer").querySelector(".print-modal").classList.contains("background"); }
+DocPrint.prototype.printArea = function () { return this.element.closest(".explorer").querySelector(".docPrint .print-area"); }
+DocPrint.prototype.printTitle = function () { return this.element.closest(".explorer").querySelector(".docPrint .toolbar .title"); }
+DocPrint.prototype.docInReport = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.print-modal doc[data-domain="${domain}"][data-id="${documentId}"]`); }

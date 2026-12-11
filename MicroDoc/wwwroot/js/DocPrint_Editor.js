@@ -1,28 +1,23 @@
-﻿DocMatrix.prototype.InitPrintEdit = function (options) {
+﻿DocPrint.prototype.InitPrintEdit = function (options) {
     this.debug('InitPrintEdit');
 
     var modal = this.printModal();
 
-    if (modal.RestorePrintModalFromBackgroundInited)
-        return;
-
     // restore modal from background on click
     modal.addEventListener("click", async event => await this.RestorePrintModalFromBackground());
-
-    modal.RestorePrintModalFromBackgroundInited = true;
 }
 
-DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrintEdit);
+DocPrint.prototype.behaviors.push(DocPrint.prototype.InitPrintEdit);
 
-DocMatrix.prototype.EditPrintDocument = async function () {
+DocPrint.prototype.EditPrintDocument = async function () {
     this.log("EditPrintDocument");
 
     if (!this.isPrintModalOpened())
         return;
 
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
-    var selectedHeading = container.querySelector("doc :is(h1, h2, h3).selected");
+    var selectedHeading = printArea.querySelector("doc :is(h1, h2, h3).selected");
 
     if (!selectedHeading)
         return;
@@ -61,7 +56,7 @@ DocMatrix.prototype.EditPrintDocument = async function () {
         this.explorer().ToggleMode(docElement);
 }
 
-DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
+DocPrint.prototype.RestorePrintModalFromBackground = async function () {
     if (!this.isPrintModalOpened())
         return;
 
@@ -69,7 +64,7 @@ DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
         return;
 
     var modal = this.printModal();
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
     // obtain restore context
     const domain = modal.restoreInfo.domain;
@@ -103,13 +98,13 @@ DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
     SelectElement(heading);
 
     // scroll to clicked heading (print preview TOC)
-    if (!IsFullyVisibleAndAboveMiddle(heading, container))
+    if (!IsFullyVisibleAndAboveMiddle(heading, printArea))
         heading.scrollIntoView({ behavior: "auto", block: "start" });
 
     modal.scrollTo({ behavior: 'auto', top: 0 });
 
     // add selected class to heading
-    container.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
+    printArea.querySelectorAll("h1, h2, h3").forEach(heading => heading.classList.remove('selected'));
     heading.classList.add('selected');
 
     // update browser URL

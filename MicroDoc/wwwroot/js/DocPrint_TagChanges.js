@@ -1,5 +1,5 @@
-﻿// HandlePrintTagChanges
-DocMatrix.prototype.HandlePrintTagChanges = async function (change) {
+﻿// HandleTagChanges
+DocPrint.prototype.HandleTagChanges = async function (change) {
     switch (change.op) {
         case "SwapTags":
             this.SwapTagsPrint(change.parentTag, change.tagName, change.targetTagName);
@@ -18,16 +18,15 @@ DocMatrix.prototype.HandlePrintTagChanges = async function (change) {
     }
 }
 
-DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandlePrintTagChanges);
+DocPrint.prototype.changeHandlers.push(DocPrint.prototype.HandleTagChanges);
 
 // Api
-
-DocMatrix.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName) {
+DocPrint.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName) {
     const sender = DocParser.DocId(parentTag, tagName);
     const target = DocParser.DocId(parentTag, targetTagName);
 
     var modal = this.printModal();
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
     // get moving documents
     const documents = modal.querySelectorAll(`doc[data-id^="${sender}/"]`);
@@ -43,7 +42,7 @@ DocMatrix.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName)
         return;
 
     // Reorder DOM
-    const parentList = container;
+    const parentList = printArea;
     const nodes = Array.from(parentList.children);
     const draggedIndex = nodes.indexOf(documents[0]);
     const targetIndex = nodes.indexOf(targetDocuments[0]);
@@ -61,9 +60,12 @@ DocMatrix.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName)
             documents.forEach(n => parentList.appendChild(n));
         }
     }
+
+    // number Headings
+    this.NumberPrintHeadings();
 }
 
-DocMatrix.prototype.RenameTagPrint = function (tag, newTag) {
+DocPrint.prototype.RenameTagPrint = function (tag, newTag) {
     var modal = this.printModal();
 
     // get renaming documents
@@ -76,9 +78,9 @@ DocMatrix.prototype.RenameTagPrint = function (tag, newTag) {
     });
 }
 
-DocMatrix.prototype.MoveTagPrint = function (tag, newTag) {
+DocPrint.prototype.MoveTagPrint = function (tag, newTag) {
     var modal = this.printModal();
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
     // get moving documents
     const documents = modal.querySelectorAll(`doc[data-id^="${tag}/"]`);
@@ -99,7 +101,7 @@ DocMatrix.prototype.MoveTagPrint = function (tag, newTag) {
             ? modal.querySelectorAll("doc")
             : modal.querySelectorAll(`doc[data-id^="${newParentTag}/"]`);
 
-        const parentList = container;
+        const parentList = printArea;
         const lastTargetDoc = targetDocuments[targetDocuments.length - 1];
 
         // move documents in Preview

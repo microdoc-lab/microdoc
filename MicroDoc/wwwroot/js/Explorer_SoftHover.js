@@ -153,12 +153,12 @@
 Explorer.prototype.behaviors.push(Explorer.prototype.InitSoftHover);
 
 Explorer.prototype.TryCloseSoftHover = function (event) {
-    const docMatrix = this.docMatrix();
+    const docPrint = this.docPrint();
 
     // skip if modal window opened
-    if (docMatrix.isPrintModalOpened()) {
+    if (docPrint.isPrintModalOpened()) {
         // try close Image preview
-        const imageWrapper = docMatrix.printModal().querySelector("gallery imgw.selected.hover");
+        const imageWrapper = docPrint.element.querySelector("gallery imgw.selected.hover");
         if (imageWrapper) {
             // notify SoftHover to collapse image preview
             pointeroutRaise(imageWrapper);

@@ -3,7 +3,7 @@
 
     var overlay = this.overlay();
     var toolbar = this.toolbar();
-    var docMatrix = this.docMatrix();
+    var docPrint = this.docPrint();
 
     // show toolbar on mouseover
     overlay.addEventListener("mouseover", event => {
@@ -75,7 +75,7 @@
         if (mode == "edit" && isInRole("w", domain, documentId) && txtEditor.value != docElement.dataset.content)
             await docElement.doc.SaveDocument();
 
-        await docMatrix.OpenPrintDocument(docElement);
+        await docPrint.OpenPrintDocument(docElement);
     });
 
     // open print document dialog

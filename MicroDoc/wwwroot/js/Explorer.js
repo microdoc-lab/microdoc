@@ -47,6 +47,7 @@ Explorer.prototype.ApplyChanges = async function (change) {
         this.disableTagTreeDocMatrixSync = true;
         await this.tagTree().ApplyChanges(change);
         await this.docMatrix().ApplyChanges(change);
+        await this.docPrint().ApplyChanges(change);
     }
     finally {
         this.disableTagTreeDocMatrixSync = false;
@@ -62,6 +63,7 @@ Explorer.prototype.overlayPreview = function () { return this.element.querySelec
 Explorer.prototype.docPanel = function () { return this.element.querySelector('.doc-panel'); }
 Explorer.prototype.tagTree = function () { return document.getElementById(this.tagTreeId).tagTree; }
 Explorer.prototype.docMatrix = function () { return document.getElementById(this.docMatrixId).docMatrix; }
+Explorer.prototype.docPrint = function () { return document.getElementById(this.docPrintId).docPrint; }
 Explorer.prototype.printModal = function () { return this.element.querySelector(".print-modal"); }
 
 Explorer.prototype.Reload = async function () {

@@ -1,8 +1,8 @@
-﻿// HandlePrintDocChanges
-DocMatrix.prototype.HandlePrintDocChanges = async function (change) {
+﻿// HandleDocChanges
+DocPrint.prototype.HandleDocChanges = async function (change) {
 
     var modal = this.printModal();
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
     switch (change.op) {
 
@@ -21,10 +21,10 @@ DocMatrix.prototype.HandlePrintDocChanges = async function (change) {
                 docInReport = this.docInReport(change.domain, change.documentId);
 
                 // remove hover style
-                container.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
+                printArea.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
 
                 // remove selected style
-                container.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+                printArea.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
 
                 // number Headings
                 this.NumberPrintHeadings();
@@ -65,4 +65,4 @@ DocMatrix.prototype.HandlePrintDocChanges = async function (change) {
     }
 }
 
-DocMatrix.prototype.changeHandlers.push(DocMatrix.prototype.HandlePrintDocChanges);
+DocPrint.prototype.changeHandlers.push(DocPrint.prototype.HandleDocChanges);

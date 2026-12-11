@@ -1,12 +1,11 @@
-﻿DocMatrix.prototype.InitPrint = function (options) {
-    this.debug('InitPrint');
+﻿DocPrint.prototype.InitViewer = function (options) {
+    this.debug('InitViewer');
 
-    var docMatrix = this;
-    var docContainer = this.docContainer();
-    var container = this.printContainer();
+    const container = this.element;
+    const printArea = this.printArea();
 
     // intercept Ctrl+C event and perform custom copy logic
-    container.addEventListener("copy", event => {
+    printArea.addEventListener("copy", event => {
         // selection should exist
         const selection = window.getSelection();
         if (!selection || selection.isCollapsed || selection.anchorNode != selection.focusNode)
@@ -23,13 +22,13 @@
     let mouseDownX = 0;
     let mouseDownY = 0;
 
-    container.addEventListener("mousedown", event => {
+    printArea.addEventListener("mousedown", event => {
         mouseDownX = event.clientX;
         mouseDownY = event.clientY;
     });
 
     // select heading when document section clicked
-    container.addEventListener("click", async event => {
+    printArea.addEventListener("click", async event => {
         const dx = event.clientX - mouseDownX;
         const dy = event.clientY - mouseDownY;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -37,11 +36,11 @@
         if (distance > 5)
             return;
 
-        await this.explorer().HandleDocumentClick(event, true, container, true);
+        await this.explorer().HandleDocumentClick(event, true, printArea, true);
     });
 
     // remove heading selection when user starts selection
-    container.addEventListener("pointerdown", event => {
+    printArea.addEventListener("pointerdown", event => {
         const selection = window.getSelection();
 
         if (selection?.rangeCount && IsHeadingSelection(selection))
@@ -50,28 +49,28 @@
 
     // synchronize absolute positioned <gallery> marginTop with document viewer scrollTop
     // manually clip absolute positioned <gallery> outside document viewer bounds
-    container.addEventListener("scroll", () => AdjustImageGalleryPositionAndVisibility(container));
+    printArea.addEventListener("scroll", () => AdjustImageGalleryPositionAndVisibility(printArea));
 
     // TOC scrolling
     this.scrollPositionPrint = 0;
-    const itemHeight = parseFloat(getComputedStyle(docContainer).getPropertyValue('--item-height'));
-    docContainer.addEventListener('wheel', e => {
+    const itemHeight = parseFloat(getComputedStyle(container).getPropertyValue('--item-height'));
+    container.addEventListener('wheel', e => {
         e.preventDefault();
 
-        const tocHeight = itemHeight * (parseFloat(getComputedStyle(docContainer).getPropertyValue('--container-headingCount')) + 1);
-        const maxScroll = tocHeight - docContainer.offsetHeight;
+        const tocHeight = itemHeight * (parseFloat(getComputedStyle(container).getPropertyValue('--container-headingCount')) + 1);
+        const maxScroll = tocHeight - container.offsetHeight;
 
         this.scrollPositionPrint += e.deltaY / 2;
         this.scrollPositionPrint = Math.max(0, Math.min(maxScroll, this.scrollPositionPrint));
 
-        docContainer.style.setProperty('--container-offsetY', `${this.scrollPositionPrint}px`);
+        container.style.setProperty('--container-offsetY', `${this.scrollPositionPrint}px`);
     }, { passive: false });
 
 }
 
-DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrint);
+DocPrint.prototype.behaviors.push(DocPrint.prototype.InitViewer);
 
-DocMatrix.prototype.OpenPrintColumn = function (document) {
+DocPrint.prototype.OpenPrintColumn = function (document) {
     if (this.isPrintModalOpened())
         return;
 
@@ -82,14 +81,14 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
 
     this.log(`OpenPrintColumn domain: ${domain}, document: ${document}`);
 
-    var modal = this.printModal();
-    var docContainer = this.docContainer();
-    var container = this.printContainer();
-    var printTitle = this.printTitle();
+    const modal = this.printModal();
+    const container = this.element;
+    const printArea = this.printArea();
+    const printTitle = this.printTitle();
 
     // combine HTML for all doc rows in a specified column
     var html = "";
-    this.grid().querySelectorAll(`tr td[data-document="${document}"] doc`).forEach(doc => {
+    this.docMatrix().grid().querySelectorAll(`tr td[data-document="${document}"] doc`).forEach(doc => {
         const style = getComputedStyle(doc.closest("tr"));
         const isVisible = style.display !== "none";
 
@@ -102,16 +101,16 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
     printTitle.dataset.document = document;
 
     // update container HTML
-    container.innerHTML = html;
+    printArea.innerHTML = html;
 
     // remove hover style
-    container.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
+    printArea.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
 
     // remove selected style
-    container.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+    printArea.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
 
     // remove preview class
-    container.querySelectorAll("doc").forEach(doc => {
+    printArea.querySelectorAll("doc").forEach(doc => {
         doc.classList.remove("preview");
         doc.dataset.content = "";
     });
@@ -122,17 +121,17 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
     // show container
     modal.style.display = "block";
 
-    docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`);
+    container.style.setProperty('--container-height', `${container.offsetHeight}px`);
 
-    SelectAndScrollViewer(container, 0, container);
+    SelectAndScrollViewer(printArea, 0, printArea);
 
-    AdjustImageGalleryPositionAndVisibility(container);
+    AdjustImageGalleryPositionAndVisibility(printArea);
 
     this.explorer().OnColumnPrintDialogOpened(document);
     modal.restoreCallback = () => this.explorer().OnColumnPrintDialogOpened(document);
 }
 
-DocMatrix.prototype.OpenPrintDocument = function (docElement) {
+DocPrint.prototype.OpenPrintDocument = function (docElement) {
     if (this.isPrintModalOpened())
         return;
 
@@ -146,10 +145,10 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
 
     this.log(`OpenPrintDocument domain: ${domain}, documentId: ${documentId}`);
 
-    var modal = this.printModal();
-    var docContainer = this.docContainer();
-    var container = this.printContainer();
-    var printTitle = this.printTitle();
+    const modal = this.printModal();
+    const container = this.element;
+    const printArea = this.printArea();
+    const printTitle = this.printTitle();
 
     // get doc HTML
     var html = docElement.doc.docViewer().innerHTML;
@@ -167,14 +166,14 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
 
     // update container HTML
     docClone.innerHTML = html;
-    container.replaceChildren();
-    container.appendChild(docClone);
+    printArea.replaceChildren();
+    printArea.appendChild(docClone);
 
     // remove hover style
-    container.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
+    printArea.querySelectorAll(".hover").forEach(el => el.classList.remove("hover"));
 
     // remove selected style
-    container.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+    printArea.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
 
     // number Headings
     this.NumberPrintHeadings();
@@ -182,33 +181,33 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
     // show container
     modal.style.display = "block";
 
-    docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`);
+    container.style.setProperty('--container-height', `${container.offsetHeight}px`);
 
-    SelectAndScrollViewer(container, 0, container);
+    SelectAndScrollViewer(printArea, 0, printArea);
 
-    AdjustImageGalleryPositionAndVisibility(container);
+    AdjustImageGalleryPositionAndVisibility(printArea);
 
     this.explorer().OnDocumentPrintDialogOpened(docElement.doc);
     modal.restoreCallback = () => this.explorer().OnDocumentPrintDialogOpened(docElement.doc);
 }
 
-DocMatrix.prototype.NumberPrintHeadings = function (e) {
-    var docContainer = this.docContainer();
-    var container = this.printContainer();
+DocPrint.prototype.NumberPrintHeadings = function (e) {
+    const container = this.element;
+    const printArea = this.printArea();
 
     // number Headings
     var headingIndex = 0;
-    container.querySelectorAll("h1, h2, h3").forEach(heading => {
+    printArea.querySelectorAll("h1, h2, h3").forEach(heading => {
         heading.style.setProperty('--index', headingIndex++);
         heading.setAttribute("content", heading.textContent);
         heading.title = heading.textContent;
     });
 
-    docContainer.style.setProperty('--container-headingCount', headingIndex);
-    docContainer.style.setProperty('--container-offsetY', "0px");
+    container.style.setProperty('--container-headingCount', headingIndex);
+    container.style.setProperty('--container-offsetY', "0px");
 }
 
-DocMatrix.prototype.TryClosePrintPreview = function (e) {
+DocPrint.prototype.TryClosePrintPreview = function (e) {
     if (!this.isPrintModalOpened())
         return false;
 
@@ -223,17 +222,17 @@ DocMatrix.prototype.TryClosePrintPreview = function (e) {
     return true;
 }
 
-DocMatrix.prototype.ClosePrint = function () {
+DocPrint.prototype.ClosePrint = function () {
     this.log("ClosePrint");
 
     if (!this.isPrintModalOpened())
         return;
 
     var modal = this.printModal();
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
-    container.dataset.document = "";
-    container.innerHTML = "";
+    printArea.dataset.document = "";
+    printArea.innerHTML = "";
     modal.style.display = "none";
 
     modal.restoreInfo = null;
@@ -243,39 +242,39 @@ DocMatrix.prototype.ClosePrint = function () {
     this.explorer().ActivateRecentDocument();
 }
 
-DocMatrix.prototype.CopyPrint = async function () {
+DocPrint.prototype.CopyPrint = async function () {
     this.log("CopyPrint");
 
     if (!this.isPrintModalOpened())
         return;
 
-    var container = this.printContainer();
+    var printArea = this.printArea();
 
-    await CopyFormatted(container);
+    await CopyFormatted(printArea);
 }
 
-DocMatrix.prototype.DialogPrint = async function (event) {
+DocPrint.prototype.DialogPrint = async function (event) {
     this.log("DialogPrint");
 
     if (!this.isPrintModalOpened())
         return;
 
-    var container = this.printContainer();
+    var printArea = this.printArea();
     var printTitle = this.printTitle();
 
-    PrintElement(container, printTitle.textContent, event.altKey);
+    PrintElement(printArea, printTitle.textContent, event.altKey);
 }
 
-DocMatrix.prototype.DialogPrintImages = async function (event) {
+DocPrint.prototype.DialogPrintImages = async function (event) {
     this.log("DialogPrintImages");
 
     if (!this.isPrintModalOpened())
         return;
 
-    var container = this.printContainer();
+    var printArea = this.printArea();
     var printTitle = this.printTitle();
 
-    var clone = TransformGalleriesToImagePages(container);
+    var clone = TransformGalleriesToImagePages(printArea);
 
     PrintElement(clone, printTitle.textContent + " images", event.altKey);
 }

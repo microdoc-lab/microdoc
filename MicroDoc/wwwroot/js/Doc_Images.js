@@ -123,6 +123,6 @@ function AdjustImageGalleryPositionAndVisibility(container) {
 }
 
 function DocumentAdjustImageGalleryPositionAndVisibility() {
-    document.querySelectorAll(".explorer .overlay .doc .viewer, .explorer .docPrint .scroll-area").forEach(container =>
+    document.querySelectorAll(".explorer .overlay .doc .viewer, .explorer .print-modal .docPrint .print-area").forEach(container =>
         AdjustImageGalleryPositionAndVisibility(container));
 }
