@@ -2,6 +2,7 @@
     this.debug('InitSoftHover');
 
     const overlayPreview = this.overlayPreview();
+    const explorer = this;
     const docMatrix = this.docMatrix();
     const element = this.element;
 
@@ -107,6 +108,28 @@
         overlayPreview.appendChild(clone);
 
         docMatrix.CloneHighlightingRanges(element, clone);
+
+        // capture mousedown coordinates to distinguish mouse selection from click
+        let mouseDownX = 0;
+        let mouseDownY = 0;
+
+        clone.addEventListener("mousedown", event => {
+            mouseDownX = event.clientX;
+            mouseDownY = event.clientY;
+        });
+
+        // open document links by click in preview
+        clone.addEventListener("click", async event => {
+            const dx = event.clientX - mouseDownX;
+            const dy = event.clientY - mouseDownY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            // treat as selection/drag, not a click
+            if (distance > 5)
+                return;
+
+            if (await explorer.HandleDocumentClick(event))
+                return;
+        });
 
         sectionPreview = clone;
     }

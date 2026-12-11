@@ -8,6 +8,7 @@ Explorer.prototype.docSelected = function () { return this.element.querySelector
 // Api
 
 // #region Document Open/Close
+
 Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, headingIndex, silentError) {
     this.log(`LoadAndOpenDocument domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, silentError: ${silentError}`);
 
@@ -233,6 +234,7 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
 // #endregion
 
 // #region Document Selection
+
 Explorer.prototype.SelectDocument = function (docElement) {
     // remove selection from all documents
     // selection should exist
