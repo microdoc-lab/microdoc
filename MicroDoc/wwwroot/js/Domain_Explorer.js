@@ -104,7 +104,7 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
         
         // in no document required - take first from history
         if (!activeDocumentId)
-            activeDocumentId = element.explorer.GetCookieRecentDocument();
+            activeDocumentId = element.explorer.state.GetCookieRecentDocument();
 
         // activate required document
         await element.explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId, true);
@@ -136,10 +136,10 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
     const explorer = GetInstanceOrCreate(element.parentElement, () => new Explorer(element, options));
     explorer.domain = domain;
 
-    // obtain selected tag from cookies
-    explorer.ReadCookie();
-    explorer.selectedTag = explorer.cookieState.tag ?? "";
-    explorer.loadDeepLevels = explorer.cookieState.deep ?? false;
+    // obtain selectedTag/loadDeepLevels from cookie
+    explorer.InitState();
+    explorer.selectedTag = explorer.state.cookieState.tag;
+    explorer.loadDeepLevels = explorer.state.cookieState.deep;
 
     // load explorer content
     var result = await explorer.Reload();
@@ -149,12 +149,10 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
     }
 
     // init TagTree search
-    if (explorer.cookieState.search)
-        explorer.tagTree().Search(explorer.cookieState.search);
+    explorer.tagTree().Search(explorer.state.cookieState.search);
 
     // init docMatrix search
-    if (explorer.cookieState.gridFilters.length)
-        explorer.docMatrix().Search(explorer.cookieState.gridFilters);
+    explorer.docMatrix().Search(explorer.state.cookieState.gridFilters);
 
     // activate explorer
     this.ActivateExplorer(document.getElementById(explorerId));
@@ -163,7 +161,7 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
         explorer.restoreOpenedDocuments = true;
 
         // restore opened documents
-        const state = explorer.cookieState;
+        const state = explorer.state.cookieState;
         var lastDocumentId = null;
         for (const doc of state.documents) {
             lastDocumentId = doc.id;
@@ -172,7 +170,7 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
 
         // activate required document
         if (lastDocumentId != activeDocumentId)
-            await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId, true);
+            await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId);
     } finally {
         explorer.restoreOpenedDocuments = false;
     }

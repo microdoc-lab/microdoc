@@ -11,7 +11,7 @@
     // store selectedTag in cookie
     tagTree.options.OnTagSelected = tagTree.OnTagSelected = tagId => {
         this.selectedTag = tagId;
-        this.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
+        this.state.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
 
         if (this.disableTagTreeDocMatrixSync)
             docMatrix.selectedTag = tagId;
@@ -26,18 +26,18 @@
     // store search in cookie
     tagTree.options.OnSearchChanged = tagTree.OnSearchChanged = value => {
         this.search = value;
-        this.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
+        this.state.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
     };
 
     // store loadDeepLevels in cookie
     docMatrix.options.OnLoadDeepLevelsChanged = docMatrix.OnLoadDeepLevelsChanged = value => {
         this.loadDeepLevels = value;
-        this.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
+        this.state.SetCookieTag(this.selectedTag, this.search, this.loadDeepLevels);
     };
 
     // store loadDeepLevels in cookie
     docMatrix.options.OnSearchChanged = docMatrix.OnSearchChanged = value => {
-        this.SetCookieGridFilter(value);
+        this.state.SetCookieGridFilter(value);
     };
 
     // scroll docMatrix to selected tag
@@ -47,11 +47,11 @@
 Explorer.prototype.behaviors.push(Explorer.prototype.InitNavigation);
 
 Explorer.prototype.ActivateRecentDocument = async function () {
-    var activeDocumentId = this.GetCookieRecentDocument();
+    var activeDocumentId = this.state.GetCookieRecentDocument();
     this.ActivateDocumentOrLoadAndOpen(activeDocumentId);
 }
 
-Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, isActiveDocument) {
+Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     this.log(`ActivateDocumentOrLoadAndOpen documentId: ${documentId}`);
 
     var docMatrix = this.docMatrix();
@@ -93,7 +93,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, i
         return;
     }
 
-    var selectedHeadingIndex = this.GetCookieDocumentHeadingIndex(documentId);
+    var selectedHeadingIndex = this.state.GetCookieDocumentHeadingIndex(documentId);
 
     // activate document or load document and open
     var docElement = docMatrix.docElement(this.domain, documentId);
@@ -109,9 +109,9 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId, i
     else {
         const result = await docMatrix.LoadAndOpenDocument(this.domain, documentId, selectedHeadingIndex, true);
         if (!result) { 
-            this.RemoveCookieDocument(documentId);
+            this.state.RemoveCookieDocument(documentId);
 
-            if (isActiveDocument && !this.docMatrix().docSelected()) {
+            if (!this.docMatrix().docSelected()) {
                 // update domain title
                 document.title = `${this.domain}`;
 
@@ -152,7 +152,7 @@ Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex) {
     window.domain.HistoryNavigate(`/${domain}/${documentId}`);
 
     // store active document
-    this.AddCookieDocument(documentId, selectedHeadingIndex);
+    this.state.AddCookieDocument(documentId, selectedHeadingIndex);
 
     // swap documents
     if (!this.restoreOpenedDocuments) {
@@ -172,7 +172,7 @@ Explorer.prototype.OnColumnPrintDialogOpened = function (column) {
     const domain = this.domain;
     const selectedTag = this.selectedTag;
     const tagpath = DocParser.TagPath("", selectedTag);
-    const path = selectedTag + DocParser.GetCookieGridFilterUrl(this.cookieState.gridFilters);
+    const path = selectedTag + DocParser.GetCookieGridFilterUrl(this.state.cookieState.gridFilters);
     const deep = this.loadDeepLevels ? ".deep" : "";
 
     // update document title
@@ -204,13 +204,13 @@ Explorer.prototype.OnDocumentEditorSelectionChanged = function (doc) {
     const selectedHeadingIndex = GetHeadingIndexAtCursor(doc.txtEditor());
 
     // store active document
-    this.AddCookieDocument(documentId, selectedHeadingIndex);
+    this.state.AddCookieDocument(documentId, selectedHeadingIndex);
     this.RenumberDocuments();
 }
 
 Explorer.prototype.OnDocumentClosed = async function (doc) {
     // remove active document
-    this.RemoveCookieDocument(doc.documentId);
+    this.state.RemoveCookieDocument(doc.documentId);
     this.RenumberDocuments();
 
     // activate recent document
@@ -246,5 +246,5 @@ Explorer.prototype.RenumberDocuments = function () {
 
     // renumber documents in cookie
     if (!this.restoreOpenedDocuments)
-        this.RenumberCookieDocuments();
+        this.state.RenumberCookieDocuments();
 }

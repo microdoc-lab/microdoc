@@ -1,14 +1,20 @@
-﻿Explorer.prototype.InitDocuments = function (options) {
-    this.debug('InitDocuments');
+﻿Explorer.prototype.InitState = function (options) {
+    this.debug('InitState');
 
-    this.ReadCookie();
+    this.state = new ExplorerState();
+    this.state.explorer = this;
+    this.state.domain = this.domain;
+
+    this.state.ReadCookie();
 }
 
-Explorer.prototype.behaviors.push(Explorer.prototype.InitDocuments);
+Explorer.prototype.behaviors.push(Explorer.prototype.InitState);
 
-Explorer.prototype.GetCookieName = function () { return `${this.domain}ActiveDocuments`; }
+function ExplorerState() { }
 
-Explorer.prototype.ReadCookie = function () {
+ExplorerState.prototype.GetCookieName = function () { return `${this.domain}ActiveDocuments`; }
+
+ExplorerState.prototype.ReadCookie = function () {
     const name = this.GetCookieName();
     const prefix = `${name}=`;
 
@@ -17,28 +23,35 @@ Explorer.prototype.ReadCookie = function () {
         .find(cookie => cookie.startsWith(prefix))
         ?.substring(prefix.length);
 
-    if (!value)
-        this.cookieState = { documents: [], activationHistory: [], gridFilters: [] };
+    var state;
 
     try {
-        const state = JSON.parse(decodeURIComponent(value));
-        if (!state.documents)
-            state.documents = [];
-
-        if (!state.activationHistory)
-            state.activationHistory = [];
-
-        if (!state.gridFilters)
-            state.gridFilters = [];
-
-        this.cookieState = state;
+        state = value ? JSON.parse(decodeURIComponent(value)) : {};
     }
     catch {
-        this.cookieState = { documents: [], activationHistory: [], gridFilters: [] };
+        state = {};
     }
+
+    // init default values for missing properties
+    if (!state.tag)
+        state.tag = ""; 
+
+    if (!state.deep)
+        state.deep = false;
+
+    if (!state.documents)
+        state.documents = [];
+
+    if (!state.activationHistory)
+        state.activationHistory = [];
+
+    if (!state.gridFilters)
+        state.gridFilters = [];
+
+    this.cookieState = state;
 };
 
-Explorer.prototype.WriteCookie = function () {
+ExplorerState.prototype.WriteCookie = function () {
     const name = this.GetCookieName();
     const value = encodeURIComponent(JSON.stringify(this.cookieState));
 
@@ -46,7 +59,7 @@ Explorer.prototype.WriteCookie = function () {
 }
 
 /* Tree */
-Explorer.prototype.SetCookieTag = function (tag, search, deep) {
+ExplorerState.prototype.SetCookieTag = function (tag, search, deep) {
     this.cookieState.tag = tag;
     this.cookieState.search = search;
     this.cookieState.deep = deep;
@@ -55,14 +68,14 @@ Explorer.prototype.SetCookieTag = function (tag, search, deep) {
 }
 
 /* Grid */
-Explorer.prototype.SetCookieGridFilter = function (value) {
+ExplorerState.prototype.SetCookieGridFilter = function (value) {
     this.cookieState.gridFilters = value;
 
     this.WriteCookie();
 }
 
 /* Document */
-Explorer.prototype.AddCookieDocument = function (documentId, headingIndex) {
+ExplorerState.prototype.AddCookieDocument = function (documentId, headingIndex) {
     var doc = this.cookieState.documents.find(doc => doc.id === documentId);
     if (doc)
         doc.ind = headingIndex;
@@ -76,7 +89,7 @@ Explorer.prototype.AddCookieDocument = function (documentId, headingIndex) {
     this.WriteCookie();
 }
 
-Explorer.prototype.RemoveCookieDocument = function(documentId) {
+ExplorerState.prototype.RemoveCookieDocument = function(documentId) {
     this.cookieState.documents = this.cookieState.documents.filter(doc => doc.id !== documentId);
 
     this.cookieState.activationHistory = this.cookieState.activationHistory.filter(id => id !== documentId);
@@ -86,8 +99,8 @@ Explorer.prototype.RemoveCookieDocument = function(documentId) {
     return this.GetCookieRecentDocument();
 }
 
-Explorer.prototype.RenumberCookieDocuments = function() {
-    const docMatrix = this.docMatrix();
+ExplorerState.prototype.RenumberCookieDocuments = function() {
+    const docMatrix = this.explorer.docMatrix();
     this.cookieState.documents.sort((a, b) => {
         const aDoc = docMatrix.docElement(this.domain, a.id);
         const bDoc = docMatrix.docElement(this.domain, b.id);
@@ -96,6 +109,6 @@ Explorer.prototype.RenumberCookieDocuments = function() {
     this.WriteCookie();
 }
 
-Explorer.prototype.GetCookieRecentDocument = function () { return this.cookieState.activationHistory[0] ?? null; }
+ExplorerState.prototype.GetCookieRecentDocument = function () { return this.cookieState.activationHistory[0] ?? null; }
 
-Explorer.prototype.GetCookieDocumentHeadingIndex = function (documentId) { return this.cookieState.documents.find(doc => doc.id === documentId)?.ind ?? null; }
+ExplorerState.prototype.GetCookieDocumentHeadingIndex = function (documentId) { return this.cookieState.documents.find(doc => doc.id === documentId)?.ind ?? null; }
