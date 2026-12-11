@@ -55,6 +55,15 @@
     this.scrollPositionPrint = 0;
     const itemHeight = parseFloat(getComputedStyle(container).getPropertyValue('--item-height'));
     container.addEventListener('wheel', e => {
+        const rect = container.getBoundingClientRect();
+
+        const withinBounds =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.left + 300;
+
+        if (!withinBounds)
+            return;
+
         e.preventDefault();
 
         const tocHeight = itemHeight * (parseFloat(getComputedStyle(container).getPropertyValue('--container-headingCount')) + 1);
