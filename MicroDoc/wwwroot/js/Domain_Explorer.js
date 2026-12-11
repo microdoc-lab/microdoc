@@ -107,7 +107,7 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
             activeDocumentId = element.explorer.state.GetCookieRecentDocument();
 
         // activate required document
-        await element.explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId, true);
+        await element.explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId);
 
         return;
     }
@@ -169,7 +169,7 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
         }
 
         // activate required document
-        if (lastDocumentId != activeDocumentId)
+        if (state.documents.length == 0 || lastDocumentId != activeDocumentId)
             await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId);
     } finally {
         explorer.restoreOpenedDocuments = false;
