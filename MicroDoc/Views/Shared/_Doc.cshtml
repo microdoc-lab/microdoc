@@ -23,7 +23,7 @@
 
         const doc = GetInstanceOrCreate(container.parentElement, () => new Doc(container, options));
 		doc.domain = "@Html.Raw(Model.Domain.Name)";
-		doc.documentId = "@Html.Raw(Model.Doc.Domain)";
+		doc.documentId = "@Html.Raw(Model.Doc.Id)";
 
         doc.UpdateElement(container);
 		doc.InitBehaviors();

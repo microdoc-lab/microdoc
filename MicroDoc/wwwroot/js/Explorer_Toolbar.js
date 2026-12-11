@@ -1,24 +1,9 @@
-﻿Doc.prototype.InitToolbar = function (options) {
+﻿Explorer.prototype.InitToolbar = function (options) {
     this.debug('InitToolbar');
 
     var overlay = this.overlay();
     var toolbar = this.toolbar();
-    var explorer = this.explorer();
     var docMatrix = this.docMatrix();
-
-    // copy document path to clipboard
-    this.element.querySelector(".label").addEventListener("click", async event => {
-        const documentId = this.element.dataset.id;
-        const docPath = DocParser.DocPath(documentId);
-        await navigator.clipboard.writeText(docPath);
-
-        // activate document
-        if (!this.IsDocumentSelected())
-            await explorer.ActivateDocumentOrLoadAndOpen(documentId);
-    });
-
-    if (toolbar.toolbarInited)
-        return;
 
     // show toolbar on mouseover
     overlay.addEventListener("mouseover", event => {
@@ -44,7 +29,7 @@
         else
             toolbar.querySelector(".view img").src = "/icons/View.png";
 
-        docElement.doc.PositionToolbar();
+        this.PositionToolbar(docElement);
     });
 
     // hide toolbar on mouseout
@@ -76,13 +61,13 @@
         var documentId = toolbar.dataset.id;
 
         // find & check docElement
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = this.docElement(domain, documentId);
         if (!docElement)
             return;
 
         // activate document
         if (!docElement.doc.IsDocumentSelected())
-            await this.explorer().ActivateDocumentOrLoadAndOpen(documentId);
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
 
         var txtEditor = docElement.doc.txtEditor();
 
@@ -100,13 +85,13 @@
         var documentId = toolbar.dataset.id;
 
         // find & check docElement
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = this.docElement(domain, documentId);
         if (!docElement)
             return;
 
         // activate document
         if (!docElement.doc.IsDocumentSelected())
-            await this.explorer().ActivateDocumentOrLoadAndOpen(documentId);
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
 
         var span = docElement.querySelector("gallery imgw.selected span");
         if (!span)
@@ -128,15 +113,15 @@
         var documentId = toolbar.dataset.id;
 
         // find & check docElement
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = this.docElement(domain, documentId);
         if (!docElement)
             return;
 
         // activate document
         if (!docElement.doc.IsDocumentSelected())
-            await this.explorer().ActivateDocumentOrLoadAndOpen(documentId);
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
 
-        await docElement.doc.ToggleMode();
+        await this.ToggleMode(docElement);
     });
 
     // save document on close
@@ -148,13 +133,13 @@
         var docPath = DocParser.DocPath(documentId);
 
         // find & check docElement
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = this.docElement(domain, documentId);
         if (!docElement)
             return;
 
         // activate document
         if (!docElement.doc.IsDocumentSelected())
-            await this.explorer().ActivateDocumentOrLoadAndOpen(documentId);
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
 
         if (!confirm(format(Loc.Document_DeletePrompt, docPath)))
             return;
@@ -169,13 +154,13 @@
         var documentId = toolbar.dataset.id;
 
         // find & check docElement
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = this.docElement(domain, documentId);
         if (!docElement)
             return;
 
         // activate document
         if (!docElement.doc.IsDocumentSelected())
-            await this.explorer().ActivateDocumentOrLoadAndOpen(documentId);
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
 
         var txtEditor = docElement.doc.txtEditor();
 
@@ -185,14 +170,11 @@
 
         docElement.doc.CloseDocument();
     });
-
-    toolbar.toolbarInited = true;
 }
 
-Doc.prototype.behaviors.push(Doc.prototype.InitToolbar);
+Explorer.prototype.behaviors.push(Explorer.prototype.InitToolbar);
 
-Doc.prototype.PositionToolbar = function () {
-    var docElement = this.element;
+Explorer.prototype.PositionToolbar = function (docElement) {
     var overlay = this.overlay();
     var toolbar = this.toolbar();
 
@@ -205,21 +187,21 @@ Doc.prototype.PositionToolbar = function () {
     toolbar.style.width = `${rect.width - 18}px`;
 }
 
-Doc.prototype.ToggleMode = async function () {
-    var docElement = this.element;
+Explorer.prototype.ToggleMode = async function (docElement) {
+    const doc = docElement.doc;
+    const domain = docElement.dataset.domain;
+    const documentId = docElement.dataset.id;
 
-    if (!isInRole("w", this.domain, docElement.dataset.id))
+    if (!isInRole("w", domain, documentId))
         return;
 
-    var toolbar = this.toolbar();
-    var docViewer = this.docViewer();
-    var txtEditor = this.txtEditor();
-    var toggleButtonImage = toolbar.querySelector(".view img");
+    const toolbar = this.toolbar();
+    const docViewer = doc.docViewer();
+    const txtEditor = doc.txtEditor();
+    const toggleButtonImage = toolbar.querySelector(".view img");
 
-    var mode = docElement.getAttribute("mode");
+    const mode = docElement.getAttribute("mode");
 
-    const domain = this.element.dataset.domain;
-    const documentId = this.element.dataset.id;
     this.log(`ToggleMode domain: ${domain}, documentId: ${documentId}, mode: ${mode}`);
 
     if (mode == "view") {
@@ -240,8 +222,8 @@ Doc.prototype.ToggleMode = async function () {
         docElement.setAttribute("mode", "view");
         toggleButtonImage.src = "/icons/Edit.png";
 
-        if (isInRole("w", this.domain, docElement.dataset.id) && txtEditor.value != docElement.dataset.content)
-            await this.SaveDocument();
+        if (isInRole("w", domain, documentId) && txtEditor.value != docElement.dataset.content)
+            await doc.SaveDocument();
 
         docViewer.SelectAndScroll(headingIndex);
 
@@ -249,5 +231,5 @@ Doc.prototype.ToggleMode = async function () {
         docElement.doc.TurnCodeBlocksContentEditable();
     }
 
-    docElement.doc.PositionToolbar();
+    this.PositionToolbar(docElement);
 }

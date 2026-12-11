@@ -1,9 +1,9 @@
 ﻿Doc.prototype.CloseDocument = function () {
-    var overlay = this.overlay();
-    var toolbar = this.toolbar();
     var docElement = this.element;
     var explorer = this.explorer();
     var docMatrix = this.docMatrix();
+    var overlay = explorer.overlay();
+    var toolbar = explorer.toolbar();
 
     var domain = docElement.dataset.domain;
     var documentId = docElement.dataset.id;

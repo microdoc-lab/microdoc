@@ -1,9 +1,12 @@
 ﻿Doc.prototype.InitReorder = function (options) {
     this.debug('InitReorder');
 
-    var overlay = this.overlay();
-    var toolbar = this.toolbar();
-    var docMatrix = this.docMatrix();
+    var explorer = this.explorer();
+    if (!explorer)
+        return;
+
+    var overlay = explorer.overlay();
+    var toolbar = explorer.toolbar();
 
     var docElement = this.element;
 
@@ -37,7 +40,7 @@
         var domain = toolbar.dataset.domain;
         var documentId = toolbar.dataset.id;
 
-        var docElement = docMatrix.docElement(domain, documentId);
+        var docElement = explorer.docElement(domain, documentId);
         if (!docElement) {
             e.preventDefault();
             return;
@@ -60,11 +63,10 @@ Doc.prototype.behaviors.push(Doc.prototype.InitReorder);
 Doc.prototype.SwapDocs = function (target) {
     const sender = this.element;
 
-    var overlay = this.overlay();
     var explorer = this.explorer();
-    var docMatrix = this.docMatrix();
+    var overlay = explorer.overlay();
 
-    const selectedDocElement = docMatrix.docSelected();
+    const selectedDocElement = explorer.docSelected();
 
     // Reorder DOM
     const parentList = overlay;

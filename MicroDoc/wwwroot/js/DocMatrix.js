@@ -46,7 +46,6 @@ DocMatrix.prototype.ApplyChanges = async function (change) {
 
 // Api
 DocMatrix.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
-DocMatrix.prototype.overlay = function () { return this.element.closest(".explorer").querySelector(".overlay"); }
 DocMatrix.prototype.overlayPreview = function () { return this.element.closest(".explorer").querySelector(".overlay-preview"); }
 DocMatrix.prototype.modal = function () { return this.element.closest(".explorer").querySelector(".modal"); }
 DocMatrix.prototype.isModalOpened = function () { return this.element.closest(".explorer").querySelector(".modal").style.display == "block"; }
@@ -58,11 +57,8 @@ DocMatrix.prototype.grid = function () { return this.element.querySelector(".gri
 DocMatrix.prototype.gridHeader = function () { return this.element.querySelector(".grid tr"); }
 
 DocMatrix.prototype.tagRow = function (tag) { return this.element.querySelector(`.grid > tbody > tr[data-id="${tag}"]`); }
-DocMatrix.prototype.docElement = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.overlay > .doc[data-domain="${domain}"][data-id="${documentId}"]`); }
-DocMatrix.prototype.docElementByIndex = function (index) { return this.element.closest(".explorer").querySelector(`.overlay > .doc[data-docindex="${index}"]`); }
 DocMatrix.prototype.docInCell = function (domain, documentId) { return this.element.querySelector(`.grid > tbody > tr > td doc[data-domain="${domain}"][data-id="${documentId}"]`); }
 DocMatrix.prototype.docInReport = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.modal doc[data-domain="${domain}"][data-id="${documentId}"]`); }
-DocMatrix.prototype.docSelected = function () { return this.element.closest(".explorer").querySelector(".overlay .doc.selected"); }
 
 DocMatrix.prototype.Reload = async function () {
     return await this.Load(this.selectedTag, this.loadDeepLevels);

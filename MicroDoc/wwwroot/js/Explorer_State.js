@@ -100,10 +100,9 @@ ExplorerState.prototype.RemoveCookieDocument = function(documentId) {
 }
 
 ExplorerState.prototype.RenumberCookieDocuments = function() {
-    const docMatrix = this.explorer.docMatrix();
     this.cookieState.documents.sort((a, b) => {
-        const aDoc = docMatrix.docElement(this.domain, a.id);
-        const bDoc = docMatrix.docElement(this.domain, b.id);
+        const aDoc = this.explorer.docElement(this.domain, a.id);
+        const bDoc = this.explorer.docElement(this.domain, b.id);
         return aDoc.dataset.docindex - bDoc.dataset.docindex;
     });
     this.WriteCookie();

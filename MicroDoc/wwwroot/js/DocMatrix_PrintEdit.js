@@ -51,14 +51,14 @@ DocMatrix.prototype.EditPrintDocument = async function () {
     modal.classList.add("background");
 
     // locate opened document
-    const docElement = this.docElement(domain, documentId);
+    const docElement = this.explorer().docElement(domain, documentId);
     if (!docElement)
         return;
 
     // switch to edit mode
     const mode = docElement.getAttribute("mode");
     if (mode == "view")
-        docElement.doc.ToggleMode();
+        this.explorer().ToggleMode(docElement);
 }
 
 DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
@@ -77,11 +77,11 @@ DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
     const headingIndex = modal.restoreInfo.headingIndex;
 
     // save editing document
-    const docElement = this.docElement(domain, documentId);
+    const docElement = this.explorer().docElement(domain, documentId);
     if (docElement) {
         const mode = docElement.getAttribute("mode");
         if (mode == "edit")
-            await docElement.doc.ToggleMode();
+            await this.explorer().ToggleMode(docElement);
     }
 
     // restore modal from background

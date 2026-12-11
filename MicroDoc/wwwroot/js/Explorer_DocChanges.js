@@ -4,7 +4,7 @@ Explorer.prototype.HandleDocChanges = async function (change) {
     switch (change.op) {
 
         case "SaveDocument":
-            var docElement = this.docMatrix().docElement(change.domain, change.documentId);
+            var docElement = this.docElement(change.domain, change.documentId);
 
             if (docElement) {
                 var docViewer = docElement.doc.docViewer();
@@ -61,7 +61,7 @@ Explorer.prototype.HandleDocChanges = async function (change) {
             break;
 
         case "DeleteDocument":
-            var docElement = this.docMatrix().docElement(change.domain, change.documentId);
+            var docElement = this.docElement(change.domain, change.documentId);
 
             const domain = change.domain;
             const docPath = DocParser.DocPath(change.documentId);

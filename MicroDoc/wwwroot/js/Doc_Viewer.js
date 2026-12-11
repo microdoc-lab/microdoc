@@ -5,6 +5,17 @@
     var docMatrix = this.docMatrix();
     var docViewer = this.docViewer();
 
+    // copy document path to clipboard
+    this.element.querySelector(".label").addEventListener("click", async event => {
+        const documentId = this.element.dataset.id;
+        const docPath = DocParser.DocPath(documentId);
+        await navigator.clipboard.writeText(docPath);
+
+        // activate document
+        if (!this.IsDocumentSelected())
+            await explorer.ActivateDocumentOrLoadAndOpen(documentId);
+    });
+
     // intercept Ctrl+C event and perform custom copy logic
     docViewer.addEventListener("copy", event => {
         docMatrix.HandleDocumentCopy(event, this);

@@ -121,10 +121,10 @@ DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPreview);
 DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent, documentHtml, headingIndex, mode) {
     this.log(`OpenDocument domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, mode: ${mode}`);
     var explorer = this.explorer();
-    var overlay = this.overlay();
+    var overlay = explorer.overlay();
 
     // if document already opened - just focus it
-    var docElement = this.docElement(domain, documentId);
+    var docElement = explorer.docElement(domain, documentId);
     if (docElement) {
         // select and scroll viewer/editor depending on current mode
         var currentMode = docElement.getAttribute("mode");
@@ -136,7 +136,7 @@ DocMatrix.prototype.OpenDocument = function (domain, documentId, documentContent
 
         // switch view to edit
         if (currentMode == "view" && mode == "edit")
-            docElement.doc.ToggleMode();
+            explorer.ToggleMode(docElement);
         return false;
     }
 

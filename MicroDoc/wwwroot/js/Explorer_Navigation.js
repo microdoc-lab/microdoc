@@ -60,7 +60,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
         docMatrix.ClosePrint();
 
     if (!documentId) {
-        if (!this.docMatrix().docSelected()) {
+        if (!this.docSelected()) {
             // update domain title
             document.title = `${this.domain}`;
 
@@ -96,7 +96,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     var selectedHeadingIndex = this.state.GetCookieDocumentHeadingIndex(documentId);
 
     // activate document or load document and open
-    var docElement = docMatrix.docElement(this.domain, documentId);
+    var docElement = this.docElement(this.domain, documentId);
     if (docElement) {
         const mode = docElement.getAttribute("mode");
 
@@ -111,7 +111,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
         if (!result) { 
             this.state.RemoveCookieDocument(documentId);
 
-            if (!this.docMatrix().docSelected()) {
+            if (!this.docSelected()) {
                 // update domain title
                 document.title = `${this.domain}`;
 
@@ -122,7 +122,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     }
 
     if (isPrint) {
-        docElement = docMatrix.docElement(this.domain, documentId);
+        docElement = this.docElement(this.domain, documentId);
         if (docElement)
             await docMatrix.OpenPrintDocument(docElement);
     }
@@ -159,7 +159,7 @@ Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex) {
         const docElement = doc.element;
         const docIndex = Number(docElement.dataset.docindex);
         if (docIndex > 1) {
-            const secondDocElement = this.docMatrix().docElementByIndex(1);
+            const secondDocElement = this.docElementByIndex(1);
             doc.SwapDocs(secondDocElement);
         }
 

@@ -15,7 +15,7 @@ DocMatrix.prototype.SelectDocument = function (docElement) {
     }
 
     // add selection to the clicked document
-    this.overlay().querySelectorAll(".doc").forEach(doc => doc.classList.remove('selected'));
+    this.explorer().overlay().querySelectorAll(".doc").forEach(doc => doc.classList.remove('selected'));
     docElement.classList.add("selected");
 
     const domain = docElement.dataset.domain;
