@@ -1,9 +1,5 @@
 ﻿// HandlePrintTagChanges
 DocMatrix.prototype.HandlePrintTagChanges = async function (change) {
-    var modal = this.modal();
-    var docContainer = this.docContainer();
-    var container = this.printContainer();
-
     switch (change.op) {
         case "SwapTags":
             this.SwapTagsPrint(change.parentTag, change.tagName, change.targetTagName);
@@ -30,7 +26,7 @@ DocMatrix.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName)
     const sender = DocParser.DocId(parentTag, tagName);
     const target = DocParser.DocId(parentTag, targetTagName);
 
-    var modal = this.modal();
+    var modal = this.printModal();
     var container = this.printContainer();
 
     // get moving documents
@@ -68,7 +64,7 @@ DocMatrix.prototype.SwapTagsPrint = function (parentTag, tagName, targetTagName)
 }
 
 DocMatrix.prototype.RenameTagPrint = function (tag, newTag) {
-    var modal = this.modal();
+    var modal = this.printModal();
 
     // get renaming documents
     const documents = modal.querySelectorAll(`doc[data-id^="${tag}/"]`);
@@ -81,7 +77,7 @@ DocMatrix.prototype.RenameTagPrint = function (tag, newTag) {
 }
 
 DocMatrix.prototype.MoveTagPrint = function (tag, newTag) {
-    var modal = this.modal();
+    var modal = this.printModal();
     var container = this.printContainer();
 
     // get moving documents

@@ -47,18 +47,18 @@ DocMatrix.prototype.ApplyChanges = async function (change) {
 // Api
 DocMatrix.prototype.explorer = function () { return this.element.closest(".explorer").explorer; }
 DocMatrix.prototype.overlayPreview = function () { return this.element.closest(".explorer").querySelector(".overlay-preview"); }
-DocMatrix.prototype.modal = function () { return this.element.closest(".explorer").querySelector(".modal"); }
-DocMatrix.prototype.isModalOpened = function () { return this.element.closest(".explorer").querySelector(".modal").style.display == "block"; }
-DocMatrix.prototype.isModalBackground = function () { return this.element.closest(".explorer").querySelector(".modal").classList.contains("background"); }
-DocMatrix.prototype.docContainer = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container"); }
-DocMatrix.prototype.printContainer = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container .scroll-area"); }
-DocMatrix.prototype.printTitle = function () { return this.element.closest(".explorer").querySelector(".modal .doc-container .toolbar .title"); }
+DocMatrix.prototype.printModal = function () { return this.element.closest(".explorer").querySelector(".print-modal"); }
+DocMatrix.prototype.isPrintModalOpened = function () { return this.element.closest(".explorer").querySelector(".print-modal").style.display == "block"; }
+DocMatrix.prototype.isPrintModalBackground = function () { return this.element.closest(".explorer").querySelector(".print-modal").classList.contains("background"); }
+DocMatrix.prototype.docContainer = function () { return this.element.closest(".explorer").querySelector(".docPrint"); }
+DocMatrix.prototype.printContainer = function () { return this.element.closest(".explorer").querySelector(".docPrint .scroll-area"); }
+DocMatrix.prototype.printTitle = function () { return this.element.closest(".explorer").querySelector(".docPrint .toolbar .title"); }
 DocMatrix.prototype.grid = function () { return this.element.querySelector(".grid"); }
 DocMatrix.prototype.gridHeader = function () { return this.element.querySelector(".grid tr"); }
 
 DocMatrix.prototype.tagRow = function (tag) { return this.element.querySelector(`.grid > tbody > tr[data-id="${tag}"]`); }
 DocMatrix.prototype.docInCell = function (domain, documentId) { return this.element.querySelector(`.grid > tbody > tr > td doc[data-domain="${domain}"][data-id="${documentId}"]`); }
-DocMatrix.prototype.docInReport = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.modal doc[data-domain="${domain}"][data-id="${documentId}"]`); }
+DocMatrix.prototype.docInReport = function (domain, documentId) { return this.element.closest(".explorer").querySelector(`.print-modal doc[data-domain="${domain}"][data-id="${documentId}"]`); }
 
 DocMatrix.prototype.Reload = async function () {
     return await this.Load(this.selectedTag, this.loadDeepLevels);

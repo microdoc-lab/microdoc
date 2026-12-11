@@ -62,7 +62,7 @@ Explorer.prototype.overlayPreview = function () { return this.element.querySelec
 Explorer.prototype.docPanel = function () { return this.element.querySelector('.doc-panel'); }
 Explorer.prototype.tagTree = function () { return document.getElementById(this.tagTreeId).tagTree; }
 Explorer.prototype.docMatrix = function () { return document.getElementById(this.docMatrixId).docMatrix; }
-Explorer.prototype.modal = function () { return this.element.querySelector(".modal"); }
+Explorer.prototype.printModal = function () { return this.element.querySelector(".print-modal"); }
 
 Explorer.prototype.Reload = async function () {
     return await this.Load(this.selectedTag);

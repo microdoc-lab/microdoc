@@ -56,7 +56,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
 
     var docMatrix = this.docMatrix();
 
-    if (docMatrix.isModalOpened() && !docMatrix.isModalBackground())
+    if (docMatrix.isPrintModalOpened() && !docMatrix.isPrintModalBackground())
         docMatrix.ClosePrint();
 
     if (!documentId) {

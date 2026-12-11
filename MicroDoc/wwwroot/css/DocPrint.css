@@ -1,0 +1,118 @@
+﻿.docPrint {
+    position: relative;
+    width: calc(210mm + 20px + 20px + 300px);
+    height: calc(100% - 100px);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding-left: 300px;
+    --color: var(--doc-background);
+    --opacity: 80%;
+    background: color-mix(in srgb, var(--color) var(--opacity), transparent);
+}
+
+.docPrint .scroll-area {
+    width: 100%;
+    height: 100%;
+    padding-left: 18mm;
+    padding-right: 18mm;
+    border-left: 1px solid #ccc;
+    overflow-x: hidden;
+    overflow-y: auto;
+    --color: var(--doc-background);
+    --opacity: 100%;
+    background: color-mix(in srgb, var(--color) var(--opacity), transparent);
+}
+
+/* Modal toolbar */
+.docPrint .toolbar {
+    position: absolute;
+    right: 18px;
+    top: 0px;
+}
+
+/* Modal background */
+.explorer > .print-modal.background {
+    transform-origin: top right;
+    transition: transform 0.15s ease;
+    transform: scale(0.25);
+}
+
+.explorer > .print-modal.background .docPrint {
+    pointer-events: none;
+}
+
+/* Modal effect on Print buttons */
+.explorer:has(.print-modal[style*="display: block"]) .disable-modal {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Window title */
+.docPrint .toolbar .title {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0px 3px;
+    font-size: smaller;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* doc */
+.docPrint doc {
+    padding: 20px 0 20px 0px;
+    display: block;
+}
+
+.docPrint doc:not(:first-child) {
+    border-top: 1px solid #ccc;
+}
+
+/* Viewer HTML*/
+
+/* Image */
+/* Custom scale in preview */
+.docPrint doc gallery imgw.hover img {
+    transform: scale(7.5);
+    z-index: 10;
+}
+
+/* TOC */
+.docPrint {
+    --item-height: 13px;
+}
+
+.docPrint doc :is(h1,h2,h3)::after {
+    position: absolute;
+    top: calc(var(--index) * var(--item-height) - var(--container-offsetY));
+    clip-path: inset(
+        max(0px, calc(var(--container-offsetY) - var(--index) * var(--item-height)))
+        0
+        max(0px, calc(var(--index) * var(--item-height) - var(--container-offsetY) + var(--item-height) + 5px - var(--container-height)))
+        0
+    );    
+    content: attr(content);
+    cursor: pointer;
+    padding-left: 4px;
+    font-size: 14px;
+    font-weight: normal;
+    white-space: nowrap;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.docPrint doc :is(h1,h2,h3):hover::after,
+.docPrint doc :is(h1,h2,h3):has(+ content:hover)::after {
+    text-decoration: underline;
+}
+
+.docPrint doc :is(h1,h2,h3).selected::after {
+    background-color: var(--selection-background);
+}
+
+.docPrint doc h1::after { left: 0px; }
+.docPrint doc h2::after { left: 10px; }
+.docPrint doc h3::after { left: 20px; }

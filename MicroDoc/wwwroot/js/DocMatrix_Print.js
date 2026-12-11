@@ -72,17 +72,17 @@
 DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrint);
 
 DocMatrix.prototype.OpenPrintColumn = function (document) {
-    if (this.isModalOpened())
+    if (this.isPrintModalOpened())
         return;
 
-    if (this.isModalBackground())
+    if (this.isPrintModalBackground())
         return;
 
     const domain = this.domain;
 
     this.log(`OpenPrintColumn domain: ${domain}, document: ${document}`);
 
-    var modal = this.modal();
+    var modal = this.printModal();
     var docContainer = this.docContainer();
     var container = this.printContainer();
     var printTitle = this.printTitle();
@@ -133,10 +133,10 @@ DocMatrix.prototype.OpenPrintColumn = function (document) {
 }
 
 DocMatrix.prototype.OpenPrintDocument = function (docElement) {
-    if (this.isModalOpened())
+    if (this.isPrintModalOpened())
         return;
 
-    if (this.isModalBackground())
+    if (this.isPrintModalBackground())
         return;
 
     const domain = this.domain;
@@ -146,7 +146,7 @@ DocMatrix.prototype.OpenPrintDocument = function (docElement) {
 
     this.log(`OpenPrintDocument domain: ${domain}, documentId: ${documentId}`);
 
-    var modal = this.modal();
+    var modal = this.printModal();
     var docContainer = this.docContainer();
     var container = this.printContainer();
     var printTitle = this.printTitle();
@@ -209,10 +209,10 @@ DocMatrix.prototype.NumberPrintHeadings = function (e) {
 }
 
 DocMatrix.prototype.TryClosePrintPreview = function (e) {
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return false;
 
-    if (this.isModalBackground())
+    if (this.isPrintModalBackground())
         return false;
 
     e.preventDefault();
@@ -226,10 +226,10 @@ DocMatrix.prototype.TryClosePrintPreview = function (e) {
 DocMatrix.prototype.ClosePrint = function () {
     this.log("ClosePrint");
 
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
-    var modal = this.modal();
+    var modal = this.printModal();
     var container = this.printContainer();
 
     container.dataset.document = "";
@@ -246,7 +246,7 @@ DocMatrix.prototype.ClosePrint = function () {
 DocMatrix.prototype.CopyPrint = async function () {
     this.log("CopyPrint");
 
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
     var container = this.printContainer();
@@ -257,7 +257,7 @@ DocMatrix.prototype.CopyPrint = async function () {
 DocMatrix.prototype.DialogPrint = async function (event) {
     this.log("DialogPrint");
 
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
     var container = this.printContainer();
@@ -269,7 +269,7 @@ DocMatrix.prototype.DialogPrint = async function (event) {
 DocMatrix.prototype.DialogPrintImages = async function (event) {
     this.log("DialogPrintImages");
 
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
     var container = this.printContainer();
@@ -280,7 +280,7 @@ DocMatrix.prototype.DialogPrintImages = async function (event) {
     PrintElement(clone, printTitle.textContent + " images", event.altKey);
 }
 
-function DocumentSetDocContainerHeight() {
-    document.querySelectorAll(".explorer .modal .doc-container").forEach(docContainer =>
+function DocumentSetDocPrintHeight() {
+    document.querySelectorAll(".explorer .docPrint").forEach(docContainer =>
         docContainer.style.setProperty('--container-height', `${docContainer.offsetHeight}px`));
 }

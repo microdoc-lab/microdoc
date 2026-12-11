@@ -79,7 +79,7 @@
     // AdjustImageGalleryPositionAndVisibility on window resize
     window.addEventListener("resize", () => {
         DocumentAdjustImageGalleryPositionAndVisibility();
-        DocumentSetDocContainerHeight();
+        DocumentSetDocPrintHeight();
     });    
 }
 

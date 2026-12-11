@@ -1,0 +1,48 @@
+﻿@model DocPrintViewModel
+
+@if (string.IsNullOrWhiteSpace(Model.Id))
+{
+    throw new ArgumentNullException();
+}
+
+<div id="@Model.Id" class="docPrint">
+    <div class="toolbar">
+        <span class="title"></span>
+        <button class="icon-button w" onclick='document.getElementById("@Model.Id").docPrint.docMatrix().EditPrintDocument()' data-loc-title="Print_EditDocument">
+            <img src="/icons/Edit.png">
+        </button>
+        <button class="icon-button r" onclick='document.getElementById("@Model.Id").docPrint.docMatrix().CopyPrint()' data-loc-title="Print_CopyHTML">
+            <img src="/icons/Clipboard.png">
+        </button>
+        <button class="icon-button r" onclick='document.getElementById("@Model.Id").docPrint.docMatrix().DialogPrint(event)' data-loc-title="Print_Print">
+            <img src="/icons/Print.png">
+        </button>
+        <button class="icon-button r" onclick='document.getElementById("@Model.Id").docPrint.docMatrix().DialogPrintImages(event)' data-loc-title="Print_PrintImages">
+            <img src="/icons/PrintImage.png">
+        </button>
+        <button class="icon-button close r" onclick='document.getElementById("@Model.Id").docPrint.docMatrix().ClosePrint()' data-loc-title="Print_Close">
+            <img src="/icons/Close.png">
+        </button>
+    </div>
+    <div class="scroll-area print">
+    </div>
+</div>
+
+<script>
+    (function() {
+        const container = document.getElementById("@Html.Raw(Model.Id)");
+        if (!container) return;
+
+        var options = window["@Html.Raw(Model.Id)" + "Options"]
+		if (!options)
+			window["@Html.Raw(Model.Id)" + "Options"] = options = {};
+
+        const docPrint = GetInstanceOrCreate(container.parentElement, () => new DocPrint(container, options));
+        docPrint.domain = "@Html.Raw(Model.Domain.Name)";
+
+        docPrint.UpdateElement(container);
+        docPrint.InitBehaviors();
+
+        LocalizeElement(container.querySelector(".toolbar"));
+    })();
+</script>

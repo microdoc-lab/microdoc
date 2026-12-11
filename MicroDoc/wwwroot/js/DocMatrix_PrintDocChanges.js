@@ -1,8 +1,7 @@
 ﻿// HandlePrintDocChanges
 DocMatrix.prototype.HandlePrintDocChanges = async function (change) {
 
-    var modal = this.modal();
-    var docContainer = this.docContainer();
+    var modal = this.printModal();
     var container = this.printContainer();
 
     switch (change.op) {

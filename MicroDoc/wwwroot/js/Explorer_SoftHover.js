@@ -80,7 +80,7 @@
         ".overlay-preview.doc gallery imgw, " +
         // `.docmatrix .grid td:not(.misc) doc gallery imgw, ` +
         ".overlay .doc gallery imgw.selected, " +
-        ".modal doc gallery imgw.selected", null, 700, 500
+        ".print-modal doc gallery imgw.selected", null, 700, 500
     );
 
     function showSectionPreview(element) {
@@ -156,9 +156,9 @@ Explorer.prototype.TryCloseSoftHover = function (event) {
     const docMatrix = this.docMatrix();
 
     // skip if modal window opened
-    if (docMatrix.isModalOpened()) {
+    if (docMatrix.isPrintModalOpened()) {
         // try close Image preview
-        const imageWrapper = docMatrix.modal().querySelector("gallery imgw.selected.hover");
+        const imageWrapper = docMatrix.printModal().querySelector("gallery imgw.selected.hover");
         if (imageWrapper) {
             // notify SoftHover to collapse image preview
             pointeroutRaise(imageWrapper);

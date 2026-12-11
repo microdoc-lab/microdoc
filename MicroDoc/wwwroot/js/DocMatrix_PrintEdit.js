@@ -1,7 +1,7 @@
 ﻿DocMatrix.prototype.InitPrintEdit = function (options) {
     this.debug('InitPrintEdit');
 
-    var modal = this.modal();
+    var modal = this.printModal();
 
     if (modal.RestorePrintModalFromBackgroundInited)
         return;
@@ -17,7 +17,7 @@ DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitPrintEdit);
 DocMatrix.prototype.EditPrintDocument = async function () {
     this.log("EditPrintDocument");
 
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
     var container = this.printContainer();
@@ -42,7 +42,7 @@ DocMatrix.prototype.EditPrintDocument = async function () {
     if (!result)
         return;
 
-    var modal = this.modal();
+    var modal = this.printModal();
 
     // init modal restore info (domain, documentId, headingIndex)
     modal.restoreInfo = { domain: domain, documentId: documentId, headingIndex: headingIndex };
@@ -62,13 +62,13 @@ DocMatrix.prototype.EditPrintDocument = async function () {
 }
 
 DocMatrix.prototype.RestorePrintModalFromBackground = async function () {
-    if (!this.isModalOpened())
+    if (!this.isPrintModalOpened())
         return;
 
-    if (!this.isModalBackground())
+    if (!this.isPrintModalBackground())
         return;
 
-    var modal = this.modal();
+    var modal = this.printModal();
     var container = this.printContainer();
 
     // obtain restore context

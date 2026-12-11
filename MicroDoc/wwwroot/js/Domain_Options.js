@@ -8,7 +8,7 @@
         // save and close domain options editor on ESC
         if (e.key === "Escape") {
             // skip if modal window opened
-            if (document.querySelector('.explorerHost[style*="display: flex"] .explorer .modal[style*="display: block"]'))
+            if (document.querySelector('.explorerHost[style*="display: flex"] .explorer .print-modal[style*="display: block"]'))
                 return;
 
             this.ToggleDomainOptions();
