@@ -24,7 +24,7 @@
 
         e.preventDefault();
 
-        overlay.draggedDoc.doc.SwapDocs(docElement);
+        overlay.draggedDoc.doc.SwapDocs(docElement, true);
     });
 
     var grip = this.element.querySelector(".label");
@@ -60,7 +60,7 @@
 
 Doc.prototype.behaviors.push(Doc.prototype.InitReorder);
 
-Doc.prototype.SwapDocs = function (target) {
+Doc.prototype.SwapDocs = function (target, restoreActiveDocument) {
     const sender = this.element;
 
     var explorer = this.explorer();
@@ -86,7 +86,7 @@ Doc.prototype.SwapDocs = function (target) {
 
     explorer.RenumberDocuments();
 
-    if (selectedDocElement) {
+    if (restoreActiveDocument && selectedDocElement) {
         var selectedHeadingIndex = explorer.state.GetCookieDocumentHeadingIndex(selectedDocElement.dataset.id);
         const mode = selectedDocElement.getAttribute("mode");
 
