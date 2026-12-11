@@ -62,6 +62,9 @@ Doc.prototype.SwapDocs = function (target) {
 
     var overlay = this.overlay();
     var explorer = this.explorer();
+    var docMatrix = this.docMatrix();
+
+    const selectedDocElement = docMatrix.docSelected();
 
     // Reorder DOM
     const parentList = overlay;
@@ -80,4 +83,15 @@ Doc.prototype.SwapDocs = function (target) {
     }
 
     explorer.RenumberDocuments();
+
+    if (selectedDocElement) {
+        var selectedHeadingIndex = explorer.state.GetCookieDocumentHeadingIndex(selectedDocElement.dataset.id);
+        const mode = selectedDocElement.getAttribute("mode");
+
+        // restore active document
+        if (mode == "view")
+            selectedDocElement.doc.docViewer().SelectAndScroll(selectedHeadingIndex);
+        if (mode == "edit")
+            selectedDocElement.doc.txtEditor().focus();
+    }
 }
