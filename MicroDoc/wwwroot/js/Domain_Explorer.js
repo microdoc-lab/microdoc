@@ -70,7 +70,7 @@
                 return;
 
             // close document
-            docElement.doc.CloseDocument();
+            explorer.CloseDocument(docElement);
 
             e.stopPropagation();
         }

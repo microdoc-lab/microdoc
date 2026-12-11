@@ -12,7 +12,7 @@
             if (isInRole("w", this.domain, docElement.dataset.id) && txtEditor.value != docElement.dataset.content)
                 docElement.doc.SaveDocument();
 
-            docElement.doc.CloseDocument();
+            explorer.CloseDocument(docElement);
 
             e.stopPropagation();
         }

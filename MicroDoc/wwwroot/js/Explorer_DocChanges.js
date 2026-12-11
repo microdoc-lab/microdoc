@@ -70,12 +70,12 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                 var mode = docElement.getAttribute("mode");
                 if (mode == "edit" && change.external) {
                     if (confirm(format(Loc.Document_DiscardPrompt, domain, docPath)))
-                        docElement.doc.CloseDocument();     // confirmed delete - close document
+                        this.CloseDocument(docElement);     // confirmed delete - close document
                     else
                         docElement.dataset.content = "";    // not confirmed - remain opened, reset content, can be re-saved
                 }
                 else
-                    docElement.doc.CloseDocument();
+                    this.CloseDocument(docElement);
             }
 
             break;

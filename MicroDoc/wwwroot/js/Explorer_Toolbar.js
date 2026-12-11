@@ -168,7 +168,7 @@
         if (mode == "edit" && isInRole("w", domain, documentId) && txtEditor.value != docElement.dataset.content)
             await docElement.doc.SaveDocument();
 
-        docElement.doc.CloseDocument();
+        this.CloseDocument(docElement);
     });
 }
 
