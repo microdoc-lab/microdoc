@@ -38,16 +38,24 @@ Domain.prototype.InitBehaviors = function () {
     }
 }
 
-Domain.prototype.PublishChanges = async function (changes) {
-    for (const change of changes) {
-        // translate domain events
-        if (change.domain) {
-            var explorerId = this.ExplorerId(change.domain);
-            var element = document.getElementById(explorerId);
-            if (element)
-                await element.explorer.ApplyChanges(change);
-        }
+Domain.prototype.changeHandlers = [];
+Domain.prototype.ApplyChanges = async function (change) {
+    for (const handler of this.changeHandlers) {
+        await handler.call(this, change);
     }
+
+    // translate domain events
+    if (change.domain) {
+        var explorerId = this.ExplorerId(change.domain);
+        var element = document.getElementById(explorerId);
+        if (element)
+            await element.explorer.ApplyChanges(change);
+    }
+}
+
+Domain.prototype.PublishChanges = async function (changes) {
+    for (const change of changes)
+        await this.ApplyChanges(change);
 }
 
 // Api

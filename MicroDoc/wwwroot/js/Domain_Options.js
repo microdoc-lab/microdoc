@@ -69,54 +69,67 @@ Domain.prototype.ToggleDomainOptions = async function () {
             return;
         }
 
-        // update DomainBackgroundVersions
+        // PublishChanges
         const data = await response.json();
-        this.options.domainBackgroundVersions = data.domainBackgroundVersions;
+        await window.domain.PublishChanges(data.changes);
+    }
+}
 
-        // reload all explorer docmatrix
-        document.querySelectorAll('.explorerHost').forEach(parent => {
-            var domain = parent.domain;
+// HandleSaveDomainOptions
+Domain.prototype.HandleSaveDomainOptions = function (change) {
+    if (change.op == "SaveDomainOptions")
+        this.UpdateDomainOptions(change);
+}
 
-            if (data.missingDomains.includes(domain))
-                return;
+Domain.prototype.changeHandlers.push(Domain.prototype.HandleSaveDomainOptions);
 
-            // update background
-            var backgroundVersion = this.options.domainBackgroundVersions[domain];
-            parent.style.backgroundImage = `url("/Home/Background?domain=${domain}&v=${backgroundVersion}")`;
+Domain.prototype.UpdateDomainOptions = function (change) {
+    // update DomainBackgroundVersions
+    this.options.domainBackgroundVersions = change.domainBackgroundVersions;
 
-            // reload docmatrix
-            parent.querySelector(".explorer").explorer.docMatrix().Reload();
-        });
+    // reload all explorer docmatrix
+    document.querySelectorAll('.explorerHost').forEach(parent => {
+        var domain = parent.domain;
 
-        // hide editor panel
-        this.domainOptions.style.display = "none";
+        if (change.missingDomains.includes(domain))
+            return;
 
-        // update UI
-        this.domainOptionsEditor.content = null;
-        this.domainOptionsEditor.value = null;
+        // update background
+        var backgroundVersion = this.options.domainBackgroundVersions[domain];
+        parent.style.backgroundImage = `url("/Home/Background?domain=${domain}&v=${backgroundVersion}")`;
 
-        // update domain links
-        this.domainLinks.replaceChildren();
-        for (const domain of data.domains) {
-            if (!isInRole("r", domain))
-                continue;
+        // reload docmatrix
+        parent.querySelector(".explorer").explorer.docMatrix().Reload();
+    });
 
-            const link = document.createElement("a");
-            link.classList.add("nav-link", "text-dark", "explorer-link");
-            link.href = "";
-            link.onclick = () => { this.OpenExplorer(domain); return false; };
-            link.dataset.domain = domain;
-            link.textContent = domain;
-            this.domainLinks.appendChild(link);
-        }
+    // hide editor panel
+    this.domainOptions.style.display = "none";
 
-        // warn about missing domains
-        const openedDomains = Array.from(document.querySelectorAll('.explorerHost')).map(parent => parent.domain);
-        const missingDomains = data.missingDomains.filter(domain => openedDomains.includes(domain));
-        if (missingDomains.length > 0) {
-            const message = format(Loc.DomainOptions_MissingDomains, missingDomains.join(", "));
-            this.warn(message);
-            alert(message);
-        }
+    // update UI
+    this.domainOptionsEditor.content = null;
+    this.domainOptionsEditor.value = null;
+
+    // update domain links
+    this.domainLinks.replaceChildren();
+    for (const domain of change.domains) {
+        if (!isInRole("r", domain))
+            continue;
+
+        const link = document.createElement("a");
+        link.classList.add("nav-link", "text-dark", "explorer-link");
+        link.href = "";
+        link.onclick = () => { this.OpenExplorer(domain); return false; };
+        link.dataset.domain = domain;
+        link.textContent = domain;
+        this.domainLinks.appendChild(link);
+    }
+
+    // warn about missing domains
+    const openedDomains = Array.from(document.querySelectorAll('.explorerHost')).map(parent => parent.domain);
+    const missingDomains = change.missingDomains.filter(domain => openedDomains.includes(domain));
+    if (missingDomains.length > 0) {
+        const message = format(Loc.DomainOptions_MissingDomains, missingDomains.join(", "));
+        this.warn(message);
+        alert(message);
     }
 }

@@ -12,6 +12,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Security.Claims;
 using static MicroDoc.Services.DocumentParser;
+using static MicroDoc.Services.DomainOptions;
 
 namespace MicroDoc.Controllers
 {
@@ -591,7 +592,7 @@ namespace MicroDoc.Controllers
 
         [HttpPost]
         [Authorize(Roles = "a")]
-        public IActionResult SaveDomainOptions(string yaml)
+        public async Task<IActionResult> SaveDomainOptions(string yaml)
         {
             Dictionary<string, string> domainBackgroundVersions = null;
             string[] missingDomains = null;
@@ -624,7 +625,15 @@ namespace MicroDoc.Controllers
 
             string[] domains = _domainOptions.Domains.Select(d => d.Name).ToArray();
 
-            return Json(new { domainBackgroundVersions, missingDomains, domains });
+            var result = new
+            {
+                ClientUID,
+                changes = new[] { new { op = nameof(SaveDomainOptions), domainBackgroundVersions, missingDomains, domains } },
+            };
+
+            await _changeHub.Clients.All.SendAsync("Changes", result);
+
+            return Json(result);
         }
 
         #endregion
