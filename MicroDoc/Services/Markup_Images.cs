@@ -30,7 +30,7 @@
                 return;
             }
 
-            var parsedDocumentId = documentId;
+            var parsedDocumentId = _documentId;
 
             // full image path specified
             if (tags.Any())
@@ -38,11 +38,11 @@
 
             var imageLink = DocumentParser.GetImagePath(parsedDocumentId, parsedImageName);
             var onlyName = Path.GetFileNameWithoutExtension(parsedImageName);
-            var version = _docService.GetImageFileVersion(domain, parsedDocumentId, parsedImageName);
+            var version = _docService.GetImageFileVersion(_domain, parsedDocumentId, parsedImageName);
 
             html.Append($"<imgw data-imagepath=\"{imageLink}\" title=\"{onlyName}\">")
                 .Append("<imgc>")
-                .Append($"<img src=\"/Home/Image?domain={domain}&documentId={parsedDocumentId}&imageName={parsedImageName}&v={version}\">")
+                .Append($"<img src=\"/Home/Image?domain={_domain}&documentId={parsedDocumentId}&imageName={parsedImageName}&v={version}\">")
                 .Append("</imgc>")
                 .Append($"<span>{onlyName}</span>")
                 .Append("</imgw>");

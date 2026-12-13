@@ -6,14 +6,14 @@ namespace MicroDoc.Services
     public partial class Markup
     {
         private readonly DocService _docService;
-        private readonly string domain;
-        private readonly string documentId;
+        private readonly string _domain;
+        private readonly string _documentId;
 
         public Markup(DocService docService, string domain, string documentId)
         {
             _docService = docService;
-            this.domain = domain;
-            this.documentId = documentId;
+            _domain = domain;
+            _documentId = documentId;
         }
 
         private StringBuilder html;
@@ -49,7 +49,8 @@ namespace MicroDoc.Services
                     EndTable();
                     EndImageGallery();
                     EndSection();
-                    StartSection(headingLevel, heading);
+                    var formatted = FormatText(heading);
+                    StartSection(headingLevel, formatted);
                     continue;
                 }
 
