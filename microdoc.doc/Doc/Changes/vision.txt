@@ -1,0 +1,18 @@
+# Document Changes Tracking
+Every time document saved - it's copy saved in file:
+- `{tag}\.log\{document} #{version} (by {author_email}).log`
+- example for this document: `Doc\Changes\.log\vision #1 (by test@a.com).log`
+
+When document deleted - empty string is written into change file
+
+When Tag removed - all change files removed
+
+## Enable Tracking in Domain Options
+- `TrackDocChanges: true`
+
+## View Document Changes History /NEW/ /TODO/
+- in Document Toolbar press *History* button
+- Changes History is opened as regular document in overlay (*.log* extension)
+  - `[Doc] [Changes] vision.log`
+- /WAIT/ can open every document version as regular document
+- /WAIT/ can compare opened document version with another one as diff

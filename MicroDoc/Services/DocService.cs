@@ -19,12 +19,14 @@
 
         private readonly DomainOptions _domainOptions;
         private readonly LockManager _lockManager;
+        private readonly DocChangeService _docChangeService;
         private readonly TagService _tagService;
 
-        public DocService(DomainOptions domainOptions, LockManager lockManager, TagService tagService)
+        public DocService(DomainOptions domainOptions, LockManager lockManager, DocChangeService docChangeService, TagService tagService)
         {
             _domainOptions = domainOptions;
             _lockManager = lockManager;
+            _docChangeService = docChangeService;
             _tagService = tagService;
         }
 
@@ -180,6 +182,8 @@
                     return ErrorCode.TagNotFound;
 
                 File.WriteAllText(path, content);
+
+                _docChangeService.WriteDocChanges(domain, documentId, content);
             }
 
             return ErrorCode.Ok;
@@ -200,6 +204,8 @@
                     return ErrorCode.Ok;
 
                 File.Delete(path);
+
+                _docChangeService.WriteDocChanges(domain, documentId, string.Empty);
             }
 
             return ErrorCode.Ok;

@@ -18,3 +18,5 @@ microdoc.zip
 appsettings.Development.json
 DomainOptions.Development.ini
 DomainOptions.ini
+
+.log

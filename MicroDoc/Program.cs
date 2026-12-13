@@ -23,9 +23,12 @@ builder.Services.AddSingleton(sp =>
     return DomainOptionsLoader.LoadOptionsFromFile(options.DomainOptions);
 });
 builder.Services.AddSingleton<LockManager>();
-builder.Services.AddSingleton<TagService>();
-builder.Services.AddSingleton<DocService>();
-builder.Services.AddSingleton<TagMoveService>();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+builder.Services.AddScoped<DocChangeService>();
+builder.Services.AddScoped<TagService>();
+builder.Services.AddScoped<DocService>();
+builder.Services.AddScoped<TagMoveService>();
+
 var mvcBuilder = builder.Services.AddControllersWithViews();
 #if DEBUG
 if (builder.Environment.IsDevelopment())
@@ -128,7 +131,10 @@ app.Use(async (context, next) =>
 var logger = app.Services.GetRequiredService<ILogger<Program>>();
 logger.LogInformation($"Starting application MicroDoc v{AppVersion.Value}");
 
-// Run UpdateDomainBackgroundVersions
-app.Services.GetRequiredService<DocService>().UpdateDomainBackgroundVersions();
+using (var scope = app.Services.CreateScope())
+{
+    // Run UpdateDomainBackgroundVersions
+    scope.ServiceProvider.GetRequiredService<DocService>().UpdateDomainBackgroundVersions();
+}
 
 app.Run();

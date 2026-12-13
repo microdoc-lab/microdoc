@@ -8,12 +8,14 @@ namespace MicroDoc.Services
 
         private readonly DomainOptions _domainOptions;
         private readonly LockManager _lockManager;
+        private readonly DocChangeService _docChangeService;
         private readonly TagMoveService _tagMoveService;
 
-        public TagService(DomainOptions domainOptions, LockManager lockManager, TagMoveService tagMoveService)
+        public TagService(DomainOptions domainOptions, LockManager lockManager, DocChangeService docChangeService, TagMoveService tagMoveService)
         {
             _domainOptions = domainOptions;
             _lockManager = lockManager;
+            _docChangeService = docChangeService;
             _tagMoveService = tagMoveService;
         }
 
@@ -47,6 +49,10 @@ namespace MicroDoc.Services
                 foreach (var dir in Directory.GetDirectories(folder))
                 {
                     var tag = Path.GetFileName(dir);
+
+                    if (tag == DocChangeService.LogFolderName)
+                        continue;
+
                     var viewTag = view.Tags.FirstOrDefault(t => t.Tag == tag);
 
                     var node = new TagNode
@@ -186,12 +192,16 @@ namespace MicroDoc.Services
                 if (!Directory.Exists(folder))
                     return ErrorCode.TagNotFound;
 
-                if (Directory.GetDirectories(folder).Any())
+                var tree = BuildTree(domain, selectedTag, recursive: false, level: 0);
+                if (tree.Any())
                     return ErrorCode.NestedTagsExists;
 
                 // remove directory files (view.ini / images)
                 foreach (var file in Directory.GetFiles(folder))
                     File.Delete(file);
+
+                // remove log files
+                _docChangeService.DeleteLogRecords(domain, selectedTag);
 
                 // delete directory
                 Directory.Delete(folder);

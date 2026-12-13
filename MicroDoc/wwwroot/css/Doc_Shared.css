@@ -215,16 +215,30 @@ error {
 .doc code, doc code {
     color: #d63384;
     background: #f3f4f6;
+    white-space: nowrap;
 }
 
 /* Statuses */
 .doc status, doc status {
     font-weight: bold;
     border-radius: 3px;
-    padding: 0px 2px;
+    padding: 0px 4px;
 }
 
+.doc status::selection, doc status::selection {
+    color: darkmagenta;
+    --color: var(--selection-background);
+    --opacity: 20%;
+    background: color-mix(in srgb, var(--color) var(--opacity), transparent);
+}
+
+/* Process specific */
+.doc status.NEW, doc status.NEW { background-color: gold; }
 .doc status.TODO, doc status.TODO { background-color: lightgreen; }
+.doc status.WAIT, doc status.WAIT { background-color: pink; }
+.doc status.BUG, doc status.BUG { background-color: lightcoral; }
+
+/* Use-case specific */
 .doc status.HAVE, doc status.HAVE { background-color: darkkhaki; }
 .doc status.ME, doc status.ME { background-color: lightblue; }
 .doc status.HE, doc status.HE { background-color: orange; }

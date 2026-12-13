@@ -13,6 +13,7 @@
             public string BackgroundVersion { get; set; }
             public bool IsCaseSensitive { get; set; }
             public bool TrackTagMoves { get; set; }
+            public bool TrackDocChanges { get; set; }
             public string[] Documents { get; set; }
             public DocumentOptions[] DocumentOptions { get; set; } = [];
             public bool DocumentLevelSecurity { get; set; }
