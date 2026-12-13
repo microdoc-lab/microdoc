@@ -50,6 +50,7 @@ body[overlay="bottom"] .navbar {
 .nav-item a {
     outline: none;
     box-shadow: none;
+    white-space: nowrap;
 }
 
 .nav-item .nav-link img {

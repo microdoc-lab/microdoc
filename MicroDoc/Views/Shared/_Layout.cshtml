@@ -43,7 +43,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul id="domainLinks" class="navbar-nav">
                         @if (User.Identity.IsAuthenticated)
                         foreach (var domain in _domainOptions.Domains.Where(d => User.IsInRole(_domainOptions, "r", d.Name)))
                         {
@@ -51,6 +51,8 @@
                             <a class="nav-link text-dark explorer-link" href="" onclick='window.domain.OpenExplorer("@domain.Name"); return false;' data-domain="@domain.Name">@domain.Name</a>
                         </li>
                         }
+                    </ul>
+                    <ul class="navbar-nav flex-grow-1">
                         @if (User.IsInRole("a"))
                         {
                         <li class="nav-item a">

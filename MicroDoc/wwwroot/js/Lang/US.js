@@ -11,6 +11,7 @@
 
     DomainOptions_LoadFailed: "Load domain options failed",
     DomainOptions_SaveFailed: "Save domain options failed",
+    DomainOptions_MissingDomains: "The following domains are missing: {0}. Page refresh is needed",
 
     TagTree_Search: "Search",
     TagTree_SearchPH: "Search",

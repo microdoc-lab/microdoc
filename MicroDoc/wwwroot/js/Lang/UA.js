@@ -11,6 +11,7 @@
 
     DomainOptions_LoadFailed: "Завантажити налаштування Доменів не вдалося",
     DomainOptions_SaveFailed: "Зберегти налаштування Доменів не вдалося",
+    DomainOptions_MissingDomains: "Наступні домени відсутні: {0}. Потрібно оновити сторінку",
 
     TagTree_Search: "Пошук",
     TagTree_SearchPH: "Пошук",

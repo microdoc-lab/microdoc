@@ -594,6 +594,7 @@ namespace MicroDoc.Controllers
         public IActionResult SaveDomainOptions(string yaml)
         {
             Dictionary<string, string> domainBackgroundVersions = null;
+            string[] missingDomains = null;
 
             var status = LoggingHelper.Execute(_logger, nameof(SaveDomainOptions), new { yaml }, () =>
             {
@@ -602,6 +603,10 @@ namespace MicroDoc.Controllers
                     return status;
 
                 DomainOptionsLoader.SaveOptionsToFile(_microDocOptions.Value.DomainOptions, yaml);
+
+                missingDomains = _domainOptions.Domains.Select(d => d.Name)
+                    .Except(domainOptions.Domains.Select(d => d.Name), StringComparer.OrdinalIgnoreCase)
+                    .ToArray();
 
                 // Update singleton in container
                 _domainOptions.Domains = domainOptions.Domains;
@@ -617,7 +622,9 @@ namespace MicroDoc.Controllers
             if (status != ErrorCode.Ok)
                 return Error(status);
 
-            return Json(new { domainBackgroundVersions });
+            string[] domains = _domainOptions.Domains.Select(d => d.Name).ToArray();
+
+            return Json(new { domainBackgroundVersions, missingDomains, domains });
         }
 
         #endregion

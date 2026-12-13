@@ -1,9 +1,19 @@
 # Configuration
 
-Domain *configuration* consists of:
+Domain *configuration* (options) consists of:
 - document types (Document Matrix columns)
 - document colors
 - domain background image
 - domain users / access level
 
+## Edit domain options
 Domain configuration can be edited by Admin user
+To open domain options editor - click Gear button in site header
+Domain options has yaml format
+Edit options text and save it by clicking same Gear button in site header:
+- validate domain options
+- close editor window
+- reload all opened explorer document matrix
+- update domain links
+- warn about missing domains
+  - if there opened explorer and such domain missing in new configuration - warn user with text \n*The following domains are missing: {0}. Page refresh is needed*

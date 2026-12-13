@@ -1,6 +1,7 @@
 ﻿Domain.prototype.InitDomainOptions = function (options) {
     this.debug('InitDomainOptions');
 
+    this.domainLinks = document.querySelector("#domainLinks");
     this.domainOptions = document.querySelector("#domainOptions");
     this.domainOptionsEditor = document.querySelector("#domainOptions .editor");
 
@@ -75,9 +76,12 @@ Domain.prototype.ToggleDomainOptions = async function () {
         // reload all explorer docmatrix
         document.querySelectorAll('.explorerHost').forEach(parent => {
             var domain = parent.domain;
-            var backgroundVersion = this.options.domainBackgroundVersions[domain];
+
+            if (data.missingDomains.includes(domain))
+                return;
 
             // update background
+            var backgroundVersion = this.options.domainBackgroundVersions[domain];
             parent.style.backgroundImage = `url("/Home/Background?domain=${domain}&v=${backgroundVersion}")`;
 
             // reload docmatrix
@@ -90,5 +94,29 @@ Domain.prototype.ToggleDomainOptions = async function () {
         // update UI
         this.domainOptionsEditor.content = null;
         this.domainOptionsEditor.value = null;
+
+        // update domain links
+        this.domainLinks.replaceChildren();
+        for (const domain of data.domains) {
+            if (!isInRole("r", domain))
+                continue;
+
+            const link = document.createElement("a");
+            link.classList.add("nav-link", "text-dark", "explorer-link");
+            link.href = "";
+            link.onclick = () => { this.OpenExplorer(domain); return false; };
+            link.dataset.domain = domain;
+            link.textContent = domain;
+            this.domainLinks.appendChild(link);
+        }
+
+        // warn about missing domains
+        const openedDomains = Array.from(document.querySelectorAll('.explorerHost')).map(parent => parent.domain);
+        const missingDomains = data.missingDomains.filter(domain => openedDomains.includes(domain));
+        if (missingDomains.length > 0) {
+            const message = format(Loc.DomainOptions_MissingDomains, missingDomains.join(", "));
+            this.warn(message);
+            alert(message);
+        }
     }
 }
