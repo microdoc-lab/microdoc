@@ -119,7 +119,7 @@
                     }
 
                     // convert content to HTML
-                    node.Html = new Markup(this, node.Domain, node.Id).ToHtml(node.Content);
+                    node.Html = new Markup(_domainOptions, this, node.Domain, node.Id).ToHtml(node.Content);
 
                     nodes.Add(node);
                 }
@@ -163,7 +163,7 @@
             }
 
             // convert content to HTML
-            node.Html = new Markup(this, node.Domain, node.Id).ToHtml(node.Content);
+            node.Html = new Markup(_domainOptions, this, node.Domain, node.Id).ToHtml(node.Content);
 
             return node;
         }

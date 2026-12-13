@@ -100,6 +100,17 @@ DocParser.IsDocPrint = function (documentId) {
     return { documentId, isDeep, isPrint };
 }
 
+DocParser.ParseLinkHref = function (href) {
+    var parts = href.split('/');
+    if (href.startsWith("/")) {
+        const domain = parts[1];
+        const documentId = parts.slice(2).join('/');
+        return { domain, documentId };
+    } else {
+        return { domain: null, documentId: href };
+    }
+}
+
 DocParser.ParseTagAndFilter = function(value) {
     const index = value.indexOf('[');
 

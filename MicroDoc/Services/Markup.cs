@@ -6,11 +6,13 @@ namespace MicroDoc.Services
     public partial class Markup
     {
         private readonly DocService _docService;
+        private readonly DomainOptions _domainOptions;
         private readonly string _domain;
         private readonly string _documentId;
 
-        public Markup(DocService docService, string domain, string documentId)
+        public Markup(DomainOptions domainOptions, DocService docService, string domain, string documentId)
         {
+            _domainOptions = domainOptions;
             _docService = docService;
             _domain = domain;
             _documentId = documentId;

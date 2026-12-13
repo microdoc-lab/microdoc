@@ -9,7 +9,7 @@ namespace MicroDoc.Services
             ".txt",
         ];
 
-        private static string FormatLinks(string text)
+        private string FormatLinks(string text)
         {
             var result = new StringBuilder();
             int position = 0;
@@ -37,10 +37,19 @@ namespace MicroDoc.Services
                     continue;
                 }
 
+                string domain = _domain;
                 string documentId = DocumentParser.GetDocumentId(tags, name);
                 string documentPath = DocumentParser.GetDocumentPath(tags, name);
 
+                // try determine domain from first tag
+                if (tags.Any() && _domainOptions.Find(tags[0]) != null)
+                {
+                    domain = tags[0];
+                    documentId = DocumentParser.GetDocumentId(tags.Skip(1).ToArray(), name);
+                }
+
                 result.Append($"<a data-document=\"{Path.GetFileNameWithoutExtension(name)}\" href=\"");
+                result.Append($"/{System.Net.WebUtility.HtmlEncode(domain)}/");
                 result.Append(System.Net.WebUtility.HtmlEncode(documentId));
                 result.Append("\">");
                 result.Append(System.Net.WebUtility.HtmlEncode(documentPath));

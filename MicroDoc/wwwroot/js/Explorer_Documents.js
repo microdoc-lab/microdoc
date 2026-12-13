@@ -142,11 +142,17 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
         event.preventDefault();
 
         // obtain document properties
-        const domain = this.domain;
-        const documentId = link.getAttribute("href");
+        const href = link.getAttribute("href");
+        const data = DocParser.ParseLinkHref(href);
+        const domain = data.domain ?? this.domain;
+        const documentId = data.documentId;
 
         this.log(`OpenLink domain: ${domain}, documentId: ${documentId}`);
-        this.LoadAndOpenDocument(domain, documentId);
+
+        if (domain == this.domain)
+            this.LoadAndOpenDocument(domain, documentId);
+        else
+            window.domain.OpenExplorer(domain, documentId);
 
         return true;
     }

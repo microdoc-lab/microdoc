@@ -393,7 +393,7 @@ namespace MicroDoc.Controllers
             if (status != ErrorCode.Ok)
                 return Error(status);
 
-            var html = new Markup(_docService, domain, documentId).ToHtml(content);
+            var html = new Markup(_domainOptions, _docService, domain, documentId).ToHtml(content);
 
             var result = new
             {
