@@ -133,6 +133,14 @@ DocMatrix.prototype.Search = function (value) {
 }
 
 DocMatrix.prototype.HighlightSearchText = function (predicate, searchText, ranges) {
+    searchText = searchText.replace(/^\/+|\/+$/g, "");      // replace /TODO/ -> TODO
+    searchText = searchText.replace(/^\*+|\*+$/g, "");      // replace *bold* -> bold
+    searchText = searchText.replace(/^_+|_+$/g, "");        // replace _underline_ -> underline
+    searchText = searchText.replace(/^`+|`+$/g, "");        // replace `code` -> code
+
+    if (!searchText)
+        return;
+
     const docs = this.grid().querySelectorAll(predicate);
     docs.forEach(doc => {
         this.HighlightSearchTextInDocument(doc, searchText, ranges);
@@ -146,6 +154,7 @@ DocMatrix.prototype.HighlightSearchTextInDocument = function (doc, searchText, r
 
     while ((node = treeWalker.nextNode())) {
         const text = node.textContent.toLowerCase();
+
         let startIndex = 0;
 
         // 3. Create a Range for every occurrence in the text node
