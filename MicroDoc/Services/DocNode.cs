@@ -10,5 +10,6 @@
         public string TagPath => string.IsNullOrEmpty(TagId) ? Domain : string.Join(" ", TagId.Split("/").Select(p => $"[{p}]"));
         public string Content { get; set; }
         public string Html { get; set; }
+        public int Version { get; set; }
     }
 }

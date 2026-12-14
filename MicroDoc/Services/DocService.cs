@@ -118,6 +118,8 @@
                             content = File.ReadAllText(file);
 
                         node.Content = content;
+
+                        node.Version = _docChangeService.GetDocumentVersion(domain, documentId);
                     }
 
                     // convert content to HTML
@@ -162,6 +164,8 @@
                     content = File.ReadAllText(filePath);
     
                 node.Content = content;
+
+                node.Version = _docChangeService.GetDocumentVersion(domain, documentId);
             }
 
             // convert content to HTML
@@ -170,7 +174,7 @@
             return node;
         }
 
-        public ErrorCode SaveDocument(string domain, string documentId, string content)
+        public ErrorCode SaveDocument(string domain, string documentId, int version, string content)
         {
             string rootFolder = _domainOptions.Find(domain).RootFolder;
             var path = Path.Combine(rootFolder, documentId);
@@ -183,13 +187,13 @@
 
                 File.WriteAllText(path, content);
 
-                _docChangeService.WriteDocChanges(domain, documentId, content);
+                _docChangeService.WriteDocChanges(domain, documentId, version, content);
             }
 
             return ErrorCode.Ok;
         }
 
-        public ErrorCode DeleteDocument(string domain, string documentId)
+        public ErrorCode DeleteDocument(string domain, string documentId, int version)
         {
             string rootFolder = _domainOptions.Find(domain).RootFolder;
             var path = Path.Combine(rootFolder, documentId);
@@ -205,7 +209,7 @@
 
                 File.Delete(path);
 
-                _docChangeService.WriteDocChanges(domain, documentId, string.Empty);
+                _docChangeService.WriteDocChanges(domain, documentId, version, string.Empty);
             }
 
             return ErrorCode.Ok;

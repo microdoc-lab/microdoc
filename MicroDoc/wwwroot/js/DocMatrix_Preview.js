@@ -62,13 +62,13 @@
 
                 docInCell = docCell.querySelector(`doc[data-document="${docName}"]`);
                 if (!docInCell) {
-                    var domain = this.domain;
-                    var documentId = DocParser.DocId(docCell.closest("tr").dataset.id, docName + ".txt");
+                    let domain = this.domain;
+                    let documentId = DocParser.DocId(docCell.closest("tr").dataset.id, docName + ".txt");
 
-                    var docPath = DocParser.DocPath(documentId);
+                    let docPath = DocParser.DocPath(documentId);
 
                     // Save NEW empty document
-                    const response = await this.explorer().service.SaveDocument(domain, documentId, "");
+                    const response = await this.explorer().service.SaveDocument(domain, documentId, 0, "");
                     if (!response.ok) {
                         this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
                         return;
@@ -87,10 +87,11 @@
             return;
 
         // obtain document context
-        var domain = docInCell.dataset.domain;
-        var documentId = docInCell.dataset.id;
-        var documentContent = docInCell.dataset.content;
-        var documentHtml = docInCell.innerHTML;
+        const domain = docInCell.dataset.domain;
+        const documentId = docInCell.dataset.id;
+        const documentVersion = docInCell.dataset.version;
+        const documentContent = docInCell.dataset.content;
+        const documentHtml = docInCell.innerHTML;
 
         // find clicked heading index
         var headingIndex = -1;
@@ -108,7 +109,7 @@
         }
 
         // open document in overlay
-        this.explorer().OpenDocument(domain, documentId, documentContent, documentHtml, headingIndex, (event.ctrlKey || !documentContent) && isInRole("w", domain, documentId) ? "edit" : "view");
+        this.explorer().OpenDocument(domain, documentId, documentVersion, documentContent, documentHtml, headingIndex, (event.ctrlKey || !documentContent) && isInRole("w", domain, documentId) ? "edit" : "view");
 
         // notify SoftHover to collapse grid preview
         pointeroutRaise(grid);

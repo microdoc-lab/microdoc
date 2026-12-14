@@ -13,58 +13,76 @@
             _currentUser = currentUser;
         }
 
-        public void WriteDocChanges(string domain, string documentId, string content)
+        public void WriteDocChanges(string domain, string documentId, int version, string content)
         {
             var options = _domainOptions.Find(domain);
             if (!options.TrackDocChanges)
                 return;
 
-            var path = Path.Combine(options.RootFolder, Path.GetDirectoryName(documentId));
-            var document = Path.GetFileNameWithoutExtension(documentId);
-            string logFolder = Path.Combine(path, LogFolderName);
+            string tag = Path.GetDirectoryName(documentId);
+            var logFolder = Path.Combine(options.RootFolder, tag, LogFolderName);
+            var document = Path.GetFileName(documentId);
 
             if (!Directory.Exists(logFolder))
                 Directory.CreateDirectory(logFolder);
 
-
             var records = GetLogRecords(domain, documentId);
-            var version = records.Select(r => r.Version).FirstOrDefault();
 
-            string logPath = Path.Combine(logFolder, $"{document} #{(version + 1)} (by {_currentUser.Email}).log");
+            string logPath = Path.Combine(logFolder, $"{document} #{version} (by {_currentUser.Email}).log");
             File.WriteAllText(logPath, content);
         }
 
         public IEnumerable<DocChange> GetLogRecords(string domain, string documentId)
         {
             var options = _domainOptions.Find(domain);
-            var path = Path.Combine(options.RootFolder, Path.GetDirectoryName(documentId));
-            var document = Path.GetFileNameWithoutExtension(documentId);
-            string logFolder = Path.Combine(path, LogFolderName);
+            if (!options.TrackDocChanges)
+                return Array.Empty<DocChange>();
 
-            var prefix = $"{document} #";
+            string tag = Path.GetDirectoryName(documentId);
+            var logFolder = Path.Combine(options.RootFolder, tag, LogFolderName);
 
-            return Directory.EnumerateFiles(logFolder, $"{prefix}*.log")
-                .Select(path =>
-                {
-                    var name = Path.GetFileNameWithoutExtension(path);
-                    var parts = name[prefix.Length..].Split(" (by ", 2);
+            if (!Directory.Exists(logFolder))
+                return Array.Empty<DocChange>();
 
-                    if (parts.Length != 2 ||
-                        !int.TryParse(parts[0], out var version))
-                        return null;
+            var document = Path.GetFileName(documentId);
 
-                    var author = parts[1].TrimEnd(')');
-
-                    return new DocChange
-                    {
-                        LastWriteTime = File.GetLastWriteTime(path),
-                        Version = version,
-                        Author = author
-                    };
-                })
+            return Directory.EnumerateFiles(logFolder, $"{document} #*.log")
+                .Select(ParseDocChange)
                 .Where(record => record != null)
                 .OrderByDescending(record => record.Version)
                 .ToList();
+        }
+
+        public int GetDocumentVersion(string domain, string documentId)
+        {
+            var records = GetLogRecords(domain, documentId);
+            return records.Select(r => r.Version).FirstOrDefault();
+        }
+
+        private static DocChange ParseDocChange(string path)
+        {
+            var name = Path.GetFileNameWithoutExtension(path);
+            int index= name.IndexOf(" #");
+            if (index < 0)
+                return null;
+
+            var document = name[..index];
+
+            var parts = name[(index + " #".Length)..].Split(" (by ", 2);
+
+            if (parts.Length != 2 ||
+                !int.TryParse(parts[0], out var version))
+                return null;
+
+            var author = parts[1].TrimEnd(')');
+
+            return new DocChange
+            {
+                Document = document,
+                LastWriteTime = File.GetLastWriteTime(path),
+                Version = version,
+                Author = author
+            };
         }
 
         public void DeleteLogRecords(string domain, string tag)

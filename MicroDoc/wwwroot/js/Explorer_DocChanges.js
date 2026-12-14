@@ -7,10 +7,10 @@ Explorer.prototype.HandleDocChanges = async function (change) {
             var docElement = this.docElement(change.domain, change.documentId);
 
             if (docElement) {
-                var docViewer = docElement.doc.docViewer();
-                var txtEditor = docElement.doc.txtEditor();
-                var mode = docElement.getAttribute("mode");
-                var isFocusedEditor = txtEditor == document.activeElement;
+                const docViewer = docElement.doc.docViewer();
+                const txtEditor = docElement.doc.txtEditor();
+                const mode = docElement.getAttribute("mode");
+                const isFocusedEditor = txtEditor == document.activeElement;
 
                 const headingIndexView = GetSelectedHeadingIndex(docViewer);
                 const headingIndexEdit = GetHeadingIndexAtCursor(txtEditor);
@@ -19,22 +19,22 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                 const docPath = DocParser.DocPath(change.documentId);
 
                 if (change.external) {
-                    if (mode == "edit") {                                       // external edit
+                    docElement.dataset.version = change.version;
+                    docElement.dataset.content = change.content;
+                    docViewer.innerHTML = change.html;
+
+                    if (mode == "edit") {   // external edit
                         if (confirm(format(Loc.Document_OverridePrompt, domain, docPath))) {
-                            docElement.dataset.content = change.content;        // confirmed - update document in editor, focus if was focused
-                            docViewer.innerHTML = change.html;
+                            // confirmed - update editor, focus if was focused
                             txtEditor.value = change.content;
 
                             txtEditor.AdjustHeight(txtEditor);
                             txtEditor.SelectAndScroll(headingIndexEdit, isFocusedEditor);
                         }
                         else {
-                            docElement.dataset.content = change.content;        // not confirmed - update content
-                            docViewer.innerHTML = change.html;
+                            // not confirmed - continue edit own version, can be re-saved
                         }
                     } else {                // external view
-                        docElement.dataset.content = change.content;            // update viewer
-                        docViewer.innerHTML = change.html;
                         txtEditor.value = change.content;
 
                         docViewer.SelectAndScroll(headingIndexView);
@@ -42,16 +42,14 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                         docElement.doc.TurnCodeBlocksContentEditable();
                     }
                 } else {
-                    if (mode == "edit") {   // local edit
-                        docElement.dataset.content = change.content;            // update editor, no focus logic (in toggle)
-                        docViewer.innerHTML = change.html;
-                        txtEditor.value = change.content;
+                    // docElement.dataset.version = change.version; // version is not updated for local changes - allow re-save on same version
+                    docElement.dataset.content = change.content;
+                    docViewer.innerHTML = change.html;
+                    txtEditor.value = change.content;
 
+                    if (mode == "edit") {   // local edit (no focus logic - in ToggleMode)
                         txtEditor.AdjustHeight(txtEditor);
-                    } else {                // local view
-                        docElement.dataset.content = change.content;            // update viewer, no focus logic (in toggle)
-                        docViewer.innerHTML = change.html;
-                        txtEditor.value = change.content;
+                    } else {                // local view (no focus logic - in ToggleMode)
                         if (change.contentEditable)
                             docElement.doc.TurnCodeBlocksContentEditable();
                     }
@@ -71,8 +69,10 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                 if (mode == "edit" && change.external) {
                     if (confirm(format(Loc.Document_DiscardPrompt, domain, docPath)))
                         this.CloseDocument(docElement);     // confirmed delete - close document
-                    else
+                    else {
+                        docElement.dataset.version = change.version;
                         docElement.dataset.content = "";    // not confirmed - remain opened, reset content, can be re-saved
+                    }
                 }
                 else
                     this.CloseDocument(docElement);

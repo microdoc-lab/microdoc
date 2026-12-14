@@ -52,23 +52,25 @@ Doc.prototype.txtEditor = function () { return this.element.querySelector(".edit
 // Service methods
 function DocService() { }
 
-DocService.prototype.SaveDocument = function (domain, documentId, content) {
+DocService.prototype.SaveDocument = function (domain, documentId, version, content) {
     return apiFetch("/Home/SaveDocument", {
         method: "POST",
         body: new URLSearchParams({
             domain: domain,
             documentId: documentId,
+            version: version,
             content: content
         })
     });
 }
 
-DocService.prototype.DeleteDocument = function (domain, documentId) {
+DocService.prototype.DeleteDocument = function (domain, documentId, version) {
     return apiFetch("/Home/DeleteDocument", {
         method: "POST",
         body: new URLSearchParams({
             domain: domain,
-            documentId: documentId
+            documentId: documentId,
+            version: version
         })
     });
 }

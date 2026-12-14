@@ -27,16 +27,17 @@ Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, hea
     const doc = await response.json();
 
     documentId = doc.id;
+    const documentVersion = doc.version;
     const documentContent = doc.content;
     const documentHtml = doc.html;
 
     // open document in overlay
-    this.OpenDocument(domain, documentId, documentContent, documentHtml, headingIndex, !documentContent && isInRole("w", domain, documentId) ? "edit" : "view");
+    this.OpenDocument(domain, documentId, documentVersion, documentContent, documentHtml, headingIndex, !documentContent && isInRole("w", domain, documentId) ? "edit" : "view");
     return true;
 }
 
-Explorer.prototype.OpenDocument = function (domain, documentId, documentContent, documentHtml, headingIndex, mode) {
-    this.log(`OpenDocument domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, mode: ${mode}`);
+Explorer.prototype.OpenDocument = function (domain, documentId, documentVersion, documentContent, documentHtml, headingIndex, mode) {
+    this.log(`OpenDocument domain: ${domain}, documentId: ${documentId}, version: ${documentVersion}, headingIndex: ${headingIndex}, mode: ${mode}`);
 
     const overlay = this.overlay();
 
@@ -66,6 +67,7 @@ Explorer.prototype.OpenDocument = function (domain, documentId, documentContent,
     docElement.setAttribute("mode", mode);
     docElement.dataset.domain = domain;
     docElement.dataset.id = documentId;
+    docElement.dataset.version = documentVersion;
     docElement.dataset.tagpath = DocParser.DocTagPath(documentId);
     docElement.dataset.document = DocParser.DocName(documentId);
     docElement.dataset.content = documentContent;

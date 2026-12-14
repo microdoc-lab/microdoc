@@ -63,9 +63,10 @@
             // obtain document context
             const domain = this.element.dataset.domain;
             const documentId = this.element.dataset.id;
+            const version = this.element.dataset.version;
             var content = this.element.dataset.content;
 
-            this.log(`UpdateEditableSection domain: ${domain}, documentId: ${documentId}, linestart: ${linestart}, lineend: ${lineend}`);
+            this.log(`UpdateEditableSection domain: ${domain}, documentId: ${documentId}, version: ${version}, linestart: ${linestart}, lineend: ${lineend}`);
 
             // replace document section
             const prefix = p.closest("section.code") ? "" : "/code: ";
@@ -74,7 +75,7 @@
             var docPath = DocParser.DocPath(documentId);
 
             // save document on server
-            const response = await this.service.SaveDocument(domain, documentId, content);
+            const response = await this.service.SaveDocument(domain, documentId, version, content);
             if (!response.ok) {
                 this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
                 return;

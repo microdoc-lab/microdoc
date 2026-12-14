@@ -374,7 +374,7 @@ namespace MicroDoc.Controllers
 
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> SaveDocument(string domain, string documentId, string content)
+        public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content)
         {
             if (!   User.IsInRole(_domainOptions, "w", domain, documentId))
                 return Forbid();
@@ -388,8 +388,8 @@ namespace MicroDoc.Controllers
             if (statusDomain != ErrorCode.Ok)
                 return Error(statusDomain);
 
-            var status = LoggingHelper.Execute(_logger, nameof(SaveDocument), new { domain, documentId }, () =>
-                _docService.SaveDocument(domain, documentId, content));
+            var status = LoggingHelper.Execute(_logger, nameof(SaveDocument), new { domain, documentId, version }, () =>
+                _docService.SaveDocument(domain, documentId, version + 1, content));
             
             if (status != ErrorCode.Ok)
                 return Error(status);
@@ -399,7 +399,7 @@ namespace MicroDoc.Controllers
             var result = new
             {
                 ClientUID,
-                changes = new[] { new { op = nameof(SaveDocument), domain, documentId, content, html } },
+                changes = new[] { new { op = nameof(SaveDocument), domain, documentId, version = version + 1, content, html } },
             };
 
             await _changeHub.Clients.All.SendAsync("Changes", result);
@@ -409,7 +409,7 @@ namespace MicroDoc.Controllers
 
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> DeleteDocument(string domain, string documentId)
+        public async Task<IActionResult> DeleteDocument(string domain, string documentId, int version)
         {
             if (!User.IsInRole(_domainOptions, "w", domain, documentId))
                 return Forbid();
@@ -421,8 +421,8 @@ namespace MicroDoc.Controllers
             if (statusDomain != ErrorCode.Ok)
                 return Error(statusDomain);
 
-            var status = LoggingHelper.Execute(_logger, nameof(DeleteDocument), new { domain, documentId }, () =>
-                _docService.DeleteDocument(domain, documentId));
+            var status = LoggingHelper.Execute(_logger, nameof(DeleteDocument), new { domain, documentId, version }, () =>
+                _docService.DeleteDocument(domain, documentId, version + 1));
 
             if (status != ErrorCode.Ok)
                 return Error(status);
@@ -430,7 +430,7 @@ namespace MicroDoc.Controllers
             var result = new
             {
                 ClientUID,
-                changes = new[] { new { op = nameof(DeleteDocument), domain, documentId } },
+                changes = new[] { new { op = nameof(DeleteDocument), domain, documentId, version = version + 1 } },
             };
 
             await _changeHub.Clients.All.SendAsync("Changes", result);

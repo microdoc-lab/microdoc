@@ -6,7 +6,7 @@
 }
 
 <div id="@Model.Id" class="doc" mode="@Model.Mode" 
-    data-domain="@Model.Doc.Domain" data-id="@Model.Doc.Id" data-tagpath="@Model.Doc.TagPath" data-document="@Model.Doc.Name" data-content="@Model.Doc.Content">
+    data-domain="@Model.Doc.Domain" data-id="@Model.Doc.Id" data-tagpath="@Model.Doc.TagPath" data-document="@Model.Doc.Name" data-version="@Model.Doc.Version" data-content="@Model.Doc.Content">
     <span class="label" data-loc-title="Document_Copy">@Model.Doc.TagPath</span>
     <div class="viewer" tabindex="-1">@Html.Raw(Model.Doc.Html)</div>
     <textarea class="editor" tabindex="-1">@Model.Doc.Content</textarea>

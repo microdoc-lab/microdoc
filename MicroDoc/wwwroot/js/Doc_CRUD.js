@@ -1,18 +1,19 @@
 ﻿Doc.prototype.SaveDocument = async function () {
-    var docElement = this.element;
-    var txtEditor = this.txtEditor();
+    const docElement = this.element;
+    const txtEditor = this.txtEditor();
 
     // obtain document context
-    var domain = docElement.dataset.domain;
-    var documentId = docElement.dataset.id;
-    var content = txtEditor.value;
+    const domain = docElement.dataset.domain;
+    const documentId = docElement.dataset.id;
+    const version = docElement.dataset.version;
+    const content = txtEditor.value;
 
-    var docPath = DocParser.DocPath(documentId);
+    const docPath = DocParser.DocPath(documentId);
 
-    this.log(`SaveDocument domain: ${domain}, documentId: ${documentId}`);
+    this.log(`SaveDocument domain: ${domain}, documentId: ${documentId}, version: ${version}`);
 
     // save document
-    const response = await this.service.SaveDocument(domain, documentId, content);
+    const response = await this.service.SaveDocument(domain, documentId, version, content);
     if (!response.ok) {
         this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
         return;
@@ -24,18 +25,19 @@
 }
 
 Doc.prototype.DeleteDocument = async function () {
-    var docElement = this.element;
+    const docElement = this.element;
 
     // obtain document context
-    var domain = docElement.dataset.domain;
-    var documentId = docElement.dataset.id;
+    const domain = docElement.dataset.domain;
+    const documentId = docElement.dataset.id;
+    const version = docElement.dataset.version;
 
-    var docPath = DocParser.DocPath(documentId);
+    const docPath = DocParser.DocPath(documentId);
 
-    this.log(`DeleteDocument domain: ${domain}, documentId: ${documentId}`);
+    this.log(`DeleteDocument domain: ${domain}, documentId: ${documentId}, version: ${version}`);
 
     // save document
-    const response = await this.service.DeleteDocument(domain, documentId);
+    const response = await this.service.DeleteDocument(domain, documentId, version);
     if (!response.ok) {
         this.error(format(Loc.Document_DeleteFailed, docPath), await response.text());
         return;
