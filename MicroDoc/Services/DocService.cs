@@ -1,4 +1,7 @@
-﻿namespace MicroDoc.Services
+﻿using System.Text;
+using System.Threading.Channels;
+
+namespace MicroDoc.Services
 {
     public class DocService
     {
@@ -174,6 +177,43 @@
             return node;
         }
 
+        public DocNode LoadDocumentChanges(string domain, string documentId)
+        {
+            string rootFolder = _domainOptions.Find(domain).RootFolder;
+            string filePath = Path.Combine(rootFolder, documentId);
+
+            var docPath = DocumentParser.GetDocumentPath(documentId);
+            var (parentId, name) = DocumentParser.SplitId(documentId);
+            string document = Path.GetFileName(name);
+
+            DocNode node;
+            using (_lockManager.Read(domain, documentId))
+            {
+                node = new DocNode
+                {
+                    Domain = domain,
+                    TagId = parentId,
+                    Name = document,
+                    Extension = ".changes",
+                };
+
+                var changes = _docChangeService.LoadDocumentChanges(domain, documentId);
+
+                var builder = new StringBuilder();
+                builder.AppendLine("# Change history");
+                builder.AppendLine("| Version ! Time ! Author |");
+                foreach (var change in changes)
+                    builder.AppendLine($"! /link: {docPath}.#{change.Version} ! {change.LastWriteTime} ! {change.Author} !");
+
+                node.Content = builder.ToString();
+            }
+
+            // convert content to HTML
+            node.Html = new Markup(_domainOptions, this, node.Domain, node.Id).ToHtml(node.Content);
+
+            return node;
+        }
+
         public ErrorCode SaveDocument(string domain, string documentId, int version, string content)
         {
             string rootFolder = _domainOptions.Find(domain).RootFolder;
@@ -187,7 +227,7 @@
 
                 File.WriteAllText(path, content);
 
-                _docChangeService.WriteDocChanges(domain, documentId, version, content);
+                _docChangeService.WriteDocumentChanges(domain, documentId, version, content);
             }
 
             return ErrorCode.Ok;
@@ -209,7 +249,7 @@
 
                 File.Delete(path);
 
-                _docChangeService.WriteDocChanges(domain, documentId, version, string.Empty);
+                _docChangeService.WriteDocumentChanges(domain, documentId, version, string.Empty);
             }
 
             return ErrorCode.Ok;

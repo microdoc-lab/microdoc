@@ -13,8 +13,9 @@
             return;
 
         // obtain document context
-        var domain = docElement.dataset.domain;
-        var documentId = docElement.dataset.id;
+        const domain = docElement.dataset.domain;
+        const documentId = docElement.dataset.id;
+        const documentType = DocParser.DocType(documentId);
 
         // show toolbar
         toolbar.style.visibility = "visible";
@@ -28,6 +29,14 @@
             toolbar.querySelector(".view img").src = "/icons/Edit.png";
         else
             toolbar.querySelector(".view img").src = "/icons/View.png";
+
+        // don't show toolbar for root tag
+        if (documentType == ".changes") {
+            toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
+        }
+        else {
+            toolbar.querySelector(".changes").style.removeProperty('display');
+        }
 
         this.PositionToolbar(docElement);
     });
@@ -124,7 +133,7 @@
         await this.ToggleMode(docElement);
     });
 
-    // save document on close
+    // delete document
     toolbar.querySelector(".delete").addEventListener("click", async event => {
         // obtain document context
         var domain = toolbar.dataset.domain;
@@ -145,6 +154,26 @@
             return;
 
         await docElement.doc.DeleteDocument();
+    });
+
+    // view document changes
+    toolbar.querySelector(".changes").addEventListener("click", async event => {
+        // obtain document context
+        var domain = toolbar.dataset.domain;
+        var documentId = toolbar.dataset.id;
+
+        var docPath = DocParser.DocPath(documentId);
+
+        // find & check docElement
+        var docElement = this.docElement(domain, documentId);
+        if (!docElement)
+            return;
+
+        // activate document
+        if (!docElement.doc.IsDocumentSelected())
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
+
+        await this.ActivateDocumentOrLoadAndOpen(documentId + ".changes");
     });
 
     // save document on close

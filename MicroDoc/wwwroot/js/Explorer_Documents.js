@@ -14,8 +14,21 @@ Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, hea
 
     const docPath = DocParser.DocPath(documentId);
 
+    const docType = DocParser.DocType(documentId);
+    if (docType == ".changes")
+        documentId = DocParser.DocIdWithoutExtension(documentId);
+
     // load document content
-    const response = await this.service.LoadDocument(domain, documentId);
+    switch (docType) {
+        case ".changes":
+            var response = await this.service.LoadDocumentChanges(domain, documentId);
+            break;
+
+        default:
+            var response = await this.service.LoadDocument(domain, documentId);
+            break;
+    }
+
     if (!response.ok) {
         if (silentError)
             return false;

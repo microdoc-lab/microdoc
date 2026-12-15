@@ -88,6 +88,11 @@ DocParser.DocType = function (documentId) {
     return index > 0 ? docName.substring(index) : "";
 }
 
+DocParser.DocIdWithoutExtension = function (documentId) {
+    const docType = DocParser.DocType(documentId);
+    return documentId.substring(0, documentId.length - docType.length);
+}
+
 DocParser.IsDocPrint = function (documentId) {
     const isPrint = documentId.endsWith(".print");
     if (isPrint)

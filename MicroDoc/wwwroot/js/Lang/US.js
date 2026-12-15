@@ -60,6 +60,7 @@
     Document_Copy: "Copy Document Path",
     Document_Print: "Print",
     Document_PrintImage: "Print selected Image",
+    Document_Changes: "Show Changes log",
     Document_ToggleViewEdit: "Toggle View/Edit",
     Document_Delete: "Delete",
     Document_Close: "Close",

@@ -158,6 +158,14 @@ namespace MicroDoc.Services
             return tags.Length > 0 ? string.Join(" ", tags.Select(t => $"[{t}]")) + " " + document : document;
         }
 
+        public static string GetDocumentPath(string documentId)
+        {
+            string[] tags = documentId.Split('/');
+            string document = tags.Last();
+            tags = tags.Take(tags.Length - 1).ToArray();
+            return GetDocumentPath(tags, document);
+        }
+
         public static string GetTagPath(string tag)
         {
             return tag.Length > 0 ? string.Join(" ", tag.Split('/').Select(t => $"[{t}]")) : string.Empty;

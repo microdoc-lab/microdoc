@@ -32,7 +32,10 @@
 			<button class="icon-button delete w" data-loc-title="Document_Delete">
 	    		<img src="/icons/Delete.png">
     		</button>
-			<button class="icon-button close r" data-loc-title="@(User.IsInRole(_domainOptions, "w", Model.Domain.Name) ? "Document_SaveAndClose" : "Document_Close")">
+            <button class="icon-button changes r" data-loc-title="Document_Changes">
+                <img src="/icons/Changes.png">
+            </button>
+            <button class="icon-button close r" data-loc-title="@(User.IsInRole(_domainOptions, "w", Model.Domain.Name) ? "Document_SaveAndClose" : "Document_Close")">
 	    		<img src="/icons/Close.png">
     		</button>
 	    </div>

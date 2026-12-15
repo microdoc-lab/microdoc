@@ -60,6 +60,7 @@
     Document_Copy: "Копіювати шлях документа",
     Document_Print: "Друкувати",
     Document_PrintImage: "Друкувати обране зображення",
+    Document_Changes: "Показати журнал змін",
     Document_ToggleViewEdit: "Переключити Перегляд/Редагування",
     Document_Delete: "Видалити",
     Document_Close: "Закрити",

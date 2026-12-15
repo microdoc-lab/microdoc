@@ -3,6 +3,7 @@
     public class DocChangeService
     {
         public const string LogFolderName = ".log";
+        public const string ChangeFileExtension = ".log";
 
         private readonly DomainOptions _domainOptions;
         private readonly ICurrentUser _currentUser;
@@ -13,7 +14,7 @@
             _currentUser = currentUser;
         }
 
-        public void WriteDocChanges(string domain, string documentId, int version, string content)
+        public void WriteDocumentChanges(string domain, string documentId, int version, string content)
         {
             var options = _domainOptions.Find(domain);
             if (!options.TrackDocChanges)
@@ -26,13 +27,13 @@
             if (!Directory.Exists(logFolder))
                 Directory.CreateDirectory(logFolder);
 
-            var records = GetLogRecords(domain, documentId);
+            var records = LoadDocumentChanges(domain, documentId);
 
-            string logPath = Path.Combine(logFolder, $"{document} #{version} (by {_currentUser.Email}).log");
+            string logPath = Path.Combine(logFolder, $"{document} #{version} (by {_currentUser.Email}){ChangeFileExtension}");
             File.WriteAllText(logPath, content);
         }
 
-        public IEnumerable<DocChange> GetLogRecords(string domain, string documentId)
+        public IEnumerable<DocChange> LoadDocumentChanges(string domain, string documentId)
         {
             var options = _domainOptions.Find(domain);
             if (!options.TrackDocChanges)
@@ -46,7 +47,7 @@
 
             var document = Path.GetFileName(documentId);
 
-            return Directory.EnumerateFiles(logFolder, $"{document} #*.log")
+            return Directory.EnumerateFiles(logFolder, $"{document} #*{ChangeFileExtension}")
                 .Select(ParseDocChange)
                 .Where(record => record != null)
                 .OrderByDescending(record => record.Version)
@@ -55,13 +56,13 @@
 
         public int GetDocumentVersion(string domain, string documentId)
         {
-            var records = GetLogRecords(domain, documentId);
+            var records = LoadDocumentChanges(domain, documentId);
             return records.Select(r => r.Version).FirstOrDefault();
         }
 
         public int? GetDocumentVersionNullable(string domain, string documentId)
         {
-            var records = GetLogRecords(domain, documentId);
+            var records = LoadDocumentChanges(domain, documentId);
             return records.Select(r => (int?)r.Version).FirstOrDefault();
         }
 
