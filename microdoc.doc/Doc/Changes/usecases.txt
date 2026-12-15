@@ -1,0 +1,35 @@
+# Document Changes use-cases
+Setup `TrackDocChanges: true` in Domain Options
+
+## Document Version in same editing session
+! Click empty cell in *benefits* column	!
+! Type *123*, Save document			! -> new `.log\benefits.txt #1 (by test).log`; *123* in log file	!
+! Replace with *abc*, Save document	! -> same `.log\benefits.txt #1 (by test).log`; *abc* in log file	!
+! Delete document					! -> same `.log\benefits.txt #1 (by test).log`; log file is *empty* !
+
+## Document Version in separate editing sessions
+! Click empty cell in *benefits* column	!
+| Type *123*, Save document			| -> new `.log\benefits.txt #1 (by test).log`; *123* in log file	!
+! Close Document, Open Document 	!
+| Replace with *abc*, Save document	| -> new `.log\benefits.txt #2 (by test).log`; *abc* in log file	|
+! Close Document, Open Document 	!
+! Delete document					! -> new `.log\benefits.txt #3 (by test).log`; log file is *empty* !
+
+## Document Version after delete
+! Click empty cell in *benefits* column	!
+| Type *123*, Save document			| -> new: `.log\benefits.txt #1 (by test).log`; *123* in log file	!
+! Close Document, Open Document 	!
+! Delete document					! -> new `.log\benefits.txt #2 (by test).log`; log file is *empty* !
+! Click empty cell in *benefits* column	!
+| Type *123*, Save document			| -> new `.log\benefits.txt #3 (by test).log`; *abc* in log file	!
+
+## Document Version for Misc document
+! Click empty cell in *Misc* column	!
+! Type *xxx* file-name				! -> new `.log\xxx.txt #1 (by test).log`; log file is *empty*	!
+! Type *123*, Save document			! -> same `.log\xxx.txt #1 (by test).log`; *123* in log file		!
+! Replace with *abc*, Save document	! -> same `.log\xxx.txt #1 (by test).log`; *abc* in log file		!
+! Close Document, Open Document 	!
+! Delete document					! -> new `.log\xxx.txt #2 (by test).log`; log file is *empty* 	!
+! Click empty cell in *Misc* column	!
+! Type *xxx* file-name				! -> new `.log\xxx.txt #3 (by test).log`; log file is *empty*	!
+! Type *xyz*, Save document			! -> same `.log\xxx.txt #3 (by test).log`; *xyz* in log file		!

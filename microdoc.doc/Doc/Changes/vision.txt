@@ -7,6 +7,14 @@ When document deleted - empty string is written into change file
 
 When Tag removed - all change files removed
 
+## Document Version
+Document version is a number which starts from 1
+Every time document saved - version is incremented by 1
+Consequent saves in same document editor will not increment version (re-save on same version)
+Once document closed/reopened in editor - it's version will be incremented on next save
+
+Document Version determined by log file with highest version in filename
+
 ## Enable Tracking in Domain Options
 - `TrackDocChanges: true`
 

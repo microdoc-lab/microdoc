@@ -374,7 +374,7 @@ namespace MicroDoc.Controllers
 
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content)
+        public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content, bool determineLastVersion = false)
         {
             if (!User.IsInRole(_domainOptions, "w", domain, documentId))
                 return Forbid();
@@ -388,7 +388,7 @@ namespace MicroDoc.Controllers
             if (statusDomain != ErrorCode.Ok)
                 return Error(statusDomain);
 
-            if (version == -1)           // try determine last version for new Misc document
+            if (determineLastVersion)           // try determine last version for new Misc document
             {
                 int? lastVersion = _docChangeService.GetDocumentVersionNullable(domain, documentId);
                 if (lastVersion.HasValue)

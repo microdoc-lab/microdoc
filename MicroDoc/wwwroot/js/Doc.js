@@ -52,14 +52,15 @@ Doc.prototype.txtEditor = function () { return this.element.querySelector(".edit
 // Service methods
 function DocService() { }
 
-DocService.prototype.SaveDocument = function (domain, documentId, version, content) {
+DocService.prototype.SaveDocument = function (domain, documentId, version, content, determineLastVersion = false) {
     return apiFetch("/Home/SaveDocument", {
         method: "POST",
         body: new URLSearchParams({
             domain: domain,
             documentId: documentId,
             version: version,
-            content: content
+            content: content,
+            determineLastVersion: determineLastVersion
         })
     });
 }

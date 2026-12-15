@@ -68,7 +68,7 @@
                     let docPath = DocParser.DocPath(documentId);
 
                     // Save NEW empty document
-                    const response = await this.explorer().service.SaveDocument(domain, documentId, -1, "");
+                    const response = await this.explorer().service.SaveDocument(domain, documentId, 0, "", true);
                     if (!response.ok) {
                         this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
                         return;
@@ -79,6 +79,8 @@
                     await window.domain.PublishChanges(data.changes);
 
                     docInCell = docCell.querySelector(`doc[data-document="${docName}"]`);
+
+                    var saveNewMisc = true;
                 }
             }
         }
@@ -89,9 +91,12 @@
         // obtain document context
         const domain = docInCell.dataset.domain;
         const documentId = docInCell.dataset.id;
-        const documentVersion = docInCell.dataset.version;
+        var documentVersion = docInCell.dataset.version;
         const documentContent = docInCell.dataset.content;
         const documentHtml = docInCell.innerHTML;
+
+        if (saveNewMisc)
+            documentVersion--; // re-save on first version for blank Misc document
 
         // find clicked heading index
         var headingIndex = -1;
