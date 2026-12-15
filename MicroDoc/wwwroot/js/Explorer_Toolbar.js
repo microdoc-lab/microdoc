@@ -15,7 +15,7 @@
         // obtain document context
         const domain = docElement.dataset.domain;
         const documentId = docElement.dataset.id;
-        const documentType = DocParser.DocType(documentId);
+        const docType = DocParser.DocType(documentId);
 
         // show toolbar
         toolbar.style.visibility = "visible";
@@ -30,12 +30,25 @@
         else
             toolbar.querySelector(".view img").src = "/icons/View.png";
 
+
+        toolbar.querySelector(".print").style.removeProperty('display');
+        toolbar.querySelector(".print-image").style.removeProperty('display');
+        toolbar.querySelector(".view").style.removeProperty('display');
+        toolbar.querySelector(".delete").style.removeProperty('display');
+        toolbar.querySelector(".changes").style.removeProperty('display');
+
         // don't show toolbar for root tag
-        if (documentType == ".changes") {
+        if (docType == ".changes") {
+            toolbar.querySelector(".print-image").style.setProperty('display', 'none', 'important');
+            toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
+            toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
             toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
         }
-        else {
-            toolbar.querySelector(".changes").style.removeProperty('display');
+
+        if (DocParser.DocVersion(docType)) {
+            toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
+            toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
+            toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
         }
 
         this.PositionToolbar(docElement);

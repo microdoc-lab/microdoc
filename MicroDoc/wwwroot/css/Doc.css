@@ -87,6 +87,10 @@ body[overlay="right"] .explorer .overlay .doc:nth-child(n+4) { bottom: calc((var
     opacity: 1;
 }
 
+.explorer .overlay .toolbar button.invisible {
+    visibility: collapse;
+}
+
 .explorer .overlay .toolbar button.right {
     margin-left: auto;
 }
