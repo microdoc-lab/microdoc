@@ -29,6 +29,7 @@ function LocalizeElement(element) {
         return;
     }
 
+    // Localize by attributes (data-loc- prefix)
     [element, ...element.querySelectorAll('*')].forEach(element => {
         [...element.attributes]
             .filter(attr => attr.name.startsWith('data-loc-'))
@@ -54,6 +55,20 @@ function LocalizeElement(element) {
                 else
                     element.setAttribute(name, formatted);
             });
+    });
+
+    // Localize by content (Loc. prefix in direct text nodes)
+    [element, ...element.querySelectorAll('*')].forEach(element => {
+        element.childNodes.forEach(node => {
+            if (node.nodeType !== Node.TEXT_NODE)
+                return;
+
+            const text = node.textContent;
+            if (text && text.startsWith("Loc.")) {
+                const key = text.substring("Loc.".length);
+                node.textContent = Loc[key] ?? "*" + key + "*";
+            }
+        });
     });
 }
 

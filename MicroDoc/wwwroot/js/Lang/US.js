@@ -78,6 +78,11 @@
 
     Document_UploadImageFailed: "Upload image {0} failed",
 
+    DocChange_History: "Change History",
+    DocChange_Version: "Document Version",
+    DocChange_Time: "Change Time",
+    DocChange_Author: "Author",
+
     Print_EditDocument: "Edit selected Document",
     Print_CopyHTML: "Copy HTML",
     Print_Print: "Print",

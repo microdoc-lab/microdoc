@@ -26,10 +26,12 @@ Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, hea
     switch (true) {
         case docType === ".changes":
             var response = await this.service.LoadDocumentChanges(domain, documentId);
+            var readOnly = true;
             break;
 
         case typeof version === "number":
             var response = await this.service.LoadDocumentVersion(domain, documentId, version);
+            var readOnly = true;
             break;
 
         default:
@@ -53,7 +55,7 @@ Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, hea
     const documentHtml = doc.html;
 
     // open document in overlay
-    this.OpenDocument(domain, documentId, documentVersion, documentContent, documentHtml, headingIndex, !documentContent && isInRole("w", domain, documentId) ? "edit" : "view");
+    this.OpenDocument(domain, documentId, documentVersion, documentContent, documentHtml, headingIndex, !documentContent && isInRole("w", domain, documentId) && !readOnly ? "edit" : "view");
     return true;
 }
 

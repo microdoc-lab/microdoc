@@ -199,8 +199,8 @@ namespace MicroDoc.Services
                 var changes = _docChangeService.LoadDocumentChanges(domain, documentId);
 
                 var builder = new StringBuilder();
-                builder.AppendLine("# Change history");
-                builder.AppendLine("| Version ! Time ! Author |");
+                builder.AppendLine("# Loc.DocChange_History");
+                builder.AppendLine("| Loc.DocChange_Version | Loc.DocChange_Time | Loc.DocChange_Author |");
                 foreach (var change in changes)
                     builder.AppendLine($"! /link: {docPath}.#{change.Version} ! {change.LastWriteTime} ! {change.Author} !");
 

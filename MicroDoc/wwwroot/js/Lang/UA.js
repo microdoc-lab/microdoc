@@ -78,6 +78,11 @@
 
     Document_UploadImageFailed: "Зберегти зображення {0} не вдалося",
 
+    DocChange_History: "Історія змін",
+    DocChange_Version: "Версія документу",
+    DocChange_Time: "Час зміни",
+    DocChange_Author: "Автор",
+
     Print_EditDocument: "Редагувати виділений документ",
     Print_CopyHTML: "Копіювати HTML",
     Print_Print: "Друкувати",
