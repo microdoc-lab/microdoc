@@ -59,6 +59,12 @@
             return records.Select(r => r.Version).FirstOrDefault();
         }
 
+        public int? GetDocumentVersionNullable(string domain, string documentId)
+        {
+            var records = GetLogRecords(domain, documentId);
+            return records.Select(r => (int?)r.Version).FirstOrDefault();
+        }
+
         private static DocChange ParseDocChange(string path)
         {
             var name = Path.GetFileNameWithoutExtension(path);

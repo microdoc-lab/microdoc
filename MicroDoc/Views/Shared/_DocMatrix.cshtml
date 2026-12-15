@@ -1,5 +1,6 @@
 ﻿@using MicroDoc.Services
 @inject DomainOptions _domainOptions
+@inject DocChangeService _docChangeService
 @model DocMatrixViewModel
 
 @if (string.IsNullOrWhiteSpace(Model.Id))
@@ -71,8 +72,10 @@
 							Name = column,
 							Extension = ".txt",
 							Content = string.Empty,
-							Html = string.Empty
+							Html = string.Empty,
 						};
+						
+						doc.Version = _docChangeService.GetDocumentVersion(Model.Domain.Name, doc.Id);
 					}
 
 					<td data-document="@column"><clip><doc class="preview" data-domain="@doc.Domain" data-tagpath="@row.TagPath" data-id="@doc.Id" data-document="@column" data-version="@doc.Version" data-content="@doc.Content">@Html.Raw(doc.Html)</doc></clip></td>

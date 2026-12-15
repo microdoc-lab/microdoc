@@ -9,10 +9,8 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Options;
 using System.Diagnostics;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Security.Claims;
 using static MicroDoc.Services.DocumentParser;
-using static MicroDoc.Services.DomainOptions;
 
 namespace MicroDoc.Controllers
 {
@@ -22,19 +20,21 @@ namespace MicroDoc.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IOptions<MicroDocOptions> _microDocOptions;
         private readonly DomainOptions _domainOptions;
+        private readonly DocChangeService _docChangeService;
         private readonly TagService _tagService;
         private readonly DocService _docService;
         private readonly TagMoveService _tagMoveService;
         private readonly IHubContext<ChangeHub> _changeHub;
 
         public HomeController(ILogger<HomeController> logger, 
-            IOptions<MicroDocOptions> microDocOptions, DomainOptions domainOptions, 
-            TagService tagService, DocService docService, TagMoveService tagMoveService, 
+            IOptions<MicroDocOptions> microDocOptions, DomainOptions domainOptions,
+            DocChangeService docChangeService, TagService tagService, DocService docService, TagMoveService tagMoveService, 
             IHubContext<ChangeHub> changeHub)
         {
             _logger = logger;
             _microDocOptions = microDocOptions;
             _domainOptions = domainOptions;
+            _docChangeService = docChangeService;
             _tagService = tagService;
             _docService = docService;
             _tagMoveService = tagMoveService;
@@ -376,7 +376,7 @@ namespace MicroDoc.Controllers
         [Authorize]
         public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content)
         {
-            if (!   User.IsInRole(_domainOptions, "w", domain, documentId))
+            if (!User.IsInRole(_domainOptions, "w", domain, documentId))
                 return Forbid();
 
             content = content ?? string.Empty;
@@ -387,6 +387,13 @@ namespace MicroDoc.Controllers
             var statusDomain = _tagService.ValidateDomainDirectory(domain);
             if (statusDomain != ErrorCode.Ok)
                 return Error(statusDomain);
+
+            if (version == -1)           // try determine last version for new Misc document
+            {
+                int? lastVersion = _docChangeService.GetDocumentVersionNullable(domain, documentId);
+                if (lastVersion.HasValue)
+                    version = lastVersion.Value;
+            }
 
             var status = LoggingHelper.Execute(_logger, nameof(SaveDocument), new { domain, documentId, version }, () =>
                 _docService.SaveDocument(domain, documentId, version + 1, content));
@@ -399,7 +406,7 @@ namespace MicroDoc.Controllers
             var result = new
             {
                 ClientUID,
-                changes = new[] { new { op = nameof(SaveDocument), domain, documentId, version = version + 1, content, html } },
+                changes = new[] { new { op = nameof(SaveDocument), domain, documentId, originalVersion = version, version = version + 1, content, html } },
             };
 
             await _changeHub.Clients.All.SendAsync("Changes", result);
@@ -430,7 +437,7 @@ namespace MicroDoc.Controllers
             var result = new
             {
                 ClientUID,
-                changes = new[] { new { op = nameof(DeleteDocument), domain, documentId, version = version + 1 } },
+                changes = new[] { new { op = nameof(DeleteDocument), domain, documentId, originalVersion = version, version = version + 1 } },
             };
 
             await _changeHub.Clients.All.SendAsync("Changes", result);

@@ -42,7 +42,7 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                         docElement.doc.TurnCodeBlocksContentEditable();
                     }
                 } else {
-                    // docElement.dataset.version = change.version; // version is not updated for local changes - allow re-save on same version
+                    docElement.dataset.version = change.originalVersion; // allow re-save on same version
                     docElement.dataset.content = change.content;
                     docViewer.innerHTML = change.html;
                     txtEditor.value = change.content;

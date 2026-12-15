@@ -68,7 +68,7 @@
                     let docPath = DocParser.DocPath(documentId);
 
                     // Save NEW empty document
-                    const response = await this.explorer().service.SaveDocument(domain, documentId, 0, "");
+                    const response = await this.explorer().service.SaveDocument(domain, documentId, -1, "");
                     if (!response.ok) {
                         this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
                         return;
