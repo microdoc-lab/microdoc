@@ -122,6 +122,55 @@ namespace MicroDoc.Services
             return ErrorCode.Ok;
         }
 
+        private static readonly string[] LinkExtensions =
+        [
+            ".txt",
+        ];
+
+        private static readonly string LinkNamePattern = @"[\p{L}\p{N}_\- ]+";
+
+        private static readonly Regex LinkRegex = new(
+            $@"\G/link:\s*(?<tags>(?:\[{LinkNamePattern}\]\s*)*)"
+            + $@"(?<name>{LinkNamePattern})"
+            + $@"(?<extension>(?:{string.Join("|", LinkExtensions.Select(Regex.Escape))}))"
+            + @"(?:\.#(?<version>\d+))?"
+            + @"(?=$|[\s,;:!?)\]]|\.(?=$|[\s,;:!?)\]]))",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        public static bool TryParseLinkInText(
+            string text,
+            int startIndex,
+            out int length,
+            out string[] tags,
+            out string name,
+            out string extension,
+            out int? version)
+        {
+            length = 0;
+            tags = [];
+            name = "";
+            extension = "";
+            version = null;
+
+            Match match = LinkRegex.Match(text, startIndex);
+
+            if (!match.Success)
+                return false;
+
+            tags = Regex.Matches(match.Groups["tags"].Value, @"\[([^\]]+)\]")
+                .Select(m => m.Groups[1].Value)
+                .ToArray();
+
+            name = match.Groups["name"].Value.TrimEnd();
+            extension = match.Groups["extension"].Value.TrimEnd();
+
+            if (match.Groups["version"].Success)
+                version = int.Parse(match.Groups["version"].Value);
+
+            length = match.Length;
+            return true;
+        }
+
         public static (string parentId, string name) SplitId(string tagId)
         {
             if (string.IsNullOrEmpty(tagId))

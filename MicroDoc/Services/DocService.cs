@@ -184,7 +184,6 @@ namespace MicroDoc.Services
 
             var docPath = DocumentParser.GetDocumentPath(documentId);
             var (parentId, name) = DocumentParser.SplitId(documentId);
-            string document = Path.GetFileName(name);
 
             DocNode node;
             using (_lockManager.Read(domain, documentId))
@@ -193,7 +192,7 @@ namespace MicroDoc.Services
                 {
                     Domain = domain,
                     TagId = parentId,
-                    Name = document,
+                    Name = name,
                     Extension = ".changes",
                 };
 
@@ -206,6 +205,36 @@ namespace MicroDoc.Services
                     builder.AppendLine($"! /link: {docPath}.#{change.Version} ! {change.LastWriteTime} ! {change.Author} !");
 
                 node.Content = builder.ToString();
+            }
+
+            // convert content to HTML
+            node.Html = new Markup(_domainOptions, this, node.Domain, node.Id).ToHtml(node.Content);
+
+            return node;
+        }
+
+        public DocNode LoadDocumentVersion(string domain, string documentId, int version)
+        {
+            string rootFolder = _domainOptions.Find(domain).RootFolder;
+            string filePath = Path.Combine(rootFolder, documentId);
+
+            var (parentId, name) = DocumentParser.SplitId(documentId);
+
+            DocNode node;
+            using (_lockManager.Read(domain, documentId))
+            {
+                if (!File.Exists(filePath))
+                    return null;
+
+                node = new DocNode
+                {
+                    Domain = domain,
+                    TagId = parentId,
+                    Name = name,
+                    Extension = $".#{version}",
+                    Content = _docChangeService.LoadDocumentVersion(domain, documentId, version),
+                    Version = 0
+                };
             }
 
             // convert content to HTML

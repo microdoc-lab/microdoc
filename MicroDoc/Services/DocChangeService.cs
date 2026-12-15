@@ -54,6 +54,30 @@
                 .ToList();
         }
 
+        public string LoadDocumentVersion(string domain, string documentId, int version)
+        {
+            var options = _domainOptions.Find(domain);
+            if (!options.TrackDocChanges)
+                return string.Empty;
+
+            string tag = Path.GetDirectoryName(documentId);
+            var logFolder = Path.Combine(options.RootFolder, tag, LogFolderName);
+
+            if (!Directory.Exists(logFolder))
+                return string.Empty;
+
+            var document = Path.GetFileName(documentId);
+
+            var filePath = Directory.EnumerateFiles(logFolder, $"{document} #{version} *")
+                .FirstOrDefault();
+            
+            if (filePath == null)
+                return string.Empty;
+
+            string content = File.ReadAllText(filePath);
+            return content;
+        }
+
         public int GetDocumentVersion(string domain, string documentId)
         {
             var records = LoadDocumentChanges(domain, documentId);

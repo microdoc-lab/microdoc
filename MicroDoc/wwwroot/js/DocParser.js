@@ -93,6 +93,15 @@ DocParser.DocIdWithoutExtension = function (documentId) {
     return documentId.substring(0, documentId.length - docType.length);
 }
 
+DocParser.DocVersion = function (extension) {
+    const match = extension.match(/^\.#(\d+)$/);
+
+    if (match)
+        return Number(match[1]);
+
+    return null;
+}
+
 DocParser.IsDocPrint = function (documentId) {
     const isPrint = documentId.endsWith(".print");
     if (isPrint)

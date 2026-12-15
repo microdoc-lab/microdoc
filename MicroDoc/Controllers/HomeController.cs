@@ -403,6 +403,37 @@ namespace MicroDoc.Controllers
             return Json(doc);
         }
 
+        [Authorize]
+        public IActionResult LoadDocumentVersion(string domain, string documentId, int version)
+        {
+            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+                return Forbid();
+
+            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
+                return Error(ErrorCode.InvalidParameters);
+
+            var statusDomain = _tagService.ValidateDomainDirectory(domain);
+            if (statusDomain != ErrorCode.Ok)
+                return Error(statusDomain);
+
+            DocNode doc = null;
+
+            var status = LoggingHelper.Execute(_logger, nameof(LoadDocumentVersion), new { domain, documentId, version }, () =>
+            {
+                doc = _docService.LoadDocumentVersion(domain, documentId, version);
+
+                if (doc == null)
+                    return ErrorCode.DocumentNotFound;
+
+                return ErrorCode.Ok;
+            });
+
+            if (status != ErrorCode.Ok)
+                return Error(status);
+
+            return Json(doc);
+        }
+
         [HttpPost]
         [Authorize]
         public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content, bool determineLastVersion = false)

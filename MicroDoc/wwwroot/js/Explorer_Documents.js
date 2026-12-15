@@ -18,10 +18,18 @@ Explorer.prototype.LoadAndOpenDocument = async function (domain, documentId, hea
     if (docType == ".changes")
         documentId = DocParser.DocIdWithoutExtension(documentId);
 
+    const version = DocParser.DocVersion(docType);
+    if (version)
+        documentId = DocParser.DocIdWithoutExtension(documentId);
+
     // load document content
-    switch (docType) {
-        case ".changes":
+    switch (true) {
+        case docType === ".changes":
             var response = await this.service.LoadDocumentChanges(domain, documentId);
+            break;
+
+        case typeof version === "number":
+            var response = await this.service.LoadDocumentVersion(domain, documentId, version);
             break;
 
         default:

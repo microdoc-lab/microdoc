@@ -103,6 +103,10 @@ ExplorerService.prototype.LoadDocumentChanges = function (domain, documentId) {
     return apiFetch(`/Home/LoadDocumentChanges?domain=${domain}&documentId=${documentId}`);
 }
 
+ExplorerService.prototype.LoadDocumentVersion = function (domain, documentId, version) {
+    return apiFetch(`/Home/LoadDocumentVersion?domain=${domain}&documentId=${documentId}&version=${version}`);
+}
+
 ExplorerService.prototype.SaveDocument = function (domain, documentId, version, content, determineLastVersion = false) {
     return apiFetch("/Home/SaveDocument", {
         method: "POST",
