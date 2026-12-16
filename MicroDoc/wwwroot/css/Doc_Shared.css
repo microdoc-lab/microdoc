@@ -56,7 +56,8 @@
 }
 
 .doc .table tr.noborder {
-    border-bottom: 1px solid rgba(211, 211, 211, 0.35);
+    /*border-bottom: 1px solid rgba(211, 211, 211, 0.35);*/
+    border-bottom: none;
 }
 
 .doc .table th,
