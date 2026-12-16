@@ -1,65 +1,66 @@
 ﻿/* Viewer HTML*/
-.doc, doc {
+.doc {
     --img-width: 50px;
     --img-height: 50px;
     display: block;
+    font-size: smaller;
 }
 
-.print doc {
+.print .doc {
     --img-width: 100px;
     --img-height: 100px;
 }
 
 /* Heading prefix */
 /*
-.doc[data-tagpath], doc:not(.preview)[data-tagpath] {
+.doc:not(.preview)[data-tagpath] {
     --heading-prefix: attr(data-tagpath);
 }
 
-.doc :is(h1,h2,h3)::before, doc:not(.preview) :is(h1,h2,h3)::before {
+.doc:not(.preview) :is(h1,h2,h3)::before {
     content: var(--heading-prefix) ' ';
 }
 
-.print-page doc:not(.preview) :is(h1,h2,h3)::before { content: ''; }
+.print-page .doc:not(.preview) :is(h1,h2,h3)::before { content: ''; }
 */
 
 /* Headings */
-.doc :is(h1,h2,h3), doc :is(h1,h2,h3) {
+.doc :is(h1,h2,h3) {
     margin: 14px 0px 4px 0px;
     scroll-margin-top: 22px;
 }
-.doc h1, doc h1 { font-size: 1.6rem; }
-.doc h2, doc h2 { font-size: 1.4rem; }
-.doc h3, doc h3 { font-size: 1.2rem; }
+.doc h1 { font-size: 1.4rem; }
+.doc h2 { font-size: 1.2rem; }
+.doc h3 { font-size: 1.0rem; }
 
-.doc content, doc content {
+.doc content {
     display: block;
 }
 
 /* Paragraph */
-.doc p, doc p { margin: 4px 0px 4px 0px; }
+.doc p { margin: 4px 0px 4px 0px; }
 
 /* List */
-.doc ul, doc ul {
+.doc ul {
     margin-bottom: 0px;
 }
 
 /* Table */
-.doc .table, doc .table {
+.doc .table {
     border: 1px solid #ccc;
     margin-bottom: 0px;
 }
 
-.doc .table tr, doc .table tr {
+.doc .table tr {
     border-bottom: 1px solid lightgray;
 }
 
-.doc .table tr.noborder, doc .table tr.noborder {
-    border-bottom: none;
+.doc .table tr.noborder {
+    border-bottom: 1px solid rgba(211, 211, 211, 0.35);
 }
 
-.doc .table th, doc .table th,
-.doc .table td, doc .table td
+.doc .table th,
+.doc .table td
 {
     border: none;
     border-right: 1px solid lightgray;
@@ -67,12 +68,12 @@
 }
 
 /* use-cases table */
-.doc[data-document="usecases"] .table td:first-child, doc[data-document="usecases"] .table td:first-child {
+.doc[data-document="usecases"] .table td:first-child {
     width: 40%;
 }
 
 /* Image */
-.doc gallery, doc gallery {
+.doc gallery {
     position: absolute;
     display: flex;
     gap: 25px;
@@ -80,25 +81,25 @@
     cursor: default;
 }
 
-.doc gallery + *, doc gallery + * {
+.doc gallery + * {
     padding-top: calc(var(--img-height) + 25px);
 }
 
-.print-page doc gallery {
+.print-page .doc gallery {
     position: initial;
 }
 
-.print-page doc gallery + * {
+.print-page .doc gallery + * {
     padding-top: 0px;
 }
 
-.doc gallery imgw, doc gallery imgw {
+.doc gallery imgw {
     width: var(--img-width);
     min-height: calc(var(--img-height) + 25px);
     display: inline-block;
 }
 
-.doc gallery imgc, doc gallery imgc {
+.doc gallery imgc {
     width: var(--img-width);
     height: var(--img-height);
     max-width: var(--img-width);
@@ -109,7 +110,7 @@
     justify-content: center;
 }
 
-.doc gallery imgw span, doc gallery imgw span {
+.doc gallery imgw span {
     display: block;
     font-size: small;
     text-align: center;
@@ -122,22 +123,22 @@
     overflow: hidden;
 }
 
-.doc gallery img, doc gallery img {
+.doc gallery img {
     max-width: var(--img-width);
     max-height: var(--img-height);
     transition: transform 0.15s ease;
     transform-origin: top left;
 }
 
-.doc gallery.belowMiddle img, doc gallery.belowMiddle img {
+.doc gallery.belowMiddle img {
     transform-origin: bottom left;
 }
 
-.doc gallery imgw.selected imgc, doc gallery imgw.selected imgc {
+.doc gallery imgw.selected imgc {
     outline: 1px solid gray;
 }
 
-.doc gallery imgw.hover img, doc gallery imgw.hover img {
+.doc gallery imgw.hover img {
     transform: scale(15);
 }
 
@@ -167,8 +168,8 @@ error {
 }
 
 /* Callouts */
-.doc:not(.preview) section.callout:not(.code), doc:not(.preview) section.callout:not(.code),
-.doc p.callout:not(.code), doc p.callout:not(.code) {
+.doc:not(.preview) section.callout:not(.code),
+.doc p.callout:not(.code) {
     border: 1px solid #888;
     border-radius: 6px;
     padding: 8px 12px;
@@ -176,23 +177,25 @@ error {
     break-inside: avoid;
 }
 
-.doc:not(.preview) section.callout:not(.code)::before, doc:not(.preview) section.callout:not(.code)::before,
-.doc p.callout:not(.code)::before, doc p.callout:not(.code)::before {
+.doc:not(.preview) section.callout:not(.code)::before,
+.doc p.callout:not(.code)::before {
     content: attr(callout) ' ';
     color: darkblue;
 }
 
-.print-page doc:not(.preview) section.callout::before,
-.print-page doc p.callout::before { content: ''; }
+.print-page .doc:not(.preview) section.callout::before,
+.print-page .doc p.callout::before { content: ''; }
 
 /* Note */
-.doc section.note, doc section.note, .doc p.note, doc p.note { border-left: 4px solid #527da8 !important; }
+.doc section.note, 
+.doc p.note { border-left: 4px solid #527da8 !important; }
 
 /* Example */
-.doc section.example, doc section.example, .doc p.example, doc p.example { border-left: 4px solid #72966b !important; }
+.doc section.example, 
+.doc p.example { border-left: 4px solid #72966b !important; }
 
 /* Code */
-.doc p.code, doc p.code {
+.doc p.code {
     padding: 3px 6px 1px 6px;
     overflow-x: auto;
 
@@ -208,24 +211,24 @@ error {
     tab-size: 4;
 }
 
-.doc section.code content p, doc section.code content p {
+.doc section.code content p {
     padding-left: 3px;
 }
 
-.doc code, doc code {
+.doc code {
     color: #d63384;
     background: #f3f4f6;
     white-space: nowrap;
 }
 
 /* Statuses */
-.doc status, doc status {
+.doc status {
     font-weight: bold;
     border-radius: 3px;
     padding: 0px 4px;
 }
 
-.doc status::selection, doc status::selection {
+.doc status::selection {
     color: darkmagenta;
     --color: var(--selection-background);
     --opacity: 20%;
@@ -233,12 +236,12 @@ error {
 }
 
 /* Process specific */
-.doc status.NEW, doc status.NEW { background-color: gold; }
-.doc status.TODO, doc status.TODO { background-color: lightgreen; }
-.doc status.WAIT, doc status.WAIT { background-color: pink; }
-.doc status.BUG, doc status.BUG { background-color: lightcoral; }
+.doc status.NEW { background-color: gold; }
+.doc status.TODO { background-color: lightgreen; }
+.doc status.WAIT { background-color: pink; }
+.doc status.BUG { background-color: lightcoral; }
 
 /* Use-case specific */
-.doc status.HAVE, doc status.HAVE { background-color: darkkhaki; }
-.doc status.ME, doc status.ME { background-color: lightblue; }
-.doc status.HE, doc status.HE { background-color: orange; }
+.doc status.HAVE { background-color: darkkhaki; }
+.doc status.ME { background-color: lightblue; }
+.doc status.HE { background-color: orange; }

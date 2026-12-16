@@ -61,12 +61,12 @@
 }
 
 /* doc */
-.docPrint doc {
+.docPrint .doc {
     padding: 20px 0 20px 0px;
     display: block;
 }
 
-.docPrint doc:not(:first-child) {
+.docPrint .doc:not(:first-child) {
     border-top: 1px solid #ccc;
 }
 
@@ -74,7 +74,7 @@
 
 /* Image */
 /* Custom scale in preview */
-.docPrint doc gallery imgw.hover img {
+.docPrint .doc gallery imgw.hover img {
     transform: scale(7.5);
     z-index: 10;
 }
@@ -84,7 +84,7 @@
     --item-height: 13px;
 }
 
-.docPrint doc :is(h1,h2,h3)::after {
+.docPrint .doc :is(h1,h2,h3)::after {
     position: absolute;
     top: calc(var(--index) * var(--item-height) - var(--container-offsetY));
     clip-path: inset(
@@ -104,15 +104,15 @@
     text-overflow: ellipsis;
 }
 
-.docPrint doc :is(h1,h2,h3):hover::after,
-.docPrint doc :is(h1,h2,h3):has(+ content:hover)::after {
+.docPrint .doc :is(h1,h2,h3):hover::after,
+.docPrint .doc :is(h1,h2,h3):has(+ content:hover)::after {
     text-decoration: underline;
 }
 
-.docPrint doc :is(h1,h2,h3).selected::after {
+.docPrint .doc :is(h1,h2,h3).selected::after {
     background-color: var(--selection-background);
 }
 
-.docPrint doc h1::after { left: 0px; }
-.docPrint doc h2::after { left: 10px; }
-.docPrint doc h3::after { left: 20px; }
+.docPrint .doc h1::after { left: 0px; }
+.docPrint .doc h2::after { left: 10px; }
+.docPrint .doc h3::after { left: 20px; }

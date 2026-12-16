@@ -36,6 +36,7 @@ DocMatrix.prototype.CreateDocumentInCellMisc = function (doc) {
         return;
 
     var docInCell = document.createElement("doc");
+    docInCell.classList.add("doc");
     docInCell.dataset.domain = doc.domain;
     docInCell.dataset.tagpath = DocParser.DocTagPath(doc.documentId);
     docInCell.dataset.id = doc.documentId;

@@ -168,6 +168,7 @@ DocPrint.prototype.OpenPrintDocument = function (docElement) {
 
     // clone document
     var docClone = window.document.createElement("doc");
+    docClone.classList.add("doc");
     docClone.dataset.domain = domain;
     docClone.dataset.id = documentId;
     docClone.dataset.document = document;

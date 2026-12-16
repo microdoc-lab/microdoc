@@ -128,36 +128,36 @@ body[overlay="bottom"] .docmatrix .grid.hover {
 .docmatrix .grid td:is(.selected, .hover) clip { overflow: visible; }
 
 /* Doc in cell */
-.docmatrix .grid td doc {
+.docmatrix .grid td .doc {
     position: relative;
     display: inline-block;
     margin-left: 6px;
 }
 
-.docmatrix .grid td:is(.selected, .hover):not(.misc) doc {
+.docmatrix .grid td:is(.selected, .hover):not(.misc) .doc {
     background-color: var(--grid-background);
     box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 
-.docmatrix .grid td.selected:not(.misc) doc {
+.docmatrix .grid td.selected:not(.misc) .doc {
     box-shadow: 0 2px 6px rgba(0,0,0,1);
 }
 
 /* Doc in MISC cell */
-.docmatrix .grid td.misc doc {
+.docmatrix .grid td.misc .doc {
     display: block;
     height: 20px;
     white-space: nowrap;
 }
 
-.docmatrix .grid td.misc doc::before {
+.docmatrix .grid td.misc .doc::before {
     content: attr(data-name);
     position: absolute;
     font-size: smaller;
     font-weight: bold;
 }
 
-.docmatrix .grid td.misc doc:hover {
+.docmatrix .grid td.misc .doc:hover {
     background-color: var(--selection-background);
 }
 

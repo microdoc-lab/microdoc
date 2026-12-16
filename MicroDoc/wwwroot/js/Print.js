@@ -296,6 +296,7 @@ function CreateSingleImageGallery(span) {
         return null;
 
     const doc = document.createElement("doc");
+    doc.classList.add("doc");
 
     const gallery = document.createElement("gallery");
     gallery.style.marginTop = "0px";
