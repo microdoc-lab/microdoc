@@ -10,7 +10,9 @@ using Microsoft.Extensions.Options;
 using System.Diagnostics;
 using System.Net;
 using System.Security.Claims;
+using YamlDotNet.Core;
 using static MicroDoc.Services.DocumentParser;
+using static MicroDoc.Services.DomainOptions;
 
 namespace MicroDoc.Controllers
 {
@@ -24,11 +26,13 @@ namespace MicroDoc.Controllers
         private readonly TagService _tagService;
         private readonly DocService _docService;
         private readonly TagMoveService _tagMoveService;
+        private readonly DocCompareTicketService _docCompareTicketService;
         private readonly IHubContext<ChangeHub> _changeHub;
 
         public HomeController(ILogger<HomeController> logger, 
             IOptions<MicroDocOptions> microDocOptions, DomainOptions domainOptions,
-            DocChangeService docChangeService, TagService tagService, DocService docService, TagMoveService tagMoveService, 
+            DocChangeService docChangeService, TagService tagService, DocService docService, TagMoveService tagMoveService,
+            DocCompareTicketService docCompareTicketService,
             IHubContext<ChangeHub> changeHub)
         {
             _logger = logger;
@@ -38,6 +42,7 @@ namespace MicroDoc.Controllers
             _tagService = tagService;
             _docService = docService;
             _tagMoveService = tagMoveService;
+            _docCompareTicketService = docCompareTicketService;
             _changeHub = changeHub;
         }
 
@@ -371,69 +376,7 @@ namespace MicroDoc.Controllers
 
             return Json(doc);
         }
-
-        [Authorize]
-        public IActionResult LoadDocumentChanges(string domain, string documentId)
-        {
-            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
-                return Forbid();
-
-            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
-                return Error(ErrorCode.InvalidParameters);
-
-            var statusDomain = _tagService.ValidateDomainDirectory(domain);
-            if (statusDomain != ErrorCode.Ok)
-                return Error(statusDomain);
-
-            DocNode doc = null;
-
-            var status = LoggingHelper.Execute(_logger, nameof(LoadDocumentChanges), new { domain, documentId }, () =>
-            {
-                doc = _docService.LoadDocumentChanges(domain, documentId);
-
-                if (doc == null)
-                    return ErrorCode.DocumentNotFound;
-
-                return ErrorCode.Ok;
-            });
-
-            if (status != ErrorCode.Ok)
-                return Error(status);
-
-            return Json(doc);
-        }
-
-        [Authorize]
-        public IActionResult LoadDocumentVersion(string domain, string documentId, int version)
-        {
-            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
-                return Forbid();
-
-            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
-                return Error(ErrorCode.InvalidParameters);
-
-            var statusDomain = _tagService.ValidateDomainDirectory(domain);
-            if (statusDomain != ErrorCode.Ok)
-                return Error(statusDomain);
-
-            DocNode doc = null;
-
-            var status = LoggingHelper.Execute(_logger, nameof(LoadDocumentVersion), new { domain, documentId, version }, () =>
-            {
-                doc = _docService.LoadDocumentVersion(domain, documentId, version);
-
-                if (doc == null)
-                    return ErrorCode.DocumentNotFound;
-
-                return ErrorCode.Ok;
-            });
-
-            if (status != ErrorCode.Ok)
-                return Error(status);
-
-            return Json(doc);
-        }
-
+        
         [HttpPost]
         [Authorize]
         public async Task<IActionResult> SaveDocument(string domain, string documentId, int version, string content, bool determineLastVersion = false)
@@ -505,6 +448,138 @@ namespace MicroDoc.Controllers
             await _changeHub.Clients.All.SendAsync("Changes", result);
 
             return Json(result);
+        }
+
+        #endregion
+
+        #region Document Changes
+
+        [Authorize]
+        public IActionResult LoadDocumentChanges(string domain, string documentId)
+        {
+            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+                return Forbid();
+
+            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
+                return Error(ErrorCode.InvalidParameters);
+
+            var statusDomain = _tagService.ValidateDomainDirectory(domain);
+            if (statusDomain != ErrorCode.Ok)
+                return Error(statusDomain);
+
+            DocNode doc = null;
+
+            var status = LoggingHelper.Execute(_logger, nameof(LoadDocumentChanges), new { domain, documentId }, () =>
+            {
+                doc = _docService.LoadDocumentChanges(domain, documentId);
+
+                if (doc == null)
+                    return ErrorCode.DocumentNotFound;
+
+                return ErrorCode.Ok;
+            });
+
+            if (status != ErrorCode.Ok)
+                return Error(status);
+
+            return Json(doc);
+        }
+
+        [Authorize]
+        public IActionResult LoadDocumentVersion(string domain, string documentId, int version)
+        {
+            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+                return Forbid();
+
+            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
+                return Error(ErrorCode.InvalidParameters);
+
+            var statusDomain = _tagService.ValidateDomainDirectory(domain);
+            if (statusDomain != ErrorCode.Ok)
+                return Error(statusDomain);
+
+            DocNode doc = null;
+
+            var status = LoggingHelper.Execute(_logger, nameof(LoadDocumentVersion), new { domain, documentId, version }, () =>
+            {
+                doc = _docService.LoadDocumentVersion(domain, documentId, version);
+
+                if (doc == null)
+                    return ErrorCode.DocumentNotFound;
+
+                return ErrorCode.Ok;
+            });
+
+            if (status != ErrorCode.Ok)
+                return Error(status);
+
+            return Json(doc);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateDocCompareTicket(string domain, string documentId, string oldContent, string newContent)
+        {
+            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+                return Forbid();
+
+            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
+                return Error(ErrorCode.InvalidParameters);
+
+            var status = LoggingHelper.Execute(_logger, nameof(CreateDocCompareTicket), new { domain, documentId }, () =>
+            {
+                return ErrorCode.Ok;
+            });
+
+            string ticket = await _docCompareTicketService.CreateAsync(domain, oldContent, newContent);
+
+            return Json(new { ticket });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateDocCompareTicketVersions(string domain, string documentId, int version1, int version2)
+        {
+            if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+                return Forbid();
+
+            if (!IsValidDomain(domain) || !IsValidDocumentId(documentId))
+                return Error(ErrorCode.InvalidParameters);
+
+            DocNode doc1 = null;
+            DocNode doc2 = null;
+            var status = LoggingHelper.Execute(_logger, nameof(CreateDocCompareTicketVersions), new { domain, documentId, version1, version2 }, () =>
+            {
+                doc1 = _docService.LoadDocumentVersion(domain, documentId, version1);
+
+                if (doc1 == null)
+                    return ErrorCode.DocumentNotFound;
+
+                doc2 = _docService.LoadDocumentVersion(domain, documentId, version2);
+
+                if (doc2 == null)
+                    return ErrorCode.DocumentNotFound;
+
+                return ErrorCode.Ok;
+            });
+
+            if (status != ErrorCode.Ok)
+                return Error(status);
+
+            string ticket = await _docCompareTicketService.CreateAsync(domain, doc1.Content, doc2.Content);
+
+            return Json(new { ticket });
+        }
+
+        public async Task<IActionResult> DownloadDocCompareTicket(string domain, string ticket)
+        {
+            if (!_docCompareTicketService.ValidateTicket(ticket))
+                return Error(ErrorCode.InvalidParameters);
+
+            var content = await _docCompareTicketService.DownloadAsync(domain, ticket);
+
+            if (content == null) 
+                return Error(ErrorCode.NotFound);
+
+            return File(content, "application/zip", "compare.zip");
         }
 
         #endregion

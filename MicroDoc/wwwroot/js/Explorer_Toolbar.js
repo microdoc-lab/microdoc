@@ -15,7 +15,6 @@
         // obtain document context
         const domain = docElement.dataset.domain;
         const documentId = docElement.dataset.id;
-        const docType = DocParser.DocType(documentId);
 
         // show toolbar
         toolbar.style.visibility = "visible";
@@ -23,33 +22,6 @@
         toolbar.dataset.domain = domain;
         toolbar.dataset.id = documentId;
         toolbar.dataset.document = DocParser.DocName(documentId);
-
-        var mode = docElement.getAttribute("mode");
-        if (mode == "view")
-            toolbar.querySelector(".view img").src = "/icons/Edit.png";
-        else
-            toolbar.querySelector(".view img").src = "/icons/View.png";
-
-
-        toolbar.querySelector(".print").style.removeProperty('display');
-        toolbar.querySelector(".print-image").style.removeProperty('display');
-        toolbar.querySelector(".view").style.removeProperty('display');
-        toolbar.querySelector(".delete").style.removeProperty('display');
-        toolbar.querySelector(".changes").style.removeProperty('display');
-
-        // don't show toolbar for root tag
-        if (docType == ".changes") {
-            toolbar.querySelector(".print-image").style.setProperty('display', 'none', 'important');
-            toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
-            toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
-            toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
-        }
-
-        if (DocParser.DocVersion(docType)) {
-            toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
-            toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
-            toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
-        }
 
         this.PositionToolbar(docElement);
     });
@@ -189,6 +161,24 @@
         await this.ActivateDocumentOrLoadAndOpen(documentId + ".changes");
     });
 
+    // view document changes
+    toolbar.querySelector(".diff").addEventListener("click", async event => {
+        // obtain document context
+        const domain = toolbar.dataset.domain;
+        const documentId = toolbar.dataset.id;
+
+        // find & check docElement
+        var docElement = this.docElement(domain, documentId);
+        if (!docElement)
+            return;
+
+        // activate document
+        if (!docElement.doc.IsDocumentSelected())
+            await this.ActivateDocumentOrLoadAndOpen(documentId);
+
+        await docElement.doc.CreateDocCompareTicket();
+    });
+
     // save document on close
     toolbar.querySelector(".close").addEventListener("click", async event => {
         // obtain document context
@@ -227,6 +217,45 @@ Explorer.prototype.PositionToolbar = function (docElement) {
     toolbar.style.left = `${rect.left - overlayRect.left}px`;
     toolbar.style.top = `${rect.top - overlayRect.top}px`;
     toolbar.style.width = `${rect.width - 18}px`;
+
+    // obtain document context
+    var domain = toolbar.dataset.domain;
+    var documentId = toolbar.dataset.id;
+    const docType = DocParser.DocType(documentId);
+
+    // update view button icon
+    var mode = docElement.getAttribute("mode");
+    if (mode == "view")
+        toolbar.querySelector(".view img").src = "/icons/Edit.png";
+    else
+        toolbar.querySelector(".view img").src = "/icons/View.png";
+
+    // update toolbar buttons visibility
+    toolbar.querySelector(".print").style.removeProperty('display');
+    toolbar.querySelector(".print-image").style.removeProperty('display');
+    toolbar.querySelector(".view").style.removeProperty('display');
+    toolbar.querySelector(".delete").style.removeProperty('display');
+    toolbar.querySelector(".changes").style.removeProperty('display');
+    toolbar.querySelector(".diff").style.removeProperty('display');
+
+    // don't show toolbar for root tag
+    if (docType == ".changes") {
+        toolbar.querySelector(".print-image").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
+    }
+
+    if (DocParser.DocVersion(docType)) {
+        toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
+        toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
+    }
+
+    if (mode == "view")
+        toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
 }
 
 Explorer.prototype.ToggleMode = async function (docElement) {
@@ -240,7 +269,6 @@ Explorer.prototype.ToggleMode = async function (docElement) {
     const toolbar = this.toolbar();
     const docViewer = doc.docViewer();
     const txtEditor = doc.txtEditor();
-    const toggleButtonImage = toolbar.querySelector(".view img");
 
     const mode = docElement.getAttribute("mode");
 
@@ -251,8 +279,6 @@ Explorer.prototype.ToggleMode = async function (docElement) {
 
         docElement.setAttribute("mode", "edit");
 
-        toggleButtonImage.src = "/icons/View.png";
-
         txtEditor.AdjustHeight(txtEditor);
 
         txtEditor.SelectAndScroll(headingIndex);
@@ -262,7 +288,6 @@ Explorer.prototype.ToggleMode = async function (docElement) {
         const headingIndex = GetHeadingIndexAtCursor(txtEditor);
 
         docElement.setAttribute("mode", "view");
-        toggleButtonImage.src = "/icons/Edit.png";
 
         if (isInRole("w", domain, documentId) && txtEditor.value != docElement.dataset.content)
             await doc.SaveDocument();

@@ -61,12 +61,14 @@
     Document_Print: "Print",
     Document_PrintImage: "Print selected Image",
     Document_Changes: "Show Changes log",
+    Document_Diff: "Show Differences",
     Document_ToggleViewEdit: "Toggle View/Edit",
     Document_Delete: "Delete",
     Document_Close: "Close",
     Document_SaveAndClose: "Save & Close",
 
     Document_LoadFailed: "Load document {0} failed",
+    Document_DiffFailed: "Show document {0} diff failed",
 
     Document_OverridePrompt: "Document {0}: {1} was changed by another user. Reload?",
     Document_DiscardPrompt: "Document {0}: {1} was deleted by another user. Close opened editor?",
@@ -105,6 +107,7 @@
     ErrorCode_InvalidDomainName: "Invalid domain name. Only symbols, digits, underscore, hyphen, dot allowed",
     ErrorCode_InvalidParameters: "Invalid Parameters",
     ErrorCode_NotImplemented: "Not Implemented",
+    ErrorCode_NotFound: "Not found",
     ErrorCode_SimpleLoginNotSupported: "Simple login not supported",
     ErrorCode_SimpleLoginNotAllowed: "Simple login allowed only on localhost",
     ErrorCode_SimpleLoginEmptyEmail: "Empty email",

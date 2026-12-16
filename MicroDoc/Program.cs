@@ -27,7 +27,8 @@ builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddScoped<DocChangeService>();
 builder.Services.AddScoped<TagService>();
 builder.Services.AddScoped<DocService>();
-builder.Services.AddScoped<TagMoveService>();
+builder.Services.AddSingleton<TagMoveService>();
+builder.Services.AddSingleton<DocCompareTicketService>();
 
 var mvcBuilder = builder.Services.AddControllersWithViews();
 #if DEBUG

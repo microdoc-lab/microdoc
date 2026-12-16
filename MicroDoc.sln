@@ -10,11 +10,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Deploy\AutoUpdate.cmd = Deploy\AutoUpdate.cmd
 		Build\Build.cmd = Build\Build.cmd
 		Deploy\GenerateDevCertificate.ps1 = Deploy\GenerateDevCertificate.ps1
+		Deploy\MicroDocCompareRegister.reg = Deploy\MicroDocCompareRegister.reg
+		Deploy\MicroDocCompareUnregister.reg = Deploy\MicroDocCompareUnregister.reg
 		Build\Publish.cmd = Build\Publish.cmd
 		Deploy\ServerStart.cmd = Deploy\ServerStart.cmd
 		Deploy\ServiceCreate.cmd = Deploy\ServiceCreate.cmd
 		Deploy\ServiceDelete.cmd = Deploy\ServiceDelete.cmd
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroDocCompare", "MicroDocCompare\MicroDocCompare.csproj", "{741D80F7-2104-470D-BCAB-BF8450E7485A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,6 +30,10 @@ Global
 		{C04CE97E-0E03-4DA9-B96F-90DE5A63BA81}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C04CE97E-0E03-4DA9-B96F-90DE5A63BA81}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C04CE97E-0E03-4DA9-B96F-90DE5A63BA81}.Release|Any CPU.Build.0 = Release|Any CPU
+		{741D80F7-2104-470D-BCAB-BF8450E7485A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{741D80F7-2104-470D-BCAB-BF8450E7485A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{741D80F7-2104-470D-BCAB-BF8450E7485A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{741D80F7-2104-470D-BCAB-BF8450E7485A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

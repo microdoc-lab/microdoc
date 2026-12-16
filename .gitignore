@@ -14,9 +14,11 @@ secrets
 Publish.cmd.lnk
 microdoc.exe
 microdoc.zip
+microdoccompare.exe
 
 appsettings.Development.json
 DomainOptions.Development.ini
 DomainOptions.ini
 
 .log
+.tickets

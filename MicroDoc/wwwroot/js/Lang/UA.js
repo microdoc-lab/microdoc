@@ -61,12 +61,14 @@
     Document_Print: "Друкувати",
     Document_PrintImage: "Друкувати обране зображення",
     Document_Changes: "Показати журнал змін",
+    Document_Diff: "Показати зміни",
     Document_ToggleViewEdit: "Переключити Перегляд/Редагування",
     Document_Delete: "Видалити",
     Document_Close: "Закрити",
     Document_SaveAndClose: "Зберегти та Закрити",
 
     Document_LoadFailed: "Завантажити документ {0} не вдалося",
+    Document_DiffFailed: "Показати зміни документа {0} не вдалося",
 
     Document_OverridePrompt: "Документ {0}: {1} був змінений іншим користувачем. Завантажити зміни?",
     Document_DiscardPrompt: "Документ {0}: {1} був видалений іншим користувачем. Закрити редактор?",
@@ -105,6 +107,7 @@
     ErrorCode_InvalidDomainName: "Невірна назва домену. Лише символи, цифри, підкреслення, дефіс, крапка допустимі",
     ErrorCode_InvalidParameters: "Невірні параметри",
     ErrorCode_NotImplemented: "Не реалізовано",
+    ErrorCode_NotFound: "Не знайдено",
     ErrorCode_SimpleLoginNotSupported: "Спрощений вхід не підтримується",
     ErrorCode_SimpleLoginNotAllowed: "Спрощений вхід дозволено лише на localhost",
     ErrorCode_SimpleLoginEmptyEmail: "Порожній email",

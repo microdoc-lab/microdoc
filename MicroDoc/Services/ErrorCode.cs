@@ -26,6 +26,7 @@
         InvalidParameters,
 
         NotImplemented,
+        NotFound,
 
         SimpleLoginNotSupported,
         SimpleLoginNotAllowed,
