@@ -36,7 +36,7 @@ Doc.prototype.CreateDocCompareTicket = async function () {
     const ticket = data.ticket;
 
     // call microdoc-compare
-    const url = `microdoc-compare://compare?domain=${domain}&ticket=${encodeURIComponent(ticket)}`;
+    const url = `microdoc-compare://compare?serverUrl=${encodeURIComponent(window.location.origin)}&domain=${domain}&ticket=${encodeURIComponent(ticket)}`;
     this.log(url);
 
     const iframe = document.createElement("iframe");
