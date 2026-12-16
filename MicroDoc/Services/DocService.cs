@@ -200,9 +200,9 @@ namespace MicroDoc.Services
 
                 var builder = new StringBuilder();
                 builder.AppendLine("# Loc.DocChange_History");
-                builder.AppendLine("| Loc.DocChange_Version | Loc.DocChange_Time | Loc.DocChange_Author |");
+                builder.AppendLine("| # | Loc.DocChange_Version | Loc.DocChange_Time | Loc.DocChange_Author |");
                 foreach (var change in changes)
-                    builder.AppendLine($"! /link: {docPath}.#{change.Version} ! {change.LastWriteTime} ! {change.Author} !");
+                    builder.AppendLine($"! {change.Version} ! /link: {docPath}.#{change.Version} ! {change.LastWriteTime} ! {change.Author} !");
 
                 node.Content = builder.ToString();
             }

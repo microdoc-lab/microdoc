@@ -60,6 +60,12 @@
     border-bottom: none;
 }
 
+.doc .table tr.selected {
+    --color: var(--selection-background);
+    --opacity: 30%;
+    background: color-mix(in srgb, var(--color) var(--opacity), transparent);
+}
+
 .doc .table th,
 .doc .table td
 {

@@ -23,8 +23,14 @@ Document Version determined by log file with highest version in filename
 - Changes History is opened as regular document in overlay (*.log* extension)
   - `[Doc] [Changes] vision.log`
 - can open every document version as regular document
-- /WAIT/ can compare opened document version with another one as diff
+- can compare opened document version with another one as diff
 
-## View edit changes diff
-- in Document Toolbar press Diff button
+## See current changes
+- in Toolbar press Diff button
+- TortoiseGitMerge diff opened for editing text against saved version
+
+## Compare two document versions
+- open Changes History for document
+- select 2 document version to compare by clicking rows in grid
+- in Toolbar press Diff button
 - TortoiseGitMerge diff opened for editing text against saved version

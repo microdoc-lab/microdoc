@@ -166,6 +166,7 @@
         // obtain document context
         const domain = toolbar.dataset.domain;
         const documentId = toolbar.dataset.id;
+        const docType = DocParser.DocType(documentId);
 
         // find & check docElement
         var docElement = this.docElement(domain, documentId);
@@ -176,7 +177,15 @@
         if (!docElement.doc.IsDocumentSelected())
             await this.ActivateDocumentOrLoadAndOpen(documentId);
 
-        await docElement.doc.CreateDocCompareTicket();
+        switch (true) {
+            case docType === ".changes":
+                await docElement.doc.CreateDocCompareTicketVersions();
+                break;
+
+            default:
+                await docElement.doc.CreateDocCompareTicket();
+                break;
+        }
     });
 
     // save document on close
@@ -219,8 +228,8 @@ Explorer.prototype.PositionToolbar = function (docElement) {
     toolbar.style.width = `${rect.width - 18}px`;
 
     // obtain document context
-    var domain = toolbar.dataset.domain;
-    var documentId = toolbar.dataset.id;
+    const domain = toolbar.dataset.domain;
+    const documentId = toolbar.dataset.id;
     const docType = DocParser.DocType(documentId);
 
     // update view button icon
@@ -244,7 +253,6 @@ Explorer.prototype.PositionToolbar = function (docElement) {
         toolbar.querySelector(".view").style.setProperty('display', 'none', 'important');
         toolbar.querySelector(".delete").style.setProperty('display', 'none', 'important');
         toolbar.querySelector(".changes").style.setProperty('display', 'none', 'important');
-        toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
     }
 
     if (DocParser.DocVersion(docType)) {
@@ -254,7 +262,7 @@ Explorer.prototype.PositionToolbar = function (docElement) {
         toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
     }
 
-    if (mode == "view")
+    if (docType == ".txt" && mode == "view")
         toolbar.querySelector(".diff").style.setProperty('display', 'none', 'important');
 }
 
