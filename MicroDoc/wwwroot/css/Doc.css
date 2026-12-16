@@ -30,7 +30,6 @@
     width: 50%;
     height: 100%;
     z-index: 30;
-    font-size: initial;
 }
 
 .explorer .overlay .doc.selected {
@@ -78,7 +77,6 @@ body[overlay="right"] .explorer .overlay .doc:nth-child(n+4) { bottom: calc((var
     z-index: 101;
     white-space: nowrap;
     pointer-events: none;
-    font-size: 0;
     white-space: nowrap;
     opacity: 0.5;
 }

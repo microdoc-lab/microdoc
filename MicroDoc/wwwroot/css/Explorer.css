@@ -22,8 +22,6 @@ header:has(~ .container .landing-page[style*="display: block"]) .overlay-links {
     bottom: 0px;
     z-index: 10;
     pointer-events: none;  
-    
-    font-size: 0px;
 }
 
 /* Preview */
