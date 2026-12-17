@@ -146,6 +146,8 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/Print.js" asp-append-version="true"></script>
     <script src="~/js/SoftHover.js" asp-append-version="true"></script>
+    <script src="~/js/Emoji.js" asp-append-version="true"></script>
+
     <script src="~/js/Lang.js" asp-append-version="true"></script>
     <script src="~/js/Lang/US.js" asp-append-version="true"></script>
     <script src="~/js/Lang/UA.js" asp-append-version="true"></script>
@@ -160,12 +162,21 @@
 
     <footer class="border-top footer text-muted bg-white">
         &copy; 2026 - MicroDoc v@(AppVersion.Value)
+
+        <div id="emojiContainer">
+            <input id="emojiPicker" type="text"
+                   value="😀🙂😊🤔👍👎❤️⭐✓✗⚠→←↑↓🔴🟢"
+                   autocomplete="off" spellcheck="false">
+            <a href="https://unicode.org/emoji/charts/full-emoji-list.html" target="_blank">More Emojis</a>
+        </div>
+
     </footer>
     @await RenderSectionAsync("Scripts", required: false)
 
     <script type="text/javascript">
         InitLanguage();
         InitOverlay();
+        InitEmoji();
 
         LocalizeElement(document.querySelector("header"));
 

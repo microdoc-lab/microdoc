@@ -51,44 +51,12 @@
     docViewer.addEventListener("focusout", async e => {
         if (e.target.isContentEditable) {
             const p = e.target;
-
             const newSection = p.innerText;
 
             if (newSection == p.dataset.content)
                 return;
 
-            const linestart = Number(p.getAttribute("linestart"));
-            const lineend = Number(p.getAttribute("lineend"));
-
-            // obtain document context
-            const domain = this.element.dataset.domain;
-            const documentId = this.element.dataset.id;
-            const version = this.element.dataset.version;
-            var content = this.element.dataset.content;
-
-            this.log(`UpdateEditableSection domain: ${domain}, documentId: ${documentId}, version: ${version}, linestart: ${linestart}, lineend: ${lineend}`);
-
-            // replace document section
-            const prefix = p.closest("section.code") ? "" : "/code: ";
-            content = DocParser.ReplaceDocumentPart(content, linestart, lineend, prefix + newSection);
-
-            var docPath = DocParser.DocPath(documentId);
-
-            // save document on server
-            const response = await this.service.SaveDocument(domain, documentId, version, content);
-            if (!response.ok) {
-                this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
-                return;
-            }
-
-            // PublishChanges
-            var data = await response.json();
-            // mark change contentEditable
-            data.changes.forEach(change => change.contentEditable = true);
-            await window.domain.PublishChanges(data.changes);
-
-            // update documentElement
-            e.target.dataset.content = newSection;
+            p.saveTimer = setTimeout(() => this.SaveContentEditable(p), 100);
         }
     });
 }
@@ -111,4 +79,46 @@ Doc.prototype.TurnCodeBlocksContentEditable = function () {
         const paragraph = DocParser.GetDocumentPart(content, linestart, lineend);
         p.dataset.content = paragraph.startsWith("/code:") ? paragraph.slice("/code:".length).trimStart() : paragraph;
     });
+}
+
+Doc.prototype.SaveContentEditable = async function (p) {
+    p.saveTimer = null;
+
+    const newSection = p.innerText;
+
+    if (newSection == p.dataset.content)
+        return;
+
+    const linestart = Number(p.getAttribute("linestart"));
+    const lineend = Number(p.getAttribute("lineend"));
+
+    // obtain document context
+    const domain = this.element.dataset.domain;
+    const documentId = this.element.dataset.id;
+    const version = this.element.dataset.version;
+    var content = this.element.dataset.content;
+
+    this.log(`UpdateEditableSection domain: ${domain}, documentId: ${documentId}, version: ${version}, linestart: ${linestart}, lineend: ${lineend}`);
+
+    // replace document section
+    const prefix = p.closest("section.code") ? "" : "/code: ";
+    content = DocParser.ReplaceDocumentPart(content, linestart, lineend, prefix + newSection);
+
+    var docPath = DocParser.DocPath(documentId);
+
+    // save document on server
+    const response = await this.service.SaveDocument(domain, documentId, version, content);
+    if (!response.ok) {
+        this.error(format(Loc.Document_SaveFailed, docPath), await response.text());
+        return;
+    }
+
+    // PublishChanges
+    var data = await response.json();
+    // mark change contentEditable
+    data.changes.forEach(change => change.contentEditable = true);
+    await window.domain.PublishChanges(data.changes);
+
+    // update documentElement
+    p.dataset.content = newSection;
 }

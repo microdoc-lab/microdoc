@@ -44,7 +44,8 @@ Explorer.prototype.HandleDocChanges = async function (change) {
                 } else {
                     docElement.dataset.version = change.originalVersion; // allow re-save on same version
                     docElement.dataset.content = change.content;
-                    docViewer.innerHTML = change.html;
+                    if (!change.contentEditable)
+                        docViewer.innerHTML = change.html;
                     txtEditor.value = change.content;
 
                     if (mode == "edit") {   // local edit (no focus logic - in ToggleMode)

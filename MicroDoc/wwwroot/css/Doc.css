@@ -148,3 +148,8 @@ body[overlay="right"] .explorer .overlay .doc:nth-child(n+4) { bottom: calc((var
 .explorer .overlay:has(.doc .viewer gallery imgw.hover) .toolbar {
     visibility: hidden !important;
 }
+
+[contenteditable="plaintext-only"] {
+    outline: none;
+    border: none;
+}

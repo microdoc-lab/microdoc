@@ -76,6 +76,27 @@ footer {
     position: sticky;
     bottom: 0;
     z-index: 1;
+    padding: 0px 5px;
+}
+
+#emojiContainer {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    top: 0px;
+    min-width: 400px;
+    text-align: right;
+}
+
+#emojiPicker {
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    width: 50%;
+    text-align: right;
+    cursor: pointer;
 }
 
 /* Buttons */

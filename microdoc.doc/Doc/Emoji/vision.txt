@@ -1,0 +1,10 @@
+# Insert Emoji into document 😊
+- put cursor into editor to select insert position
+- Click emoji symbol in footer to insert it
+
+## Add/Remove emoji 🔴🟢🟡
+- Click right space after emoji list in footer - cursor will appear
+- Paste emoji symbol from clipboard
+- keep one space between emoji list
+- use keyboard arrows to navigate cursor between emoji
+- remove unused emoji by Del/Backspace
