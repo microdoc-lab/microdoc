@@ -24,22 +24,16 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         }
     }
 
-    function activate(element) {
-        // Only one active element per controller.
-        //if (activeElement && activeElement !== element) {
-        //    cancelLeave(activeElement);
-        //    activeElement.classList.remove("hover");
-        //}
-
-        if (overCallback && overCallback(element))
+    function activate(element, target) {
+        if (overCallback && overCallback(element, target))
             return;
 
         element.classList.add("hover");
         activeElement = element;
     }
 
-    function deactivate(element) {
-        if (outCallback && outCallback(element))
+    function deactivate(element, target) {
+        if (outCallback && outCallback(element, target))
             return;
 
         element.classList.remove("hover");
@@ -58,12 +52,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         if (!element)
             return;
 
-        // Ignore movement within the same matching element.
-        if (event.relatedTarget instanceof Node &&
-            overelement.contains(event.relatedTarget))
-            return;
-
-        if (testOverCallback && testOverCallback(element))
+        if (testOverCallback && testOverCallback(element, event.target))
             return;
 
         // console.log(code + " pointerover " + element + " " + overDelay);
@@ -76,7 +65,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
             pendingEnter = element;
 
             enterTimer = setTimeout(() => {
-                activate(element);
+                activate(element, event.target);
                 enterTimer = null;
                 pendingEnter = null;
             }, event.custom ? 0 : overDelay);
@@ -92,12 +81,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         if (!element)
             return;
 
-        // Ignore movement within the same matching element.
-        if (event.relatedTarget instanceof Node &&
-            element.contains(event.relatedTarget))
-            return;
-
-        if (testOutCallback && testOutCallback(element))
+        if (testOutCallback && testOutCallback(element, event.target))
             return;
 
         // console.log(code + " pointerout " + element + " " + outDelay);
@@ -112,7 +96,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         cancelLeave(element);
 
         const timer = setTimeout(() => {
-            deactivate(element);
+            deactivate(element, event.target);
 
             if (activeElement === element)
                 activeElement = null;
@@ -141,11 +125,6 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         if (element.classList.contains("hover"))
             return;
 
-        // Ignore movement within the same matching element.
-        if (event.relatedTarget instanceof Node &&
-            overelement.contains(event.relatedTarget))
-            return;
-
         // console.log(code + " pointerout2 " + element + " " + outDelay);
 
         if (pendingEnter === element)
@@ -158,7 +137,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         cancelLeave(element);
 
         const timer = setTimeout(() => {
-            deactivate(element);
+            deactivate(element, event.target);
 
             if (activeElement === element)
                 activeElement = null;

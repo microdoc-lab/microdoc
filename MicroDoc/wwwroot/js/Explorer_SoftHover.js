@@ -41,14 +41,14 @@
             showSectionPreview(element);                                                                // on hover - clone section into overlayPreview layer
         },
         /* outCallback */ element => clearSectionPreview(),                                             // on unhover - remove section preview
-        /* testOverCallback */ null,
+        /* testOverCallback */ (element, target) => !["H1", "H2", "H3"].includes(target.tagName),
         /* testOutCallback */ element => sectionPreview != null && sectionPreview.matches(':hover')     // don't unhover if section preview shown and hovered
     );
 
     enableSoftHover("preview doc", this.element,
         ".overlay-preview.doc section", null, 0, 600,
         /* overCallback */ null,
-        /* outCallback */ element => {
+        /* outCallback */ (element, target) => {
             const section = element.original;
             const cell = section.closest("td");
             const grid = cell.closest(".grid");
@@ -65,14 +65,13 @@
             if (!section.matches(':hover'))
                 section.classList.remove("hover");
 
-            if (!section.matches(':hover')) {
-                // remove section preview if section not hovered
-                clearSectionPreview();
-                return false;
-            }
+            // preserve .hover on Section Preview if section hovered and mouse over Heading
+            if (section.matches(':hover') && ["H1", "H2", "H3"].includes(target.tagName))
+                return true;
 
-            // preserve .hover on original element if section hovered
-            return true;
+            // otherwise - remove section preview (if section not hovered, or mouse not over Heading)
+            clearSectionPreview();
+            return false;
         }
     );
 
