@@ -1,16 +1,9 @@
-﻿using Microsoft.Extensions.Configuration;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using System.Web;
 using System.Runtime.InteropServices;
 
-var configuration = new ConfigurationBuilder()
-    .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: false)
-    .Build();
-
-string MergeExe = configuration["MicroDocCompare:MergeExe"]
-    ?? throw new Exception("MergeExe is not configured.");
+const string MergeExe = "TortoiseGitMerge.exe";
 
 if (args.Length == 0 ||
     !Uri.TryCreate(args[0], UriKind.Absolute, out var uri) ||
