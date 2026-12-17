@@ -7,6 +7,7 @@ set "REPO=https://github.com/microdoc-lab/microdoc"
 set "ROOT=%~dp0.."
 set "ZIP=%~dp0microdoc.zip"
 set "STATUS=%~dp0http-status.txt"
+set "DIR=%ROOT:\=\\%"
 
 echo.
 echo ========================================
@@ -125,7 +126,20 @@ del "%ZIP%" >nul 2>&1
 del "%STATUS%" >nul 2>&1
 
 rem ------------------------------------------------
-rem 5. Start service or application
+rem 5. Register MicroDocCompare
+rem ------------------------------------------------
+
+echo.
+echo Registering MicroDocCompare
+
+call "%~dp0MicroDocCompareRegister.cmd"
+if errorlevel 1 (
+	echo ERROR: Cannot register MicroDocCompare service.
+	goto :ERROR
+)
+
+rem ------------------------------------------------
+rem 6. Start service or application
 rem ------------------------------------------------
 
 echo.
@@ -154,7 +168,7 @@ echo ========================================
 echo  MicroDoc deployment completed!
 echo ========================================
 echo.
-
+pause
 exit /b 0
 
 :ERROR
