@@ -1,5 +1,5 @@
-﻿Doc.prototype.InitEditorCode = function (options) {
-    this.debug('InitEditorCode');
+﻿Doc.prototype.InitViewEditor = function (options) {
+    this.debug('InitViewEditor');
 
     const explorer = this.explorer();
     const docViewer = this.docViewer();
@@ -43,6 +43,9 @@
 
     docViewer.addEventListener("focusin", e => {
         if (e.target.isContentEditable) {
+            if (e.target.cancelSave)
+                return;
+
             explorer.OnDocumentActivated(this);
             explorer.SelectDocument(this.element);
         }
@@ -56,12 +59,15 @@
             if (newSection == p.dataset.content)
                 return;
 
-            p.saveTimer = setTimeout(() => this.SaveContentEditable(p), 100);
+            if (p.saveTimer)
+                clearTimeout(p.saveTimer);
+            p.saveTimer = setTimeout(() => this.SaveContentEditable(p), 200);
+            p.cancelSave = false;
         }
     });
 }
 
-Doc.prototype.behaviors.push(Doc.prototype.InitEditorCode);
+Doc.prototype.behaviors.push(Doc.prototype.InitViewEditor);
 
 Doc.prototype.TurnCodeBlocksContentEditable = function () {
     const domain = this.element.dataset.domain;
@@ -82,7 +88,10 @@ Doc.prototype.TurnCodeBlocksContentEditable = function () {
 }
 
 Doc.prototype.SaveContentEditable = async function (p) {
+    // cancel Save on external signal
     p.saveTimer = null;
+    if (p.cancelSave)
+        return;
 
     const newSection = p.innerText;
 

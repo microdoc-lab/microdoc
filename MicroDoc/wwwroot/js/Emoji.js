@@ -70,8 +70,6 @@
 
         e.preventDefault();
         InsertIntoEditor(emoji);
-
-        console.log("InsertIntoEditor");
     });
 
     // Save the complete emoji collection.
@@ -103,14 +101,13 @@
     function InsertIntoEditor(text) {
         if (!lastEditor?.isConnected) return;
 
-        lastEditor.focus();
-
         if (lastEditor instanceof HTMLTextAreaElement ||
             lastEditor instanceof HTMLInputElement) {
 
             const start = lastSelection?.start ?? lastEditor.value.length;
             const end = lastSelection?.end ?? start;
 
+            lastEditor.focus();
             document.execCommand("insertText", false, text);
         }
         else {
@@ -120,17 +117,18 @@
                 !lastEditor.contains(lastSelection.startContainer))
                 return;
 
+            if (typeof lastEditor.cancelSave !== 'undefined')
+                lastEditor.cancelSave = true;
+
             selection.removeAllRanges();
             selection.addRange(lastSelection);
 
+            lastEditor.focus();
             document.execCommand("insertText", false, text);
 
             lastSelection = selection.rangeCount
                 ? selection.getRangeAt(0).cloneRange()
                 : null;
-
-            if (lastEditor.saveTimer)
-                clearTimeout(lastEditor.saveTimer);
         }
 
         lastEditor.dispatchEvent(new Event("input", {
