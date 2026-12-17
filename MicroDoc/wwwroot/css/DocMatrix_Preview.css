@@ -6,7 +6,6 @@
 /* Section */
 .docmatrix .grid td doc section {
     position: relative;
-    cursor: default;
 }
 
 .docmatrix .grid td doc section:has(h1) { left: 4px; }
@@ -26,9 +25,9 @@
     border: 1px solid transparent;
 }
 
-.docmatrix .grid td doc h1::before { position: absolute; left: -10px; content: '--'; opacity: 0; }
-.docmatrix .grid td doc h2::before { position: absolute; left: -14px; content: '---'; opacity: 0; }
-.docmatrix .grid td doc h3::before { position: absolute; left: -18px; content: '----'; opacity: 0; }
+.docmatrix .grid td doc h1::before { position: absolute; left: -4px; content: '-'; opacity: 0; }
+.docmatrix .grid td doc h2::before { position: absolute; left: -8px; content: '--'; opacity: 0; }
+.docmatrix .grid td doc h3::before { position: absolute; left: -12px; content: '---'; opacity: 0; }
 
 .docmatrix .grid td.misc doc :is(h1, h2, h3) {
     visibility: hidden;
