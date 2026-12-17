@@ -167,7 +167,7 @@
             <input id="emojiPicker" type="text"
                    value="😀🙂😊🤔👍👎❤️⭐✓✗⚠→←↑↓🔴🟢"
                    autocomplete="off" spellcheck="false">
-            <a href="https://unicode.org/emoji/charts/full-emoji-list.html" target="_blank">More Emojis</a>
+            <a href="https://unicode.org/emoji/charts/full-emoji-list.html" target="_blank" data-loc-content="Emoji_More" data-loc-title="Emoji_Help"></a>
         </div>
 
     </footer>
@@ -179,6 +179,7 @@
         InitEmoji();
 
         LocalizeElement(document.querySelector("header"));
+        LocalizeElement(document.querySelector("footer"));
 
         (async function() {
             // setup SignalR connection

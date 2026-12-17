@@ -91,6 +91,9 @@
     Print_PrintImages: "Друкувати зображення",
     Print_Close: "Закрити",
 
+    Emoji_More: "Більше емоджі",
+    Emoji_Help: "Додайте емоджі у цей список, залиште пробіли між Емоджі",
+
     ErrorCode_Exception: "Сталася неочікувана помилка на сервері",
     ErrorCode_DomainNotFound: "Домен не знайдено",
     ErrorCode_DomainDirectoryNotFound: "Папку домена не знайдено",

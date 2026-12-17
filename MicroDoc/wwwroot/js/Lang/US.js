@@ -91,6 +91,9 @@
     Print_PrintImages: "Print Images",
     Print_Close: "Close",
 
+    Emoji_More: "More Emojis",
+    Emoji_Help: "Add Emoji into this list, keep spaces between Emojis",
+
     ErrorCode_Exception: "An unexpected server error occurred",
     ErrorCode_DomainNotFound: "Domain not found",
     ErrorCode_DomainDirectoryNotFound: "Domain directory not found",
