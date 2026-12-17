@@ -7,6 +7,7 @@ namespace MicroDoc.Services
 {
     public class DocCompareTicketService
     {
+        public const string TicketsFolderName = ".tickets";
         private readonly DomainOptions _domainOptions;
 
         public DocCompareTicketService(DomainOptions domainOptions)
@@ -17,7 +18,7 @@ namespace MicroDoc.Services
         public async Task<string> CreateAsync(string domain, string oldContent, string newContent)
         {
             string rootFolder = _domainOptions.Find(domain).RootFolder;
-            string path = Path.Combine(rootFolder, ".tickets");
+            string path = Path.Combine(rootFolder, TicketsFolderName);
 
             if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
@@ -68,7 +69,7 @@ namespace MicroDoc.Services
         public async Task<byte[]> DownloadAsync(string domain, string ticket)
         {
             string rootFolder = _domainOptions.Find(domain).RootFolder;
-            string path = Path.Combine(rootFolder, ".tickets");
+            string path = Path.Combine(rootFolder, TicketsFolderName);
 
             string ticketPath = Path.Combine(path, ticket + ".zip");
 

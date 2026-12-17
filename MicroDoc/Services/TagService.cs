@@ -53,6 +53,9 @@ namespace MicroDoc.Services
                     if (tag == DocChangeService.LogFolderName)
                         continue;
 
+                    if (tag == DocCompareTicketService.TicketsFolderName)
+                        continue;
+
                     var viewTag = view.Tags.FirstOrDefault(t => t.Tag == tag);
 
                     var node = new TagNode
