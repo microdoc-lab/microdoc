@@ -169,11 +169,11 @@ Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex) {
     // put document URL in history
     window.domain.HistoryNavigate(`/${domain}/${documentId}`);
 
-    // store active document
-    this.state.AddCookieDocument(documentId, selectedHeadingIndex);
-
     // swap documents
     if (!this.restoreOpenedDocuments) {
+        // store active document
+        this.state.AddCookieDocument(documentId, selectedHeadingIndex);
+
         const docElement = doc.element;
         const docIndex = Number(docElement.dataset.docindex);
         if (docIndex > 1) {

@@ -172,6 +172,11 @@ Domain.prototype.OpenExplorer = async function (domain, activeDocumentId) {
             await explorer.ActivateDocumentOrLoadAndOpen(doc.id);
         }
 
+        // activate recent document
+        const recentDocumentId = element.explorer.state.GetCookieRecentDocument();
+        if (recentDocumentId && lastDocumentId != recentDocumentId)
+            await explorer.ActivateDocumentOrLoadAndOpen(recentDocumentId);
+
         // activate required document
         if (state.documents.length == 0 || lastDocumentId != activeDocumentId)
             await explorer.ActivateDocumentOrLoadAndOpen(activeDocumentId);
