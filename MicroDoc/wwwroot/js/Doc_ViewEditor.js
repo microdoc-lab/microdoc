@@ -46,7 +46,7 @@
             if (e.target.cancelSave)
                 return;
 
-            explorer.OnDocumentActivated(this);
+            explorer.OnDocumentActivated(this, null, "docViewer.focusin");
             explorer.SelectDocument(this.element);
         }
     });

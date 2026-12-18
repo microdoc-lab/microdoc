@@ -29,7 +29,7 @@
 
         await explorer.HandleDocumentClick(event, true, docViewer);
 
-        explorer.OnDocumentActivated(this);
+        explorer.OnDocumentActivated(this, null, "docViewer.click");
     });
 
     // remove heading selection when user starts selection
@@ -47,7 +47,7 @@
 
         headingIndex = headingIndex ?? 0;
         this.log(`SelectAndScrollViewer domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}`);
-        explorer.OnDocumentActivated(this, headingIndex);
+        explorer.OnDocumentActivated(this, headingIndex, "docViewer.SelectAndScroll");
         explorer.SelectDocument(this.element);
         SelectAndScrollViewer(docViewer, headingIndex);
     };

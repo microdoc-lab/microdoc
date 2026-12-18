@@ -149,13 +149,13 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     }
 }
 
-Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex) {
+Explorer.prototype.OnDocumentActivated = function (doc, selectedHeadingIndex, source) {
     // capture document context
     const domain = doc.element.dataset.domain;
     const documentId = doc.element.dataset.id;
     const tagpath = DocParser.DocPath(documentId);
 
-    this.log(`OnDocumentActivated documentId: ${documentId}`);
+    this.log(`OnDocumentActivated documentId: ${documentId}, selectedHeadingIndex: ${selectedHeadingIndex}, source: ${source}`);
 
     const mode = doc.element.getAttribute("mode");
 

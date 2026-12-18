@@ -33,14 +33,14 @@
 
         headingIndex = headingIndex ?? 0;
         this.log(`SelectAndScrollEditor domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, focus: ${focus}`);
-        explorer.OnDocumentActivated(this, headingIndex);
+        explorer.OnDocumentActivated(this, headingIndex, "txtEditor.SelectAndScroll");
         explorer.SelectDocument(this.element);
         SelectAndScrollEditor(txtEditor, headingIndex, focus);
     }
 
     // activate document when editor got focus
     txtEditor.addEventListener("focus", e => {
-        explorer.OnDocumentActivated(this);
+        explorer.OnDocumentActivated(this, null, "txtEditor.focus");
         explorer.SelectDocument(this.element);
     });
 
