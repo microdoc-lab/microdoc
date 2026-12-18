@@ -7,11 +7,16 @@
 
 ImgPreview.prototype.behaviors.push(ImgPreview.prototype.InitViewer);
 
-ImgPreview.prototype.OpenImagePreview = function (imagePath, imageId, imageSrc) {
+ImgPreview.prototype.OpenImagePreview = function (imgw) {
     if (this.isImagePreviewModalOpened())
         return;
 
+    const img = imgw.querySelector("img");
+
     const domain = this.domain;
+    const imagePath = imgw.dataset.imagepath;
+    const imageId = imgw.dataset.imageid;
+    const imageSrc = img.src;
 
     this.log(`OpenImagePreview domain: ${domain}, imagePath: ${imagePath}`);
 
@@ -29,6 +34,8 @@ ImgPreview.prototype.OpenImagePreview = function (imagePath, imageId, imageSrc) 
     modal.style.display = "flex";
 
     this.explorer().OnImagePreviewDialogOpened(imagePath, imageId);
+
+    this.imgw = imgw;
 }
 
 ImgPreview.prototype.TryCloseImagePreview = function (e) {
@@ -43,7 +50,7 @@ ImgPreview.prototype.TryCloseImagePreview = function (e) {
     return true;
 }
 
-ImgPreview.prototype.ClosePreview = function () {
+ImgPreview.prototype.ClosePreview = async function () {
     this.log("ClosePreview");
 
     if (!this.isImagePreviewModalOpened())
@@ -56,5 +63,15 @@ ImgPreview.prototype.ClosePreview = function () {
     modal.style.display = "none";
 
     // activate recent document
-    this.explorer().ActivateRecentDocument();
+    await this.explorer().ActivateRecentDocument();
+
+    // restore selection on image wrapper
+    const imgw = this.imgw;
+
+    this.explorer().HandleDocumentClick({ target: imgw }, true);
+    // unhover image
+    imgw.cancelHover = true;
+    pointeroutRaise(imgw);
+
+    this.imgw = null;
 }

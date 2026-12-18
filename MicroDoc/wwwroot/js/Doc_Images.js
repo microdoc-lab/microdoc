@@ -98,16 +98,12 @@
         if (!imgw)
             return;
 
-        const img = imgw.querySelector("img");
-        if (!img)
-            return;
-
-        const imagePath = imgw.dataset.imagepath;
-        const imageId = imgw.dataset.imageid;
-        const imageSrc = img.src;
-
+        // unhover image
+        imgw.cancelHover = true;
         pointeroutRaise(imgw);
-        this.explorer().imgPreview().OpenImagePreview(imagePath, imageId, imageSrc);
+
+        // OpenImagePreview
+        this.explorer().imgPreview().OpenImagePreview(imgw);
     });
 }
 

@@ -206,7 +206,13 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
                 imageWrapper.classList.add('selected');
 
                 // notify SoftHover to show image preview
-                pointeroverRaise(imageWrapper);
+                imageWrapper.cancelHover = false;
+                setTimeout(() => {
+                    if (imageWrapper.cancelHover)
+                        return;
+
+                    pointeroverRaise(imageWrapper);
+                }, 200);
             }
             return false;
         }
@@ -234,6 +240,10 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
                 const headingText = heading.textContent;
 
                 this.log(`SelectHeading domain: ${domain}, documentId: ${documentId}, headingText: ${headingText}`);
+
+                // unselect all images
+                container.querySelectorAll("imgw").forEach(imgw => imgw.classList.remove('selected'));
+
                 // select heading
                 SelectElement(heading);
 

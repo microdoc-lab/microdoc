@@ -48,7 +48,7 @@ Explorer.prototype.behaviors.push(Explorer.prototype.InitNavigation);
 
 Explorer.prototype.ActivateRecentDocument = async function () {
     var activeDocumentId = this.state.GetCookieRecentDocument();
-    this.ActivateDocumentOrLoadAndOpen(activeDocumentId);
+    await this.ActivateDocumentOrLoadAndOpen(activeDocumentId);
 }
 
 Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
@@ -101,12 +101,15 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     if (isPreview) {
         const imgw = this.element.querySelector(`.overlay > .doc .viewer imgw[data-imageid="${documentId}"]`);
         if (imgw) {
-            const img = imgw.querySelector("img");
+            // select image
+            imgw.click();
 
-            const imagePath = imgw.dataset.imagepath;
-            const imageSrc = img.src;
+            // unhover image
+            imgw.cancelHover = true;
+            pointeroutRaise(imgw);
 
-            imgPreview.OpenImagePreview(imagePath, documentId, imageSrc);
+            // OpenImagePreview
+            imgPreview.OpenImagePreview(imgw);
             return;
         }
     }

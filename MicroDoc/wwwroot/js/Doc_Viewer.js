@@ -128,7 +128,7 @@ function GetSelectedHeadingIndex(viewer) {
     if (!viewer.contains(range.commonAncestorContainer))
         return -1;
 
-    const headings = [...viewer.querySelectorAll("h1, h2, h3")];
+    const headings = [...viewer.querySelectorAll("section")];
 
     for (let i = 0; i < headings.length; i++) {
         if (range.intersectsNode(headings[i]))
