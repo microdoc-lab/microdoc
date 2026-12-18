@@ -45,6 +45,7 @@
         const domain = this.element.dataset.domain;
         const documentId = this.element.dataset.id;
 
+        headingIndex = headingIndex ?? 0;
         this.log(`SelectAndScrollViewer domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}`);
         explorer.OnDocumentActivated(this, headingIndex);
         explorer.SelectDocument(this.element);

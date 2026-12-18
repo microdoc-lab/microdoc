@@ -166,6 +166,9 @@ Explorer.prototype.HandleDocumentClick = async function (event, select, containe
     if (link && link.dataset.document) {
         event.preventDefault();
 
+        // select link
+        SelectElement(link);
+
         // obtain document properties
         const href = link.getAttribute("href");
         const data = DocParser.ParseLinkHref(href);

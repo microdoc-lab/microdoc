@@ -31,6 +31,7 @@
         const domain = this.element.dataset.domain;
         const documentId = this.element.dataset.id;
 
+        headingIndex = headingIndex ?? 0;
         this.log(`SelectAndScrollEditor domain: ${domain}, documentId: ${documentId}, headingIndex: ${headingIndex}, focus: ${focus}`);
         explorer.OnDocumentActivated(this, headingIndex);
         explorer.SelectDocument(this.element);
@@ -60,6 +61,8 @@ Doc.prototype.behaviors.push(Doc.prototype.InitEditor);
 
 // Static functions
 function SelectAndScrollEditor(editor, headingIndex, focus = true) {
+    headingIndex = headingIndex ?? 0;
+
     // move cursor to clicked Header position
     if (headingIndex >= 0) {
         // determine cursor position of heading; move cursor to this position
