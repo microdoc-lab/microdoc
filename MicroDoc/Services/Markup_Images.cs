@@ -37,10 +37,11 @@
                 parsedDocumentId = DocumentParser.GetDocumentId(tags, parsedDocument + ".txt");
 
             var imageLink = DocumentParser.GetImagePath(parsedDocumentId, parsedImageName);
+            var imageId = DocumentParser.GetImageId(parsedDocumentId, parsedImageName);
             var onlyName = Path.GetFileNameWithoutExtension(parsedImageName);
             var version = _docService.GetImageFileVersion(_domain, parsedDocumentId, parsedImageName);
 
-            html.Append($"<imgw data-imagepath=\"{imageLink}\" title=\"{onlyName}\">")
+            html.Append($"<imgw data-imagepath=\"{imageLink}\" data-imageid=\"{imageId}\" title=\"{onlyName}\">")
                 .Append("<imgc>")
                 .Append($"<img src=\"/Home/Image?domain={_domain}&documentId={parsedDocumentId}&imageName={parsedImageName}&v={version}\">")
                 .Append("</imgc>")

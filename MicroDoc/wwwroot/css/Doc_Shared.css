@@ -147,6 +147,7 @@
 
 .doc gallery imgw.hover img {
     transform: scale(15);
+    z-index: 1;
 }
 
 .img-preview {

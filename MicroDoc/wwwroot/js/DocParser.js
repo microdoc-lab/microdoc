@@ -114,6 +114,14 @@ DocParser.IsDocPrint = function (documentId) {
     return { documentId, isDeep, isPrint };
 }
 
+DocParser.IsImagePreview = function (documentId) {
+    const isPreview = documentId.endsWith(".preview");
+    if (isPreview)
+        documentId = documentId.slice(0, -".preview".length);
+
+    return { documentId, isPreview };
+}
+
 DocParser.ParseLinkHref = function (href) {
     var parts = href.split('/');
     if (href.startsWith("/")) {

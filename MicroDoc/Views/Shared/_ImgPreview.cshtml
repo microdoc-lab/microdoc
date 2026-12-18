@@ -1,0 +1,35 @@
+﻿@model ImgPreviewViewModel
+
+@if (string.IsNullOrWhiteSpace(Model.Id))
+{
+    throw new ArgumentNullException();
+}
+
+<div id="@Model.Id" class="imgPreview">
+    <div class="toolbar">
+        <span class="title"></span>
+        <button class="icon-button close r" onclick='document.getElementById("@Model.Id").imgPreview.ClosePreview()' data-loc-title="ImgPreview_Close">
+            <img src="/icons/Close.png">
+        </button>
+    </div>
+    <img class="img" />
+</div>
+
+<script>
+    (function() {
+        const container = document.getElementById("@Html.Raw(Model.Id)");
+        if (!container) return;
+
+        var options = window["@Html.Raw(Model.Id)" + "Options"]
+		if (!options)
+			window["@Html.Raw(Model.Id)" + "Options"] = options = {};
+
+        const imgPreview = GetInstanceOrCreate(container.parentElement, () => new ImgPreview(container, options));
+        imgPreview.domain = "@Html.Raw(Model.Domain.Name)";
+
+        imgPreview.UpdateElement(container);
+        imgPreview.InitBehaviors();
+
+        LocalizeElement(container.querySelector(".toolbar"));
+    })();
+</script>

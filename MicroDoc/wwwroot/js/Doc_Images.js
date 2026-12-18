@@ -92,6 +92,23 @@
             "end"
         );
     }
+
+    docViewer.addEventListener("dblclick", e => {
+        const imgw = e.target.closest("imgw");
+        if (!imgw)
+            return;
+
+        const img = imgw.querySelector("img");
+        if (!img)
+            return;
+
+        const imagePath = imgw.dataset.imagepath;
+        const imageId = imgw.dataset.imageid;
+        const imageSrc = img.src;
+
+        pointeroutRaise(imgw);
+        this.explorer().imgPreview().OpenImagePreview(imagePath, imageId, imageSrc);
+    });
 }
 
 Doc.prototype.behaviors.push(Doc.prototype.InitImages);

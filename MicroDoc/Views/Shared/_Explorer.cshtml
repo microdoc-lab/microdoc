@@ -53,6 +53,10 @@
         @await Html.PartialAsync("_DocPrint", Model.DocPrint)
     </div>
 
+    <div class="image-preview-modal">
+        @await Html.PartialAsync("_ImgPreview", Model.ImgPreview)
+    </div>
+
     <div style="display:none;">
         @await Html.PartialAsync("_Doc", Model.TemplateDoc)
     </div>
@@ -73,6 +77,7 @@
         explorer.tagTreeId = "@Html.Raw(Model.TagTree.Id)";
         explorer.docMatrixId = "@Html.Raw(Model.DocMatrix.Id)";
         explorer.docPrintId = "@Html.Raw(Model.DocPrint.Id)";
+        explorer.imgPreviewId = "@Html.Raw(Model.ImgPreview.Id)";
         explorer.templateDocId = "@Html.Raw(Model.TemplateDoc.Id)";
         explorer.loadDeepLevels = @Model.DocMatrix.LoadDeepLevels.ToString().ToLower();
         

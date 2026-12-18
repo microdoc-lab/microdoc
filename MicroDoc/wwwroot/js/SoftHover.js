@@ -64,11 +64,17 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
             cancelEnter();
             pendingEnter = element;
 
+            if (event.custom) {
+                activate(element, event.target);
+                pendingEnter = null;
+                return;
+            }
+
             enterTimer = setTimeout(() => {
                 activate(element, event.target);
-                enterTimer = null;
                 pendingEnter = null;
-            }, event.custom ? 0 : overDelay);
+                enterTimer = null;
+            }, overDelay);
         }
     });
 
@@ -84,7 +90,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
         if (testOutCallback && testOutCallback(element, event.target))
             return;
 
-        // console.log(code + " pointerout " + element + " " + outDelay);
+        // console.log(code + " pointerout " + element + " " + outDelay + " " + event.custom);
 
         if (pendingEnter === element)
             cancelEnter();
@@ -95,6 +101,15 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
 
         cancelLeave(element);
 
+        if (event.custom) {
+            deactivate(element, event.target);
+
+            if (activeElement === element)
+                activeElement = null;
+
+            return;
+        }
+
         const timer = setTimeout(() => {
             deactivate(element, event.target);
 
@@ -102,7 +117,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
                 activeElement = null;
 
             leaveTimers.delete(element);
-        }, event.custom ? 0 : outDelay);
+        }, outDelay);
 
         leaveTimers.set(element, timer);
     });
@@ -136,6 +151,15 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
 
         cancelLeave(element);
 
+        if (event.custom) {
+            deactivate(element, event.target);
+
+            if (activeElement === element)
+                activeElement = null;
+
+            return;
+        }
+
         const timer = setTimeout(() => {
             deactivate(element, event.target);
 
@@ -143,7 +167,7 @@ function enableSoftHover(code, container, overselector, outselector, overDelay =
                 activeElement = null;
 
             leaveTimers.delete(element);
-        }, event.custom ? 0 : outDelay);
+        }, outDelay);
 
         leaveTimers.set(element, timer);
     });

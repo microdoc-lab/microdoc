@@ -56,6 +56,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
 
     var docMatrix = this.docMatrix();
     var docPrint = this.docPrint();
+    var imgPreview = this.imgPreview();
 
     if (docPrint.isPrintModalOpened() && !docPrint.isPrintModalBackground())
         docPrint.ClosePrint();
@@ -90,8 +91,24 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
             docMatrix.Search(filter);
         }
 
-        await docPrint.OpenPrintColumn(document);
+        docPrint.OpenPrintColumn(document);
         return;
+    }
+
+    ({ documentId, isPreview } = DocParser.IsImagePreview(documentId));
+
+    // try open image preview dialog
+    if (isPreview) {
+        const imgw = this.element.querySelector(`.overlay > .doc .viewer imgw[data-imageid="${documentId}"]`);
+        if (imgw) {
+            const img = imgw.querySelector("img");
+
+            const imagePath = imgw.dataset.imagepath;
+            const imageSrc = img.src;
+
+            imgPreview.OpenImagePreview(imagePath, documentId, imageSrc);
+            return;
+        }
     }
 
     var selectedHeadingIndex = this.state.GetCookieDocumentHeadingIndex(documentId);
@@ -125,7 +142,7 @@ Explorer.prototype.ActivateDocumentOrLoadAndOpen = async function (documentId) {
     if (isPrint) {
         docElement = this.docElement(this.domain, documentId);
         if (docElement)
-            await docPrint.OpenPrintDocument(docElement);
+            docPrint.OpenPrintDocument(docElement);
     }
 }
 
@@ -197,6 +214,17 @@ Explorer.prototype.OnDocumentPrintDialogOpened = function (doc) {
 
     // put document URL in history
     window.domain.HistoryNavigate(`/${domain}/${documentId}.print`);
+}
+
+Explorer.prototype.OnImagePreviewDialogOpened = function (imagePath, imageId) {
+    // capture document context
+    const domain = this.domain;
+
+    // update document title
+    document.title = `${domain} ${imagePath} preview`;
+
+    // put document URL in history
+    window.domain.HistoryNavigate(`/${domain}/${imageId}.preview`);
 }
 
 Explorer.prototype.OnDocumentEditorSelectionChanged = function (doc) {

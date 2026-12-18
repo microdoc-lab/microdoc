@@ -13,6 +13,7 @@ namespace MicroDoc.Models
                 TagTree.Id = Id + "TagTree";
                 DocMatrix.Id = Id + "DocMatrix";
                 DocPrint.Id = Id + "DocPrint";
+                ImgPreview.Id = Id + "ImgPreview";
                 TemplateDoc.Id = Id + "TemplateDoc";
             }
         }
@@ -21,7 +22,7 @@ namespace MicroDoc.Models
         public DomainOptions.Domain Domain 
         {
             get => _Domain;
-            set { _Domain = TagTree.Domain = DocMatrix.Domain = DocPrint.Domain = TemplateDoc.Domain = value; }
+            set { _Domain = TagTree.Domain = DocMatrix.Domain = DocPrint.Domain = ImgPreview.Domain = TemplateDoc.Domain = value; }
         }
 
         private string _SelectedTag;
@@ -34,6 +35,7 @@ namespace MicroDoc.Models
         public TagTreeViewModel TagTree { get; set; } = new();
         public DocMatrixViewModel DocMatrix { get; set; } = new();
         public DocPrintViewModel DocPrint { get; set; } = new();
+        public ImgPreviewViewModel ImgPreview { get; set; } = new();
         public DocViewModel TemplateDoc { get; set; } = new();
     }
 }

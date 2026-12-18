@@ -1,0 +1,45 @@
+﻿.imgPreview {
+    position: relative;
+    width: 210mm;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding: 50px;
+    
+    --color: var(--doc-background);
+    --opacity: 80%;
+    background: color-mix(in srgb, var(--color) var(--opacity), transparent);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.imgPreview .img {
+    display: block;
+    max-width: 210mm;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    outline: 1px solid gray;
+}
+
+/* Toolbar */
+.imgPreview .toolbar {
+    position: absolute;
+    right: 18px;
+    top: 0px;
+}
+
+/* Window title */
+.imgPreview .toolbar .title {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0px 3px;
+    font-size: smaller;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

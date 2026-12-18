@@ -60,6 +60,10 @@
             if (explorer.docPrint().TryClosePrintPreview(e))
                 return;
 
+            // try close image preview
+            if (explorer.imgPreview().TryCloseImagePreview(e))
+                return;
+
             // try close soft-hover elements
             if (explorer.TryCloseSoftHover(e))
                 return;
