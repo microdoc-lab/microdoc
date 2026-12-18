@@ -21,6 +21,9 @@ It is recommended to have no more than 4-6 images in single Gallery.
 ## Select Image
 Mouse click image to select image.
 
+## Preview Image
+Double-click image to open image preview in popup.
+
 ## Copy Image path
 Select Image and press Ctrl+C - image path will be copied to clipboard in form:
 `[Doc] [Markup] [Images] vision+ImageGallery.png`
