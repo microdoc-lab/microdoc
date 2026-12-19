@@ -18,6 +18,7 @@ namespace MicroDoc.Services
             ".webp",
             ".gif",
             ".svg",
+            ".puml",
         };
 
         private readonly DomainOptions _domainOptions;

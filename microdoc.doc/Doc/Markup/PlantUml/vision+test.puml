@@ -1,0 +1,19 @@
+@startuml
+
+
+title MicroDoc - Example Architecture
+
+actor User
+
+package MicroDoc {
+    [Document Parser] as Parser
+    [Diagram Renderer] as Renderer
+    database "Document Storage" as Storage
+}
+
+User --> Parser : Open document
+Parser --> Storage : Read document
+Parser --> Renderer : Render diagram
+Renderer --> User : SVG
+
+@enduml

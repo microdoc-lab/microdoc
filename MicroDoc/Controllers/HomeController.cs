@@ -10,9 +10,7 @@ using Microsoft.Extensions.Options;
 using System.Diagnostics;
 using System.Net;
 using System.Security.Claims;
-using YamlDotNet.Core;
 using static MicroDoc.Services.DocumentParser;
-using static MicroDoc.Services.DomainOptions;
 
 namespace MicroDoc.Controllers
 {
@@ -589,7 +587,7 @@ namespace MicroDoc.Controllers
         private const int MaxThumbDimension = 300;
 
         [Authorize]
-        public IActionResult Image(string domain, string documentId, string imageName, int? thumbDimension = null)
+        public async Task<IActionResult> Image(string domain, string documentId, string imageName, int? thumbDimension = null)
         {
             if (!User.IsInRole(_domainOptions, "r", domain, documentId))
                 return Forbid();
@@ -619,15 +617,53 @@ namespace MicroDoc.Controllers
             if (status != ErrorCode.Ok)
                 return Error(status);
 
-            var contentType = Path.GetExtension(filePath).ToLowerInvariant() switch
+            var extension = Path.GetExtension(filePath).ToLowerInvariant();
+            var contentType = extension switch
             {
                 ".jpg" or ".jpeg" => "image/jpeg",
                 ".png" => "image/png",
                 ".webp" => "image/webp",
                 ".gif" => "image/gif",
                 ".svg" => "image/svg+xml",
+                ".puml" => "image/svg+xml",
                 _ => "application/octet-stream"
             };
+
+            if (extension == ".puml") {
+                string javaHome = Environment.GetEnvironmentVariable("JAVA_HOME")
+                    ?? throw new Exception("JAVA_HOME is not configured");
+
+                string javaPath = Path.Combine(javaHome, "bin", "java.exe");
+                string jarPath = Path.Combine(AppContext.BaseDirectory, "plantuml.jar");
+
+                var startInfo = new ProcessStartInfo
+                {
+                    FileName = javaPath,
+                    Arguments = $"-jar \"{jarPath}\" -tsvg \"{filePath}\"",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+
+                using var process = Process.Start(startInfo);
+
+                string error = await process.StandardError.ReadToEndAsync();
+
+                await process.WaitForExitAsync();
+
+                if (process.ExitCode != 0)
+                {
+                    _logger.LogError("plantuml.jar error: " + error);
+                    return Error(ErrorCode.Exception);
+                }
+
+                string svgPath = Path.ChangeExtension(filePath, ".svg");
+
+                Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+
+                return PhysicalFile(svgPath, "image/svg+xml");
+            }
 
             Response.Headers.CacheControl = "public, max-age=31536000, immutable";
 

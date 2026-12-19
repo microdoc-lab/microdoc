@@ -1,0 +1,11 @@
+# Upload PlantUML diagram
+To upload diagram into document library:
+
+- create .puml file on disc, put diagram code in it
+- copy .puml file to clipboard
+- press Ctrl+V in Document Editor
+- type diagram title
+After that diagram will be uploaded and stored in document library.
+Also diagram reference will be included into document markup:
+/image:test.puml
+`/image:test.puml`

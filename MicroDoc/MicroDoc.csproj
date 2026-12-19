@@ -42,5 +42,13 @@
     </Content>
     <Content Include="DomainOptions.template.ini" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+
+	<ItemGroup>
+		<Content Include="..\Tools\plantuml-mit-1.2026.10.jar" Link="plantuml-mit-1.2026.10.jar">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+			<TargetPath>plantuml.jar</TargetPath>
+		</Content>
+	</ItemGroup>
   
 </Project>
