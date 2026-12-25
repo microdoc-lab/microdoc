@@ -39,20 +39,26 @@ namespace MicroDoc.Services
             // Bold: **text**
             text = Regex.Replace(
                 text,
-                @"(?<!\w)\*\*(.+?)\*\*(?!\w)",
-                "<b>$1</b>");
+                @"(?<!\w)\*\*((?:\\\*|[^*\r\n])+?)\*\*(?!\w)",
+                m => "<b>" + m.Groups[1].Value.Replace("\\*", "*") + "</b>");
 
-            // Underline: _text_
+            // Underline: __text__
             text = Regex.Replace(
                 text,
-                @"(?<!\w)__(.+?)__(?!\w)",
-                "<u>$1</u>");
+                @"(?<!\w)__((?:\\_|[^_\r\n])+?)__(?!\w)",
+                m => "<u>" + m.Groups[1].Value.Replace("\\_", "_") + "</u>");
 
-            // Status: /status/
+            // Status: _STATUS_
             text = Regex.Replace(
                 text,
-                @"(?<![\w/:])/([^/\s]+)/(?![\w/])",
-                "<status class=\"$1\">$1</status>");
+                @"(?<![\w/:])_([A-Z]+)_(?![\w/])",
+                "<i class=\"status $1\">$1</i>");
+
+            // Italic: _text_
+            text = Regex.Replace(
+                text,
+                @"(?<![\w/:])_((?:\\_|[^_\r\n])+?)_(?![\w/])",
+                m => "<i>" + m.Groups[1].Value.Replace("\\_", "_") + "</i>");
 
             // /link:[tag] [tag] document.txt
             text = FormatLinks(text);

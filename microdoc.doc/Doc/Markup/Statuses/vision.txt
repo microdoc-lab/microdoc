@@ -1,5 +1,5 @@
 # Statuses
-- wrap text in slashes (/): /TODO/
-- /HAVE/
-- /HE/
-- /ME/
+- wrap uppercase WORD in single-underscores (_): _TODO_
+- _HAVE_
+- _HE_
+- _ME_

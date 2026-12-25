@@ -5,7 +5,7 @@
 
     // set bold with ctrl+b
     txtEditor.addEventListener("keydown", e => {
-        if (!e.ctrlKey || e.code !== "KeyB" && e.code !== "KeyU")
+        if (!e.ctrlKey || e.code !== "KeyB" && e.code !== "KeyU" && e.code !== "KeyI")
             return;
 
         e.preventDefault();
@@ -14,6 +14,7 @@
         switch (e.code) {
             case "KeyB": char = "**"; break;
             case "KeyU": char = "__"; break;
+            case "KeyI": char = "_"; break;
         }
 
         let start = txtEditor.selectionStart;
@@ -41,12 +42,12 @@
         let replacement;
         let selectionLength;
 
-        if (trimmed.length >= 2 &&
+        if (trimmed.length >= char.length * 2 &&
             trimmed.startsWith(char) &&
             trimmed.endsWith(char)) {
 
             // Already bold: remove the surrounding stars.
-            replacement = trimmed.slice(2, -2);
+            replacement = trimmed.slice(char.length, -char.length);
             selectionLength = replacement.length;
         } else {
             // Not bold: add surrounding stars.

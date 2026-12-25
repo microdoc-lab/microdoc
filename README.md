@@ -143,8 +143,9 @@ Users:
 Documents are relatively small, and there is no WYSIWYG editor at the moment. 
 Document editor is a plain textarea, document markup supports following features:
 - Tab, Shift+Tab to indent text
-- bold (enclose text in 2-stars, Ctrl+B )
-- underline (enclose text in 2-underscores, Ctrl+U )
+- bold (enclose text in 2-stars, Ctrl+B)
+- underline (enclose text in 2-underscores, Ctrl+U)
+- italic (enclose text in 1-underscores, Ctrl+I)
 - code line (enclose text in backticks, \\` to escape backtick)
 - headings h1/h2/h3 (prefix #/##/###+space)
 - document sections (heading and content until next heading/end-of-document is a document sections)
@@ -154,7 +155,7 @@ Document editor is a plain textarea, document markup supports following features
 - tables (| cell 1 | cell2 | cell3 | cell4 and 5 || last cell | - start and end the row with |, separate cells with |, add more ||| to colspan)
 - images (copy image to clipboard, paste into document editor, type image name)
 - image gallery (paste several images successively)
-- statuses (/TODO/ text between slashes)
+- statuses (_TODO_ upper-case WORD between single underscores)
 - code/note/example block (start paragraph with /code: /note: /example:)
 - code/note/example section (start heading with # /code: # /note: # /example:)
 - encode # inside code block (to avoid parser to start new section encode beginning hash sign /#)

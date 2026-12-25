@@ -6,6 +6,10 @@
 - select text, press Ctrl+U
 - wrap text in 2 underscores (`__`): __underlined text__
 
+# Italic text
+- select text, press Ctrl+I
+- wrap text in 1 underscores (`_`): _italic text_
+
 # Code line
 - wrap text in backquotes (`\``): `code line`
 

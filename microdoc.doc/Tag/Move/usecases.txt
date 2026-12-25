@@ -9,17 +9,17 @@
 ! move `[test] [a]` to `[root]`	!> `[a]` selected; `[test]` collapsed !
 
 ## Move Selected Collapsed Tag with Nested Tags
-! /HAVE/ `[test] [a] [b]`		!
+! _HAVE_ `[test] [a] [b]`		!
 ! select `[test] [a]`			!
 ! move `[test] [a]` to `[root]`	!> `[a]` selected; `[a]` collapsed; `[test]` collapsed !
 
 ## Move Selected Expanded Tag with Nested Tags
-! /HAVE/ `[test] [a] [b]`		!
+! _HAVE_ `[test] [a] [b]`		!
 ! select & Expand `[test] [a]`	!
 ! move `[test] [a]` to `[root]`	!> `[a]` selected; `[a]` expanded; `[test]` collapsed !
 
 ## Move Expanded Tag with Selected Nested Tag
-! /HAVE/ `[test] [a] [b]`		!
+! _HAVE_ `[test] [a] [b]`		!
 ! expand `[test] [a]`			!
 ! select `[test] [a] [b]`		!
 ! move `[test] [a]` to `[root]`	!> `[a] [b]` selected; `[a]` expanded; `[test]` collapsed !

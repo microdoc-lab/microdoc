@@ -18,7 +18,7 @@ Document Version determined by log file with highest version in filename
 ## Enable Tracking in Domain Options
 - `TrackDocChanges: true`
 
-## View Document Changes History /NEW/ /TODO/
+## View Document Changes History _NEW_ _TODO_
 - in Document Toolbar press **History** button
 - Changes History is opened as regular document in overlay (**.log** extension)
   - `[Doc] [Changes] vision.log`
