@@ -12,8 +12,8 @@
 
         var char;
         switch (e.code) {
-            case "KeyB": char = "*"; break;
-            case "KeyU": char = "_"; break;
+            case "KeyB": char = "**"; break;
+            case "KeyU": char = "__"; break;
         }
 
         let start = txtEditor.selectionStart;
@@ -46,7 +46,7 @@
             trimmed.endsWith(char)) {
 
             // Already bold: remove the surrounding stars.
-            replacement = trimmed.slice(1, -1);
+            replacement = trimmed.slice(2, -2);
             selectionLength = replacement.length;
         } else {
             // Not bold: add surrounding stars.

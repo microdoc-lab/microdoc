@@ -25,27 +25,27 @@ namespace MicroDoc.Services
             // Code: `text`
             text = Regex.Replace(
                 text,
-                @"(?<!\w)`([^`\r\n]+)`(?!\w)",
-                "<code>$1</code>");
+                @"(?<!\w)`((?:\\`|[^`\r\n])+)`(?!\w)",
+                m => "<code spellcheck=\"false\">" + m.Groups[1].Value.Replace("\\`", "`") + "</code>");
 
             // protect <code> blocks
             var codeBlocks = new List<string>();
-            text = Regex.Replace(text, @"<code>.*?</code>", m =>
+            text = Regex.Replace(text, "<code spellcheck=\"false\">.*?</code>", m =>
             {
                 codeBlocks.Add(m.Value);
                 return $"{{CODE{codeBlocks.Count - 1}}}";
             }, RegexOptions.Singleline);
 
-            // Bold: *text*
+            // Bold: **text**
             text = Regex.Replace(
                 text,
-                @"(?<!\w)\*([^*\r\n]+)\*(?!\w)",
-                "<strong>$1</strong>");
+                @"(?<!\w)\*\*(.+?)\*\*(?!\w)",
+                "<b>$1</b>");
 
             // Underline: _text_
             text = Regex.Replace(
                 text,
-                @"(?<!\w)_([^_\r\n]+)_(?!\w)",
+                @"(?<!\w)__(.+?)__(?!\w)",
                 "<u>$1</u>");
 
             // Status: /status/

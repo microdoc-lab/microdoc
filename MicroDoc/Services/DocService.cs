@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using System.Threading.Channels;
 
 namespace MicroDoc.Services
 {
@@ -7,7 +6,8 @@ namespace MicroDoc.Services
     {
         private static readonly string[] ServiceExtensions =
         { 
-            ".ini"
+            ".ini",
+            ".ps1",
         };
 
         private static readonly string[] ImageExtensions =

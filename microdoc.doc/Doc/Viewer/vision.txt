@@ -1,5 +1,5 @@
 # Document Viewer
-Click on Document Matrix cell opens cell document in a *view mode*.
+Click on Document Matrix cell opens cell document in a **view mode**.
 Document is opened in Document Viewer.
 
 ## Toolbar
@@ -31,7 +31,7 @@ To select Heading:
 ### Copy Heading
 Select Heading and press Ctrl+C - heading text is copied to clipboard in form:
 `[Doc] [Matrix] Browse Tags`
-This form is useful for *Git commits*.
+This form is useful for **Git commits**.
 
 ## Render Markup HTML
 While the document content is written in simplified Markup, Document Viewer renders the document as HTML.

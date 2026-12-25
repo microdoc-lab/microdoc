@@ -1,7 +1,7 @@
 # Document Editor
 Document content is edited in plain-text editor using simplified Markup.
 To open document in edit mode:
-- *Ctrl+click* on document cell/heading in Document Matrix
+- **Ctrl+click** on document cell/heading in Document Matrix
 - press Toggle View/Edit mode in Document toolbar
 
 ## Scroll to section
@@ -18,7 +18,7 @@ Tab characters are normally accepted in editor.
 Use Tabs to adjust columns in table markup.
 
 ## Save and Close
-Press *Save and Close* button in Document toolbar to save changes and close Document Editor.
+Press **Save and Close** button in Document toolbar to save changes and close Document Editor.
 
 ## Delete Document
-Press *Delete* button in Document toolbar to delete document and close Document Editor.
+Press **Delete** button in Document toolbar to delete document and close Document Editor.

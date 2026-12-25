@@ -31,6 +31,6 @@ Official documentation: https://learn.microsoft.com/en-us/aspnet/core/security/a
 ## /code: Configure our ASP.NET Core server
 // Add the credentials to server configuration appsettings.json:
     "Google": {
-      "ClientId": "YOUR_CLIENT_ID",
-      "ClientSecret": "YOUR_CLIENT_SECRET"
+      "ClientId": "YOUR__CLIENT__ID",
+      "ClientSecret": "YOUR__CLIENT__SECRET"
     }

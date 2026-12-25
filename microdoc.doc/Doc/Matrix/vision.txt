@@ -1,5 +1,5 @@
 # Document Matrix
-Domain Explorer has a Tree View in left part, and a *Document Matrix* in *central part*.
+Domain Explorer has a Tree View in left part, and a **Document Matrix** in **central part**.
 /image:DocMatrix.png
 Browse tags in Tree View - explore related documents in Document Matrix.
 
@@ -29,14 +29,14 @@ If a section of document contains images - image indicator is shown near the hea
 /image:ImageIndicator.png
 
 ## Open Document
-Open document in *view mode* by *mouse click* on cell/heading.
-*Click heading* to open document and *scroll* to corresponding *section*.
+Open document in **view mode** by **mouse click** on cell/heading.
+**Click heading** to open document and **scroll** to corresponding **section**.
 Multiple documents can be opened for view/edit.
-*Ctrl+click* to open document in *edit mode*.
+**Ctrl+click** to open document in **edit mode**.
 
 ## Create Document
 Create new document by mouse click on empty cell.
 No need to specify document name - document is automatically named and placed in tag hierarchy:
-|*[Server] [Security] vision.txt*			| Server\Security\vision.txt		|
-|*[Server] [Security] architecture.txt*	| Server\Security\architecture.txt	|
-|*[Client] [Widgets] usecases.txt*		| Client\Widgets\usecases.txt		|
+|**[Server] [Security] vision.txt**			| Server\Security\vision.txt		|
+|**[Server] [Security] architecture.txt**	| Server\Security\architecture.txt	|
+|**[Client] [Widgets] usecases.txt**		| Client\Widgets\usecases.txt		|

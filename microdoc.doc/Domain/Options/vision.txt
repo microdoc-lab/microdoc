@@ -1,6 +1,6 @@
 # Configuration
 
-Domain *configuration* (options) consists of:
+Domain **configuration** (options) consists of:
 - document types (Document Matrix columns)
 - document colors
 - domain background image
@@ -16,4 +16,4 @@ Edit options text and save it by clicking same Gear button in site header:
 - reload all opened explorer document matrix
 - update domain links
 - warn about missing domains
-  - if there opened explorer and such domain missing in new configuration - warn user with text \n*The following domains are missing: {0}. Page refresh is needed*
+  - if there opened explorer and such domain missing in new configuration - warn user with text \n**The following domains are missing: {0}. Page refresh is needed**

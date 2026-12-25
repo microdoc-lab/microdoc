@@ -1,5 +1,5 @@
 # Browse Tags and Documents
-Domain explorer consists of *Tag Tree* (in left) and *Document Matrix* (in center)
+Domain explorer consists of **Tag Tree** (in left) and **Document Matrix** (in center)
 
 ## Tag Tree
 Tag Tree - displays tags hierarchy in form of expandable tree view
@@ -12,11 +12,11 @@ Tag Tree - displays tags hierarchy in form of expandable tree view
 
 ## Document Matrix
 Document Matrix - displays documents is form of grid (files)
-- _rows_: Tag and it's child Tags
-- _columns_: domain documents (vision, architecture, usecases)
+- __rows__: Tag and it's child Tags
+- __columns__: domain documents (vision, architecture, usecases)
 
 |tag			| design	| schemes 	| diagnostics 	| repair	|
-|*[Car]*		| 		|			|			| 		|
+|**[Car]**		| 		|			|			| 		|
 |* [Engine]	|		|			|			| 		|
 |* [Suspension]|		|			|			| 		|
 |* [Electrics]	|		|			|			| 		|

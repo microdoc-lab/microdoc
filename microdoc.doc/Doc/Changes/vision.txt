@@ -19,8 +19,8 @@ Document Version determined by log file with highest version in filename
 - `TrackDocChanges: true`
 
 ## View Document Changes History /NEW/ /TODO/
-- in Document Toolbar press *History* button
-- Changes History is opened as regular document in overlay (*.log* extension)
+- in Document Toolbar press **History** button
+- Changes History is opened as regular document in overlay (**.log** extension)
   - `[Doc] [Changes] vision.log`
 - can open every document version as regular document
 - can compare opened document version with another one as diff

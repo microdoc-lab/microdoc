@@ -30,7 +30,7 @@ Options object may contain:
 ## Logging functions
 Component defines set of logging functions (debug, info, log, warn, error).
 All functions call corresponding console logging function plus:
-- prefix message with component *class and id*
+- prefix message with component **class and id**
 - localize error codes
 
 ## Partial scripts and Behaviors

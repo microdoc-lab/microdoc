@@ -1,5 +1,5 @@
 # Search Document 
-- press *Search* button in Document Matrix heading column
+- press **Search** button in Document Matrix heading column
   - search in Tag (first) column filters all documents
   - search in Document column filters documents in this column
   - search in Misc (last) column filters documents in Misc column

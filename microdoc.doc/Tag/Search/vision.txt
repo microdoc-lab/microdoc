@@ -1,5 +1,5 @@
 # Search Tag
-- press *Search* button in Tag Tree toolbar
+- press **Search** button in Tag Tree toolbar
 - type search phrase in search textbox
 - Tag Tree is filtered to display tags that contain search phrase
   - search matches highlighted in tree

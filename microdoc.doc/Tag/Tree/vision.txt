@@ -1,5 +1,5 @@
 # Tag Tree view
-Domain Explorer has a *Tree View* in *left part*, and a Document Matrix in central part.
+Domain Explorer has a **Tree View** in **left part**, and a Document Matrix in central part.
 /image:TagTree.png
 
 ## Tree Nodes

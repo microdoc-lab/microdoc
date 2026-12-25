@@ -1,7 +1,7 @@
 # Document Markup
 Document content is written in plain text editor using simple Markup.
 Following elements supported:
-- *Bold* / _Underline_ formatting
+- **Bold** / __Underline__ formatting
 - headings of 1st/2nd/3rd levels
 - paragraphs
 - lists

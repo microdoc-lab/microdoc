@@ -5,15 +5,15 @@ Domain represents document library of a specific subject area. Some examples:
 - car maintenance
 - sport training
 
-Domain *configuration* defines 2 main settings:
-- *document types* - typical documents mandatory for subject area:
-  - _software development_: vision / requirements / architecture / use-cases
-  - _car maintenance_: design / schemes / diagnostics / repair
-  - _sport training_: exercise; preparation; safety rules
-- *users* - domain users and their permissions
-  - _admin_ - can edit domain configuration
-  - _reader_ - can view documents
-  - _writer_ - can edit tags and documents
+Domain **configuration** defines 2 main settings:
+- **document types** - typical documents mandatory for subject area:
+  - __software development__: vision / requirements / architecture / use-cases
+  - __car maintenance__: design / schemes / diagnostics / repair
+  - __sport training__: exercise; preparation; safety rules
+- **users** - domain users and their permissions
+  - __admin__ - can edit domain configuration
+  - __reader__ - can view documents
+  - __writer__ - can edit tags and documents
 
 ## Work with multiple domains
 MicroDoc allows simultaneous work with documents from multiple domains.

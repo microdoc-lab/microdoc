@@ -143,9 +143,9 @@ Users:
 Documents are relatively small, and there is no WYSIWYG editor at the moment. 
 Document editor is a plain textarea, document markup supports following features:
 - Tab, Shift+Tab to indent text
-- bold (enclose text in stars, Ctrl+B )
-- underline (enclose text in underscores, Ctrl+U )
-- code line (enclose text in backticks)
+- bold (enclose text in 2-stars, Ctrl+B )
+- underline (enclose text in 2-underscores, Ctrl+U )
+- code line (enclose text in backticks, \\` to escape backtick)
 - headings h1/h2/h3 (prefix #/##/###+space)
 - document sections (heading and content until next heading/end-of-document is a document sections)
 - paragraphs (text after heading is a paragraph, to start new paragraph put an empty line)

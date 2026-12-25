@@ -1,5 +1,5 @@
 # Format samples
 
-This is *bold* text
-This is _underline_
+This is **bold** text
+This is __underline__
 This is `code fragment`

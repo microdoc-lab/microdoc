@@ -1,13 +1,13 @@
 # Bold text
 - select text, press Ctrl+B
-- wrap text in stars (*): *bold text*
+- wrap text in 2 stars (`**`): **bold text**
 
 # Underlined text
 - select text, press Ctrl+U
-- wrap text in underscores (_): _underlined text_
+- wrap text in 2 underscores (`__`): __underlined text__
 
 # Code line
-- wrap text in backquotes (`): `code line`
+- wrap text in backquotes (`\``): `code line`
 
 # Arrows
 - type `->` to get ->
