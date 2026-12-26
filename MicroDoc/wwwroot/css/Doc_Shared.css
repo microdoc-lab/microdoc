@@ -75,7 +75,7 @@
 }
 
 /* use-cases table */
-.doc[data-document="usecases"] .table td:first-child {
+.doc[data-document="scenarios"] .table td:first-child {
     width: 40%;
 }
 
