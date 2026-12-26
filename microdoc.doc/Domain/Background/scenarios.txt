@@ -1,5 +1,6 @@
-# /code: Domain Background sample
+# Domain Background sample
+/code: // File: DomainOptions.ini
 Domains:
-- Name: microdoc.doc
+/- Name: microdoc.doc
   RootFolder: ~/../microdoc.doc
   Background:  _domain+background.jpg

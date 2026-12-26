@@ -20,7 +20,7 @@ namespace MicroDoc.Services
 
         private StringBuilder html;
         private int lineIndex;
-        private bool isCode => isCodeSection || isCodeParagraph;
+        private bool isCode => isCodeParagraph;
 
         public string ToHtml(string text)
         {
@@ -56,7 +56,7 @@ namespace MicroDoc.Services
                     continue;
                 }
 
-                if (!isCodeSection && string.IsNullOrWhiteSpace(line))
+                if (string.IsNullOrWhiteSpace(line))
                 {
                     EndParagraph();
                     EndList();

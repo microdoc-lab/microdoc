@@ -3,7 +3,6 @@
     public partial class Markup
     {
         private bool sectionStarted = false;
-        private bool isCodeSection = false;
 
         static private (int level, string heading) TryParseHeading(string line)
         {
@@ -28,14 +27,7 @@
         {
             EndSection();
 
-            // parse callout
-            var callout = ExtractCallout(ref heading);
-            callout = ToCssClass(callout);
-            isCodeSection = callout == "code";
-
-            var @class = callout != null ? $" class=\"callout {callout}\" callout=\"({callout})\"" : null;
-
-            html.Append("<section").Append(@class).Append(">")
+            html.Append("<section>")
                 .Append("<h").Append(level).Append(">")
                 .Append(heading)
                 .Append("</h").Append(level).Append(">\n")
@@ -52,7 +44,6 @@
                 html.Append("</content>\n");    // content
                 html.Append("</section>\n");
 
-                isCodeSection = false;
                 sectionStarted = false;
             }
         }

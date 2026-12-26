@@ -1,8 +1,10 @@
-## /code: Allow all users
+## Allow all users
+/code: 
 SimpleLogin: true
 DomainLevelSecurity: false
 
-# /code: Role based security
+# Role based security
+/code: 
 SimpleLogin: false
 DomainLevelSecurity: false
 Users:
@@ -11,7 +13,8 @@ Users:
 - { Email: 'writer@gmail.com',	Roles: rw }
 - { Email: 'reader@gmail.com',	Roles: r }
 
-# /code: Domain level security
+# Domain level security
+/code: 
 SimpleLogin: false
 DomainLevelSecurity: true
 Users:
@@ -19,26 +22,20 @@ Users:
 - { Email: 'admin@gmail.com',	Roles: rwa }
 - { Email: 'writer@gmail.com',	Roles: rw }
 - { Email: 'reader@gmail.com',	Roles: r }
-
-
-
 // microdoc.doc domain roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rwa }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: microdoc.doc, Roles: r }
-
-
 // book.doc domain roles
 - { Email: 'writer@gmail.com',	Domain: test, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: test, Roles: r }
 
-# /code: Document level security
+# Document level security
+/code: 
 Domains:
 - Name: microdoc.doc
   ...
   DocumentLevelSecurity: true
-
-
 SimpleLogin: false
 DomainLevelSecurity: true
 Users:
@@ -46,15 +43,10 @@ Users:
 - { Email: 'admin@gmail.com',	Roles: rwa }
 - { Email: 'writer@gmail.com',	Roles: rw }
 - { Email: 'reader@gmail.com',	Roles: r }
-
-
-
 // microdoc.doc domain roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rwa }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: microdoc.doc, Roles: r }
-
-
 // microdoc.doc document roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rw, Document: '*' }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw, Documents: [ vision, architecture, usecases ] }

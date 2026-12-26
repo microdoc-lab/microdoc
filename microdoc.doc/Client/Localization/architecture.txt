@@ -9,12 +9,16 @@ Call `LocalizeElement` to localize HTML elements for provided element:
 - localize content of HTML node
 - string formatting supported
 
-### /code: Localize element attributes
-// set title attribute to Loc['TagTree_Search']
+### Localize element attributes
+Set title attribute to Loc['TagTree_Search']
+
+/code: 
 data-loc-title="TagTree_Search" 
 
-### /code: Localize element content
-/ set span content to string.format(Loc['Auth_Greeting'], userIdentityName)
+### Localize element content
+Set span content to string.format(Loc['Auth_Greeting'], userIdentityName)
+
+/code: 
 <span data-loc-content="Auth_Greeting" data-loc-content$0="@User.Identity.Name"></span>
 
 ## Localize Errors

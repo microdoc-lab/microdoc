@@ -13,7 +13,7 @@ namespace MicroDoc.Services
             if (paragraph.Length == 0 && paragraphCallout == null) {
 
                 // parse callout
-                var callout = isCodeSection ? "code" : ExtractCallout(ref line);
+                var callout = ExtractCallout(ref line);
                 callout = ToCssClass(callout);
                 isCodeParagraph = callout == "code";
 

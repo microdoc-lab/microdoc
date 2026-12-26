@@ -157,7 +157,6 @@ Document editor is a plain textarea, document markup supports following features
 - image gallery (paste several images successively)
 - statuses (_TODO_ upper-case WORD between single underscores)
 - code/note/example block (start paragraph with /code: /note: /example:)
-- code/note/example section (start heading with # /code: # /note: # /example:)
 - encode # inside code block (to avoid parser to start new section encode beginning hash sign /#)
 - links to documents (/link: [tag] [subtag] document.txt)
 - external links (paste link as is)

@@ -1,5 +1,5 @@
 # Domain Tags samples
-## /example: Software domain tags
+## Software domain tags
 - [Database]
   - [Profiling]
 - [Server]
@@ -9,7 +9,7 @@
   - [Widgets]
   - [Responsiveness]
 
-## /example: Car domain tags
+## Car domain tags
 - [Suspension]
   - [Front]
   - [Rear]
