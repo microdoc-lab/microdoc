@@ -1,53 +1,64 @@
-## Allow all users
-/code: 
+# Allow all users
+```yaml
 SimpleLogin: true
 DomainLevelSecurity: false
+```
 
 # Role based security
-/code: 
+```yaml
 SimpleLogin: false
 DomainLevelSecurity: false
+
+Users:
+// Global roles
+- { Email: 'admin@gmail.com',	Roles: rwa }
+- { Email: 'writer@gmail.com',	Roles: rw }
+- { Email: 'reader@gmail.com',	Roles: r }
+```
+
+# Domain level security
+```yaml
+SimpleLogin: false
+DomainLevelSecurity: true
+
 Users:
 // Global roles
 - { Email: 'admin@gmail.com',	Roles: rwa }
 - { Email: 'writer@gmail.com',	Roles: rw }
 - { Email: 'reader@gmail.com',	Roles: r }
 
-# Domain level security
-/code: 
-SimpleLogin: false
-DomainLevelSecurity: true
-Users:
-// Global roles
-- { Email: 'admin@gmail.com',	Roles: rwa }
-- { Email: 'writer@gmail.com',	Roles: rw }
-- { Email: 'reader@gmail.com',	Roles: r }
 // microdoc.doc domain roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rwa }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: microdoc.doc, Roles: r }
+
 // book.doc domain roles
 - { Email: 'writer@gmail.com',	Domain: test, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: test, Roles: r }
+```
 
 # Document level security
-/code: 
+```yaml
 Domains:
 - Name: microdoc.doc
   ...
   DocumentLevelSecurity: true
 SimpleLogin: false
 DomainLevelSecurity: true
+
 Users:
 // Global roles
 - { Email: 'admin@gmail.com',	Roles: rwa }
 - { Email: 'writer@gmail.com',	Roles: rw }
 - { Email: 'reader@gmail.com',	Roles: r }
+
 // microdoc.doc domain roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rwa }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw }
 - { Email: 'reader@gmail.com',	Domain: microdoc.doc, Roles: r }
+
 // microdoc.doc document roles
 - { Email: 'admin@gmail.com',	Domain: microdoc.doc, Roles: rw, Document: '*' }
 - { Email: 'writer@gmail.com',	Domain: microdoc.doc, Roles: rw, Documents: [ vision, architecture, usecases ] }
 - { Email: 'reader@gmail.com',	Domain: microdoc.doc, Roles: r,  Documents: [ architecture, usecases ] }
+```

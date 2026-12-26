@@ -3,15 +3,18 @@ Cover all protected methods of controller with `[Authorize]` attribute.
 
 ## Domain level security checks
 Use `SecurityExtensions.IsInRole` in all controller methods that has no document context.
-
-/code: if (!User.IsInRole(_domainOptions, "r", domain))
+```csharp
+if (!User.IsInRole(_domainOptions, "r", domain))
 	return Forbid();
+```
 
 ## Document level security checks
 Use `SecurityExtensions.IsInRole` in all controller methods that has document context.
 
-/code: if (!User.IsInRole(_domainOptions, "r", domain, documentId))
+```csharp
+if (!User.IsInRole(_domainOptions, "r", domain, documentId))
 	return Forbid();
+```
 
 ## Simple Login
-/note: SimpleLogin is working only on localhost, and it should be disabled on remote
+[!NOTE] SimpleLogin is working only on localhost, and it should be disabled on remote

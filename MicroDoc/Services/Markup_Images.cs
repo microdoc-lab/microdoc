@@ -6,7 +6,7 @@
 
         private string TryParseImage(string line)
         {
-            if (isCode)
+            if (codeFenceStarted)
                 return null;
 
             if (line.StartsWith("/image:") && line.Length > "/image:".Length)

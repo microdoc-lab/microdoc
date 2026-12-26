@@ -6,7 +6,7 @@
 
         private (int level, string item) TryParseListItem(string line)
         {
-            if (isCode)
+            if (codeFenceStarted)
                 return (-1, null);
 
             int spaces = 0;

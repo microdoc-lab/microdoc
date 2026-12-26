@@ -1,19 +1,21 @@
 # Table sample
-/code:|vision 	| arch 	| test	|
+```markdown
+|vision 	| arch 	| test	|
 |1			|		|		|
 |2			|colspan		||
 |colspan			||		|
-
+```
 | vision 		| arch 	| test	|
 | 1			|		|		|
 | 2			| colspan			||
 | colspan				||		|
 
 ## Row without border
-/code: ! WHEN I do this	! → THEN I see this	!
+```markdown
 ! WHEN I do this	! → THEN I see this	!
 ! WHEN I do this	! → THEN I see this	!
-
+! WHEN I do this	! → THEN I see this	!
+```
 ! WHEN I do this	! → THEN I see this	!
 ! WHEN I do this	! → THEN I see this	!
 ! WHEN I do this	! → THEN I see this	!

@@ -12,14 +12,16 @@ Call `LocalizeElement` to localize HTML elements for provided element:
 ### Localize element attributes
 Set title attribute to Loc['TagTree_Search']
 
-/code: 
+```html
 data-loc-title="TagTree_Search" 
+```
 
 ### Localize element content
 Set span content to string.format(Loc['Auth_Greeting'], userIdentityName)
 
-/code: 
+```html
 <span data-loc-content="Auth_Greeting" data-loc-content$0="@User.Identity.Name"></span>
+```
 
 ## Localize Errors
 Component error logging function automatically localizes error codes.

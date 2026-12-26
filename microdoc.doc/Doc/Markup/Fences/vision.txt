@@ -1,0 +1,13 @@
+# Code Fence Block
+
+To define code block surround text with triple backticks (`\`\`\``)
+Optionally add language right after opening marker (`\`\`\`JavaScript`)
+
+```JavaScript 
+DocMatrix.prototype.behaviors.push(DocMatrix.prototype.InitSearch);
+
+DocMatrix.prototype.ClearSearch = function (searchInput) {
+    searchInput.value = "";
+    this.Search();
+}
+```

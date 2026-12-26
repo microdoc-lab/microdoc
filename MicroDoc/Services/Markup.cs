@@ -20,7 +20,6 @@ namespace MicroDoc.Services
 
         private StringBuilder html;
         private int lineIndex;
-        private bool isCode => isCodeParagraph;
 
         public string ToHtml(string text)
         {
@@ -31,6 +30,8 @@ namespace MicroDoc.Services
             paragraphStart = -1;
             listLevel = -1;
             imageGalleryStarted = false;
+            codeFence = new StringBuilder();
+            codeFenceStarted = false;
             lineIndex = -1;
 
             var lines = text.Replace("\r\n", "\n").Split('\n')
@@ -56,7 +57,7 @@ namespace MicroDoc.Services
                     continue;
                 }
 
-                if (string.IsNullOrWhiteSpace(line))
+                if (!codeFenceStarted && string.IsNullOrWhiteSpace(line))
                 {
                     EndParagraph();
                     EndList();
@@ -101,6 +102,24 @@ namespace MicroDoc.Services
                     continue;
                 }
 
+                var fenceLanguage = TryParseCodeFence(line);
+                if (fenceLanguage != null)
+                {
+                    EndParagraph();
+                    EndList();
+                    EndTable();
+                    EndImageGallery();
+                    EnsureStartSection();
+
+                    StartCodeFence(fenceLanguage);
+                    continue;
+                }
+
+                if (codeFenceStarted)
+                {
+                    StartCodeFence(line);
+                }
+                else
                 {
                     EndList();
                     EndTable();
@@ -116,6 +135,7 @@ namespace MicroDoc.Services
             EndList();
             EndTable();
             EndImageGallery();
+            EndCodeFence();
             EndSection();
 
             return html.ToString();

@@ -4,8 +4,11 @@
     {
         private bool sectionStarted = false;
 
-        static private (int level, string heading) TryParseHeading(string line)
+        private (int level, string heading) TryParseHeading(string line)
         {
+            if (codeFenceStarted)
+                return (0, null);
+
             if (line.StartsWith("### "))
                 return (3, line["### ".Length..]);
 

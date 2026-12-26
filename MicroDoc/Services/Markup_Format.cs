@@ -19,7 +19,7 @@ namespace MicroDoc.Services
 
         private string FormatText(string text)
         {
-            if (isCode)
+            if (codeFenceStarted)
                 return text;
 
             // Code: `text`

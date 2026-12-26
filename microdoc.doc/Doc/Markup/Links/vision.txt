@@ -7,7 +7,7 @@
 Mouse click link to open document.
 Link address can be copied and pasted in browser address bar.
 
-/note: after Tag move links may stop work
+[!NOTE] after Tag move links may stop work
 
 ## Links to another domain
 - prefix link path with domain name like a tag (in square braces)

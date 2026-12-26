@@ -1,6 +1,8 @@
 # Domain Background sample
-/code: // File: DomainOptions.ini
+```yaml
+// File: DomainOptions.ini
 Domains:
 /- Name: microdoc.doc
   RootFolder: ~/../microdoc.doc
   Background:  _domain+background.jpg
+```

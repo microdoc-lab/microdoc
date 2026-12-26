@@ -176,8 +176,7 @@ error {
 }
 
 /* Callouts */
-.doc:not(.preview) section.callout:not(.code),
-.doc p.callout:not(.code) {
+.doc p.callout {
     border: 1px solid #888;
     border-radius: 6px;
     padding: 8px 12px;
@@ -185,26 +184,24 @@ error {
     break-inside: avoid;
 }
 
-.doc:not(.preview) section.callout:not(.code)::before,
-.doc p.callout:not(.code)::before {
+.doc p.callout::before {
     content: attr(callout) ' ';
     color: darkblue;
 }
 
-.print-page .doc:not(.preview) section.callout::before,
 .print-page .doc p.callout::before { content: ''; }
 
 /* Note */
-.doc section.note, 
-.doc p.note { border-left: 4px solid #527da8 !important; }
+.doc p.NOTE { border-left: 4px solid #527da8 !important; }
 
 /* Example */
-.doc section.example, 
-.doc p.example { border-left: 4px solid #72966b !important; }
+.doc p.EXAMPLE { border-left: 4px solid #72966b !important; }
 
 /* Code */
-.doc p.code {
+.doc pre {
+    position: relative;
     padding: 3px 6px 1px 6px;
+    margin-bottom: 6px;
     overflow-x: auto;
 
     color: #d63384;
@@ -219,8 +216,15 @@ error {
     tab-size: 4;
 }
 
-.doc section.code content p {
-    padding-left: 3px;
+.doc pre::after {
+    content: attr(data-language);
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    margin: 0px 5px;
+    color: gray;
+    font-style: italic;
+    font-size: smaller;
 }
 
 .doc code {

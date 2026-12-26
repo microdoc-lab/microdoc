@@ -1,20 +1,9 @@
-# Code Paragraph
-To define whole paragraph as code start the paragraph from **/code: **
-
-/code: code goes here
-
-### Edit Code Parapgraph in Viewer
-Code paragraph is displayed with monospace font. 
-Code paragraph can be edited in View mode to demonstrably preserve tab intervals.
-Click code paragraph and edit it's content.
-Move focus to another element to force changes to save.
-
 ## Note Paragraph
-To define whole paragraph as note start the paragraph from **/note: **
+To define whole paragraph as note start the paragraph from **[!NOTE]**
 
-/note: note goes here
+[!NOTE] note goes here
 
 ## Example Paragraph
-To define whole paragraph as example start the paragraph from **/example: **
+To define whole paragraph as example start the paragraph from **[!EXAMPLE]**
 
-/example: example goes here
+[!EXAMPLE] example goes here

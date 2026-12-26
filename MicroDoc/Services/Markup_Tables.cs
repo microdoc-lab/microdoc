@@ -6,7 +6,7 @@
 
         private string[] ParseTableCells(string line)
         {
-            if (isCode)
+            if (codeFenceStarted)
                 return [];
 
             var parts = line.Split('|', '!');

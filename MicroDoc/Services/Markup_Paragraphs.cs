@@ -7,7 +7,6 @@ namespace MicroDoc.Services
         private StringBuilder paragraph;
         private string paragraphCallout;
         private int paragraphStart;
-        private bool isCodeParagraph;
 
         private void StartParagraph(string line) {
             if (paragraph.Length == 0 && paragraphCallout == null) {
@@ -15,7 +14,6 @@ namespace MicroDoc.Services
                 // parse callout
                 var callout = ExtractCallout(ref line);
                 callout = ToCssClass(callout);
-                isCodeParagraph = callout == "code";
 
                 paragraphCallout = callout;
                 paragraphStart = lineIndex;
@@ -25,7 +23,7 @@ namespace MicroDoc.Services
             }
 
             if (paragraph.Length > 0)
-                paragraph.Append(isCode ? "\n" : "<br>");
+                paragraph.Append("<br>");
 
             line = UnescapeLine(line);
 
@@ -61,7 +59,6 @@ namespace MicroDoc.Services
             paragraph.Clear();
             paragraphCallout = null;
             paragraphStart = -1;
-            isCodeParagraph = false;
         }
     }
 }

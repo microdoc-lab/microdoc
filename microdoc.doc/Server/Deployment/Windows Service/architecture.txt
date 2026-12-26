@@ -9,9 +9,8 @@ In appsettings.json use following setting
 
 
 ## Configure Certificates
-In appsettings.json add following section
-
-/code: 
+Add following section into server configuration:
+```appsettings.json
   "Kestrel": {
     "Endpoints": {
       "Https": {
@@ -23,3 +22,4 @@ In appsettings.json add following section
       }
     }
   }
+```

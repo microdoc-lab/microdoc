@@ -28,4 +28,4 @@ Double-click image to open image preview in popup.
 Select Image and press Ctrl+C - image path will be copied to clipboard in form:
 `[Doc] [Markup] [Images] vision+ImageGallery.png`
 
-/note: image name is prefixed with the name of document.
+[!NOTE] image name is prefixed with the name of document.

@@ -6,15 +6,15 @@ namespace MicroDoc.Services
     {
         private static string ExtractCallout(ref string text)
         {
-            if (!text.StartsWith('/'))
+            if (!text.StartsWith("[!"))
                 return null;
 
-            int separator = text.IndexOf(':');
+            int separator = text.IndexOf(']');
 
-            if (separator <= 1)
+            if (separator <= 2)
                 return null;
 
-            string callout = text[1..separator];
+            string callout = text[2..separator];
 
             if (!callout.All(c => char.IsLetterOrDigit(c) || c == '-'))
                 return null;
