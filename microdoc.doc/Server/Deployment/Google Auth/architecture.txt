@@ -32,7 +32,7 @@ Official documentation: https://learn.microsoft.com/en-us/aspnet/core/security/a
 Add the credentials to server configuration:
 ```appsettings.json
     "Google": {
-      "ClientId": "YOUR__CLIENT__ID",
-      "ClientSecret": "YOUR__CLIENT__SECRET"
+      "ClientId": "YOUR_CLIENT_ID",
+      "ClientSecret": "YOUR_CLIENT_SECRET"
     }
 ```
